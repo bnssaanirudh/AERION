@@ -1,0 +1,12 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "artifacts": {
+    "encoder.npz": "27d5f48f556a0fe7689a9e00562d28e81312f5ee7d932016b2e0e41048017db8",
+    "test_latents.npz": "781f8da096f303d425a9db6781eae289e0222232ad259070e3daebddc394fdd0",
+    "training.json": "6252dca91f58c4b637d1726ce8c9b31ad5b1058bc2734bba169f8fdc50c6b63a",
+    "network_replay.csv": "895224e38f5e223df7810249dd345cd7dca27154e3f35cf038bc247504049511",
+    "loopback.json": "44ec9c520cad717ef4a8d6ac1c8fe22bab7d4f55abb8bd69f3f7144bc382dd5a"
+  }
+}

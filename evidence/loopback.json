@@ -1,0 +1,36 @@
+{
+  "scope": "local UDP loopback, shared monotonic clock",
+  "application_bytes": 132,
+  "stages": [
+    {
+      "layer": 0,
+      "status": "accepted",
+      "elapsed_ms": 1,
+      "prediction": {
+        "prefix_bytes": 8,
+        "class_id": 4,
+        "confidence": 0.9959949254989624
+      }
+    },
+    {
+      "layer": 1,
+      "status": "accepted",
+      "elapsed_ms": 1,
+      "prediction": {
+        "prefix_bytes": 24,
+        "class_id": 4,
+        "confidence": 0.9979544878005981
+      }
+    },
+    {
+      "layer": 2,
+      "status": "accepted",
+      "elapsed_ms": 1,
+      "prediction": {
+        "prefix_bytes": 48,
+        "class_id": 4,
+        "confidence": 0.9991523027420044
+      }
+    }
+  ]
+}
