@@ -1,0 +1,536 @@
+{
+  "indices": [
+    0,
+    589,
+    1178,
+    1767,
+    2356,
+    2946
+  ],
+  "runs": [
+    {
+      "fault": "clean",
+      "retry": false,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 6,
+      "inferences": 6,
+      "retries": 0,
+      "duplicates": 0,
+      "sent": 6,
+      "received": 6,
+      "acks": 6,
+      "application_bytes": 462,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 4,
+          "elapsed_ms": 3,
+          "inferred": true,
+          "prediction": 4,
+          "correct": true
+        },
+        {
+          "window": 1,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 2,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": false
+        },
+        {
+          "window": 3,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 5,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 5,
+          "correct": true
+        },
+        {
+          "window": 4,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 5,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 1,
+          "elapsed_ms": 2,
+          "inferred": true,
+          "prediction": 1,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "fault": "clean",
+      "retry": true,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 6,
+      "inferences": 6,
+      "retries": 0,
+      "duplicates": 0,
+      "sent": 6,
+      "received": 6,
+      "acks": 6,
+      "application_bytes": 462,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 4,
+          "elapsed_ms": 1,
+          "inferred": true,
+          "prediction": 4,
+          "correct": true
+        },
+        {
+          "window": 1,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 2,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": false
+        },
+        {
+          "window": 3,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 5,
+          "elapsed_ms": 1,
+          "inferred": true,
+          "prediction": 5,
+          "correct": true
+        },
+        {
+          "window": 4,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 5,
+          "attempts": 1,
+          "confirmed": true,
+          "label": 1,
+          "elapsed_ms": 0,
+          "inferred": true,
+          "prediction": 1,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "fault": "drop_data",
+      "retry": false,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 0,
+      "inferences": 0,
+      "retries": 0,
+      "duplicates": 0,
+      "sent": 6,
+      "received": 6,
+      "acks": 0,
+      "application_bytes": 216,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 1,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 2,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 3,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 4,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 5,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "fault": "drop_data",
+      "retry": true,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 6,
+      "inferences": 6,
+      "retries": 6,
+      "duplicates": 0,
+      "sent": 12,
+      "received": 12,
+      "acks": 6,
+      "application_bytes": 678,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 4,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 4,
+          "correct": true
+        },
+        {
+          "window": 1,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 2,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 2,
+          "correct": false
+        },
+        {
+          "window": 3,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 5,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 5,
+          "correct": true
+        },
+        {
+          "window": 4,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 5,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 1,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 1,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "fault": "drop_ack",
+      "retry": false,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 0,
+      "inferences": 6,
+      "retries": 0,
+      "duplicates": 0,
+      "sent": 6,
+      "received": 6,
+      "acks": 0,
+      "application_bytes": 216,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 4,
+          "correct": true
+        },
+        {
+          "window": 1,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 2,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 2,
+          "correct": false
+        },
+        {
+          "window": 3,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 5,
+          "correct": true
+        },
+        {
+          "window": 4,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 5,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": true,
+          "prediction": 1,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "fault": "drop_ack",
+      "retry": true,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 6,
+      "inferences": 6,
+      "retries": 6,
+      "duplicates": 6,
+      "sent": 12,
+      "received": 12,
+      "acks": 6,
+      "application_bytes": 678,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 4,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 4,
+          "correct": true
+        },
+        {
+          "window": 1,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 2,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 84,
+          "inferred": true,
+          "prediction": 2,
+          "correct": false
+        },
+        {
+          "window": 3,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 5,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 5,
+          "correct": true
+        },
+        {
+          "window": 4,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 2,
+          "elapsed_ms": 84,
+          "inferred": true,
+          "prediction": 2,
+          "correct": true
+        },
+        {
+          "window": 5,
+          "attempts": 2,
+          "confirmed": true,
+          "label": 1,
+          "elapsed_ms": 85,
+          "inferred": true,
+          "prediction": 1,
+          "correct": true
+        }
+      ]
+    },
+    {
+      "fault": "blackout",
+      "retry": false,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 0,
+      "inferences": 0,
+      "retries": 0,
+      "duplicates": 0,
+      "sent": 6,
+      "received": 6,
+      "acks": 0,
+      "application_bytes": 216,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 1,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 2,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 3,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 4,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 5,
+          "attempts": 1,
+          "confirmed": false,
+          "inferred": false
+        }
+      ]
+    },
+    {
+      "fault": "blackout",
+      "retry": true,
+      "budget_ms": 150,
+      "windows": 6,
+      "confirmed": 0,
+      "inferences": 0,
+      "retries": 6,
+      "duplicates": 0,
+      "sent": 12,
+      "received": 12,
+      "acks": 0,
+      "application_bytes": 432,
+      "events": [
+        {
+          "window": 0,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 1,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 2,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 3,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 4,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        },
+        {
+          "window": 5,
+          "attempts": 2,
+          "confirmed": false,
+          "inferred": false
+        }
+      ]
+    }
+  ]
+}

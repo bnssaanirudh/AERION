@@ -1,6 +1,8 @@
 # AERION — Deadline-aware edge inference
 
-**v0.4 • Deadline-aware recovery** · [Experiment and results](V0.4_REPORT.md) · [Previous packed transport](V0.3_REPORT.md)
+**v0.5 • Live UDP feedback** · [Results and protocol](V0.5_REPORT.md) · [v0.4 simulation](V0.4_REPORT.md) · [v0.3 packed transport](V0.3_REPORT.md)
+
+Run `python -m aerion.live --windows 6` to test local UDP recovery with controlled packet and acknowledgement loss.
 
 Run `python -m aerion.recovery` after installing requirements to replay changing capacity and burst loss from the included test data.
 
