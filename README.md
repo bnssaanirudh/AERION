@@ -1,4 +1,6 @@
-# AERION v0.2 — Real-data neural transport experiment
+# AERION — Deadline-aware edge inference
+
+**Current: v0.3 validation-selected packed transport.** See [v0.3 report](V0.3_REPORT.md).
 
 Experimental deadline-aware edge transport and inference. Project 05 of
 Badampudi Agasthya Anirudh's flagship technical portfolio.

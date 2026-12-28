@@ -1,0 +1,40 @@
+{
+  "8": {
+    "policy": {
+      "base_threshold": 0.0,
+      "mid_threshold": 0.0,
+      "max_bytes": 8
+    },
+    "validation_macro_f1": 0.8959225340201615,
+    "target_macro_f1": 0.8939225340201615,
+    "mean_prefix_bytes": 8.0
+  },
+  "24": {
+    "policy": {
+      "base_threshold": 0.0,
+      "mid_threshold": 0.0,
+      "max_bytes": 24
+    },
+    "validation_macro_f1": 0.8959225340201615,
+    "target_macro_f1": 0.8956335746465091,
+    "mean_prefix_bytes": 8.0
+  },
+  "48": {
+    "policy": {
+      "base_threshold": 0.0,
+      "mid_threshold": 0.0,
+      "max_bytes": 48
+    },
+    "validation_macro_f1": 0.8959225340201615,
+    "target_macro_f1": 0.8956335746465091,
+    "mean_prefix_bytes": 8.0
+  }
+}
+{'mode': 'adaptive_packed', 'bitrate_bps': 4000, 'loss_probability': 0.0, 'coverage': 0.0, 'macro_f1_all': 0.0, 'accuracy_all': 0.0, 'mean_ip_udp_bytes': 0.0, 'sent_8': 0, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 4000, 'loss_probability': 0.1, 'coverage': 0.0, 'macro_f1_all': 0.0, 'accuracy_all': 0.0, 'mean_ip_udp_bytes': 0.0, 'sent_8': 0, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 8000, 'loss_probability': 0.0, 'coverage': 1.0, 'macro_f1_all': 0.917662737229591, 'accuracy_all': 0.9202578893790295, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 8000, 'loss_probability': 0.1, 'coverage': 0.9019341703427214, 'macro_f1_all': 0.869031307033846, 'accuracy_all': 0.829317950458093, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 16000, 'loss_probability': 0.0, 'coverage': 1.0, 'macro_f1_all': 0.917662737229591, 'accuracy_all': 0.9202578893790295, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 16000, 'loss_probability': 0.1, 'coverage': 0.9019341703427214, 'macro_f1_all': 0.869031307033846, 'accuracy_all': 0.829317950458093, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 64000, 'loss_probability': 0.0, 'coverage': 1.0, 'macro_f1_all': 0.917662737229591, 'accuracy_all': 0.9202578893790295, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}
+{'mode': 'adaptive_packed', 'bitrate_bps': 64000, 'loss_probability': 0.1, 'coverage': 0.9019341703427214, 'macro_f1_all': 0.869031307033846, 'accuracy_all': 0.829317950458093, 'mean_ip_udp_bytes': 64.0, 'sent_8': 2947, 'sent_24': 0, 'sent_48': 0}

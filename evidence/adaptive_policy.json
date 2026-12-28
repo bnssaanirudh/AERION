@@ -1,0 +1,43 @@
+{
+  "source": "validation only",
+  "tolerance_macro_f1": 0.002,
+  "validation_subjects": [
+    1,
+    6,
+    14,
+    21,
+    23
+  ],
+  "policies": {
+    "8": {
+      "policy": {
+        "base_threshold": 0.0,
+        "mid_threshold": 0.0,
+        "max_bytes": 8
+      },
+      "validation_macro_f1": 0.8959225340201615,
+      "target_macro_f1": 0.8939225340201615,
+      "mean_prefix_bytes": 8.0
+    },
+    "24": {
+      "policy": {
+        "base_threshold": 0.0,
+        "mid_threshold": 0.0,
+        "max_bytes": 24
+      },
+      "validation_macro_f1": 0.8959225340201615,
+      "target_macro_f1": 0.8956335746465091,
+      "mean_prefix_bytes": 8.0
+    },
+    "48": {
+      "policy": {
+        "base_threshold": 0.0,
+        "mid_threshold": 0.0,
+        "max_bytes": 48
+      },
+      "validation_macro_f1": 0.8959225340201615,
+      "target_macro_f1": 0.8956335746465091,
+      "mean_prefix_bytes": 8.0
+    }
+  }
+}

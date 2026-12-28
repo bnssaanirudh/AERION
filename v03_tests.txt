@@ -1,0 +1,30 @@
+test_link_budget (test_adaptive.AdaptiveTests.test_link_budget) ... ok
+test_packet_roundtrip (test_adaptive.AdaptiveTests.test_packet_roundtrip) ... ok
+test_policy_escalation (test_adaptive.AdaptiveTests.test_policy_escalation) ... ok
+test_validation_prefers_cheap_when_equal (test_adaptive.AdaptiveTests.test_validation_prefers_cheap_when_equal) ... ok
+test_gradients_and_learning (test_model.ModelTests.test_gradients_and_learning) ... epoch 1: loss=1.4188 val_f1=[1.0, 0.7777777777777778, 1.0]
+epoch 10: loss=0.0095 val_f1=[1.0, 1.0, 1.0]
+epoch 20: loss=0.0035 val_f1=[1.0, 1.0, 1.0]
+ok
+test_save_load (test_model.ModelTests.test_save_load) ... ok
+test_shapes_and_quantization (test_model.ModelTests.test_shapes_and_quantization) ... ok
+test_subject_disjoint (test_model.ModelTests.test_subject_disjoint) ... ok
+test_udp (test_model.ModelTests.test_udp) ... ok
+test_all_prefixes (test_packed_gateway.PackedGatewayTests.test_all_prefixes) ... ok
+test_invalid_and_expired (test_packed_gateway.PackedGatewayTests.test_invalid_and_expired) ... ok
+test_base_admission (test_transport.ProtocolTests.test_base_admission) ... ok
+test_capacity (test_transport.ProtocolTests.test_capacity) ... ok
+test_conflicting_deadline (test_transport.ProtocolTests.test_conflicting_deadline) ... ok
+test_corruption (test_transport.ProtocolTests.test_corruption) ... ok
+test_late (test_transport.ProtocolTests.test_late) ... ok
+test_missing_layer (test_transport.ProtocolTests.test_missing_layer) ... ok
+test_no_room (test_transport.ProtocolTests.test_no_room) ... ok
+test_out_of_order_and_duplicate (test_transport.ProtocolTests.test_out_of_order_and_duplicate) ... ok
+test_reproducibility (test_transport.ProtocolTests.test_reproducibility) ... ok
+test_roundtrip (test_transport.ProtocolTests.test_roundtrip) ... ok
+test_truncation (test_transport.ProtocolTests.test_truncation) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.236s
+
+OK

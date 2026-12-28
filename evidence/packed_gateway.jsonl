@@ -1,0 +1,11 @@
+{"status": "listening", "address": ["127.0.0.1", 19120]}
+{"status": "accepted", "stream": 1, "window": 0, "prefix_bytes": 8, "class_id": 4, "score": 0.9959949254989624, "remaining_ms": 149}
+{"status": "accepted", "stream": 1, "window": 1, "prefix_bytes": 8, "class_id": 4, "score": 0.9958718419075012, "remaining_ms": 150}
+{"status": "accepted", "stream": 1, "window": 2, "prefix_bytes": 8, "class_id": 4, "score": 0.9958718419075012, "remaining_ms": 150}
+{"status": "accepted", "stream": 1, "window": 3, "prefix_bytes": 8, "class_id": 4, "score": 0.9966217279434204, "remaining_ms": 150}
+{"status": "accepted", "stream": 1, "window": 4, "prefix_bytes": 8, "class_id": 4, "score": 0.9965241551399231, "remaining_ms": 150}
+{"status": "accepted", "stream": 1, "window": 5, "prefix_bytes": 8, "class_id": 4, "score": 0.9965241551399231, "remaining_ms": 149}
+{"status": "accepted", "stream": 1, "window": 6, "prefix_bytes": 8, "class_id": 4, "score": 0.9966217279434204, "remaining_ms": 149}
+{"status": "accepted", "stream": 1, "window": 7, "prefix_bytes": 8, "class_id": 4, "score": 0.9966217279434204, "remaining_ms": 149}
+{"status": "accepted", "stream": 1, "window": 8, "prefix_bytes": 8, "class_id": 4, "score": 0.9966217279434204, "remaining_ms": 149}
+{"status": "accepted", "stream": 1, "window": 9, "prefix_bytes": 8, "class_id": 4, "score": 0.9966217279434204, "remaining_ms": 149}
