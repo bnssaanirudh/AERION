@@ -120,7 +120,7 @@ def serve(sock, model, stop, fault):
     return records, duplicates, acks, packets
 
 
-def trial(model, q, y, fault="clean", retry=True, budget=150):
+def trial(model, q, y, fault="clean", retry=True, budget=150, on_event=None):
     if fault not in FAULTS or not 1 <= len(q) == len(y) <= 2947 or budget <= 0:
         raise ValueError("invalid experiment")
     stream = secrets.randbits(32)
@@ -140,6 +140,8 @@ def trial(model, q, y, fault="clean", retry=True, budget=150):
                 p = Packet(stream, i, 0, start + budget, latent[:8].tobytes())
                 result = exchange(tx, p, start, estimate, retry)
                 events.append(dict(window=i, **result))
+                if on_event is not None:
+                    on_event(events[-1].copy())
         finally:
             stop.set()
         records, duplicates, acks, packets = worker.result()

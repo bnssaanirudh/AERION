@@ -27,3 +27,24 @@ jobs:
                   if a[k] != b[k]:
                       assert math.isclose(float(a[k]), float(b[k]), abs_tol=1e-8), (k,a,b)
           PY
+      - run: python firmware/export.py && python -m firmware.verify
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python tests/browser_check.py
+  esp32:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt platformio
+      - run: python firmware/export.py
+      - run: python -m platformio run -d firmware

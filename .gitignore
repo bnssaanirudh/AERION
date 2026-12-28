@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 uci_har.zip
 *.part
+/firmware/weights.h
+/firmware/.pio/

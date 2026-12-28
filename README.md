@@ -1,5 +1,9 @@
 # AERION — Deadline-aware edge inference
 
+**v0.6 • Cross-device evaluation, embedded inference and live dashboard** · [Results and reproduction guide](V0.6_REPORT.md)
+
+Install dependencies with `python -m pip install -r requirements.txt`, run `python -m aerion.dashboard`, then open http://127.0.0.1:9126.
+
 **v0.5 • Live UDP feedback** · [Results and protocol](V0.5_REPORT.md) · [v0.4 simulation](V0.4_REPORT.md) · [v0.3 packed transport](V0.3_REPORT.md)
 
 Run `python -m aerion.live --windows 6` to test local UDP recovery with controlled packet and acknowledgement loss.

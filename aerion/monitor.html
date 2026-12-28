@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERION | UDP monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a111b;color:#e9f1fa;font:16px system-ui}
+main{max-width:1020px;margin:auto;padding:5vh 5%}header,form,.line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header{color:#69e0c2;letter-spacing:.18em;font-weight:750}small,label,p{color:#a6b8cd}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:30px 0 6px}p{margin:6px 0 25px}
+button,select{font:inherit;border:1px solid #334459;border-radius:8px;padding:12px;background:#152133;color:inherit}
+button{margin-left:auto;cursor:pointer;background:#65e3bf;color:#08231c;font-weight:700}button:disabled{opacity:.55}
+section,.stats{margin-top:24px;border:1px solid #29384b;border-radius:14px;background:#101c2b;padding:22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}
+.line{justify-content:space-between}#plot{display:flex;gap:1%;height:158px;align-items:end;margin:18px 0;border-bottom:1px solid #47546b;background:repeating-linear-gradient(0deg,transparent 0 49px,#233349 49px 50px)}
+i{flex:1;background:#63dbbd;min-height:3px;border-radius:3px 3px 0 0}#log{max-height:175px;overflow:auto;font:14px/2 monospace;color:#a6b8cd}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}button,select{width:100%}section{padding:16px}}
+</style><main><header>AERION <small>UDP / LOOPBACK</small></header>
+<h1>Delivery monitor</h1><p>24 recorded sensor windows · 150 ms deadline · local fault injection</p>
+<form><select aria-label="Fault scenario" id="fault"><option value="clean">Clean link</option><option value="drop_data">Drop first packet</option><option value="drop_ack">Suppress first ACK</option><option value="blackout">Blackout</option></select>
+<label><input type="checkbox" id="retry" checked> Allow one retry</label><button>Run experiment</button></form>
+<div class="stats"><div><small>Confirmed</small><strong id="confirmed">—</strong></div><div><small>Retries</small><strong id="retries">—</strong></div><div><small>Inferences</small><strong id="inferred">—</strong></div><div><small>Duplicates</small><strong id="duplicates">—</strong></div></div>
+<section><div class="line"><b>ACK time (ms)</b><small id="state" role="status">Ready</small></div>
+<div id="plot"></div><small>Green · confirmed &nbsp; Amber · confirmed after retry &nbsp; Red · timeout at 150 ms</small></section>
+<section><div class="line"><b>Window log</b><small id="traffic">Gateway totals appear after each run</small></div><div id="log"></div></section></main>
+<script>
+const $=id=>document.getElementById(id),form=document.querySelector('form');
+form.onsubmit=async e=>{
+ e.preventDefault();let n=0,c=0,r=0,done=false;
+ const url='/run/'+$('fault').value+'/'+Number($('retry').checked);
+ for(const x of form.elements)x.disabled=true;
+ for(const k of ['confirmed','retries','inferred','duplicates'])$(k).textContent='—';
+ $('log').replaceChildren();$('plot').replaceChildren();$('state').textContent='Running';$('traffic').textContent='Waiting for gateway totals';
+ function render(a){
+  if(a.events){done=true;$('state').textContent='Complete';$('inferred').textContent=a.inferences;$('duplicates').textContent=a.duplicates;$('traffic').textContent=a.application_bytes+' application bytes';return}
+  n++;c+=Number(a.confirmed);r+=Number(a.attempts===2);
+  $('confirmed').textContent=c+' / '+n;$('retries').textContent=r;$('state').textContent=n+' / 24';
+  let bar=document.createElement('i'),line=document.createElement('div');
+  bar.style.height=(a.elapsed_ms??150)/1.5+'%';bar.style.maxWidth='3.2%';
+  bar.style.background=!a.confirmed?'#f88787':a.attempts===2?'#efbe62':'#63dbbd';
+  line.textContent=bar.title='Window '+n+' · '+a.attempts+' sent · '+(a.confirmed?'ACK '+a.elapsed_ms+' ms':'timeout');
+  $('plot').append(bar);$('log').prepend(line);
+ }
+ try{
+  let res=await fetch(url,{method:'POST'});if(!res.ok)throw Error();
+  let reader=res.body.pipeThrough(new TextDecoderStream()).getReader(),buf='';
+  while(true){let part=await reader.read();if(part.done)break;buf+=part.value;let rows=buf.split('\n');buf=rows.pop();rows.forEach(s=>render(JSON.parse(s)))}
+  if(!done)throw Error()
+ }catch{$('state').textContent='Run interrupted. Check the local server.'}
+ finally{for(const x of form.elements)x.disabled=false}
+};
+</script></html>
