@@ -1,6 +1,8 @@
 # AERION — Deadline-aware edge inference
 
-**Current: v0.3 validation-selected packed transport.** See [v0.3 report](V0.3_REPORT.md).
+**v0.4 • Deadline-aware recovery** · [Experiment and results](V0.4_REPORT.md) · [Previous packed transport](V0.3_REPORT.md)
+
+Run `python -m aerion.recovery` after installing requirements to replay changing capacity and burst loss from the included test data.
 
 Experimental deadline-aware edge transport and inference. Project 05 of
 Badampudi Agasthya Anirudh's flagship technical portfolio.
@@ -40,7 +42,7 @@ loopback sample. No hidden raw data is bundled.
 - Actual localhost UDP datagrams and prefix prediction. Same-host monotonic
   clock only; not end-to-end radio/network performance.
 
-## Actual audited findings (seed 2026)
+## v0.2 baseline findings (seed 2026)
 
 Training: 5,577 windows/16 subjects, validation: 1,775 windows/5 subjects,
 test: 2,947 windows/9 subjects. Best validation epoch 69/70.
