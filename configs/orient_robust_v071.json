@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "model": {
+    "model_id": "orient_robust_uci_clean",
+    "preprocess_version": "orient_robust_v1"
+  },
+  "deadlines": {
+    "budget_ms": 150,
+    "ack_margin_ms": 5,
+    "clock_uncertainty_cap_ms": 50
+  },
+  "transport": {
+    "protocol_version": 2,
+    "max_retries": 1,
+    "adaptive_base_threshold": 0.85,
+    "adaptive_mid_threshold": 0.92,
+    "host": "127.0.0.1",
+    "udp_port": 9130,
+    "dashboard_port": 9126
+  },
+  "device": {
+    "sample_rate_hz": 50.0,
+    "window_samples": 128,
+    "i2c_sda": 21,
+    "i2c_scl": 22,
+    "i2c_addr": 104,
+    "accel_range_g": 4,
+    "gyro_range_dps": 500
+  },
+  "experiment": {
+    "seed": 2026,
+    "epochs": 70,
+    "output_dir": "evidence/v0.7/orient_robust_uci_clean",
+    "data_source": "recorded_replay"
+  }
+}

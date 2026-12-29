@@ -16,6 +16,7 @@ REPO_ROOT = ROOT.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from aerion.protocol_v2 import model_code_for  # noqa: E402
 from aerion.registry import DEFAULT_MODEL_ID, load_model  # noqa: E402
 
 
@@ -57,6 +58,7 @@ def export_model(model_ref: str | None = None, output_path: Path | None = None, 
         print("#pragma once", file=out)
         print("#include <stdint.h>", file=out)
         print(f'#define AERION_MODEL_ID "{loaded.spec.model_id}"', file=out)
+        print(f'#define AERION_MODEL_CODE {model_code_for(loaded.spec.model_id)}', file=out)
         print(f'#define AERION_PREPROCESS_VERSION "{pre_ver}"', file=out)
         print(f"#define AERION_PREPROCESS_CODE {pre_code}", file=out)
         print(f"#define AERION_N_FEATURES {n_features}", file=out)

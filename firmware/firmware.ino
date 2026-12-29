@@ -1,7 +1,14 @@
 #include "inference.h"
 #include "mpu6050_driver.h"
 #include "ring_buffer.h"
+#include "wifi_transport.h"
 
+#ifndef AERION_MODEL_CODE
+#define AERION_MODEL_CODE 0
+#endif
+#ifndef AERION_DEADLINE_MS
+#define AERION_DEADLINE_MS 150
+#endif
 #ifndef AERION_I2C_SDA
 #define AERION_I2C_SDA 21
 #endif
@@ -15,6 +22,9 @@
 // Static, bounded global buffers (zero heap allocation in acquisition/inference loop).
 static aerion::ImuRingBuffer<128> g_ring;
 static aerion::Mpu6050Driver g_mpu;
+#if defined(ARDUINO) && defined(AERION_ENABLE_WIFI)
+static aerion::WifiUdpTransport g_wifi;
+#endif
 static float g_window[6 * 128];
 static float g_features[AERION_N_FEATURES];
 static int8_t g_latent[AERION_LATENT_DIM];
@@ -129,6 +139,14 @@ void setup() {
 #else
     Serial.println("MPU6050 disabled by build flag; replay mode active");
 #endif
+#if defined(ARDUINO) && defined(AERION_ENABLE_WIFI)
+    if (g_wifi.begin()) {
+        Serial.println("Wi-Fi UDP v2 transport initialized (no hardcoded credentials)");
+        g_wifi.sync_clock(150);
+    } else {
+        Serial.println("Wi-Fi credentials not configured; local serial/fallback mode active");
+    }
+#endif
     g_next_sample_us = micros() + aerion::kSamplePeriodUs;
 }
 
@@ -171,7 +189,26 @@ void loop() {
                     aerion::encode_full(g_features, g_latent);
                     uint32_t t2 = micros();
                     g_windows_emitted += 1;
+#if defined(ARDUINO) && defined(AERION_ENABLE_WIFI)
+                    uint8_t gw_cls = 0;
+                    uint16_t send_prefix = (AERION_HAS_FULL_PREFIXES ? 24 : 8);
+                    bool sent_ok = g_wifi.send_latent(
+                        g_windows_emitted,
+                        static_cast<uint8_t>(AERION_MODEL_CODE),
+                        g_latent,
+                        send_prefix,
+                        AERION_DEADLINE_MS,
+                        gw_cls
+                    );
+                    if ((g_windows_emitted % 25) == 0) g_wifi.send_telemetry();
+                    if (!sent_ok) {
+                        print_prefix_result("LOCAL_FALLBACK", g_latent, t1 - t0, t2 - t1);
+                    } else {
+                        Serial.printf("WIFI win=%lu prefix=%u gw_cls=%u\n", static_cast<unsigned long>(g_windows_emitted), send_prefix, gw_cls);
+                    }
+#else
                     print_prefix_result("LIVE", g_latent, t1 - t0, t2 - t1);
+#endif
                 } else {
                     Serial.println("ERR live_feature_extraction");
                 }

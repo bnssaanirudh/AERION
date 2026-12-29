@@ -1,6 +1,8 @@
 # AERION — Deadline-aware edge inference
 
-**v0.7.4 • Edge ops dashboard, v2 Wi-Fi UDP protocol & ESP32 `orient_robust_v1` firmware** · [Results & evidence](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending hardware validation)
+**v0.7.4 • Edge ops dashboard, v2 Wi-Fi UDP protocol & ESP32 `orient_robust_v1` firmware** · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Detailed v0.7 results](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending review & hardware validation)
+
+Run `scripts/demo.sh` (Linux/macOS) or `scripts/demo.ps1` (Windows) for the reproducible v0.7 installation, test, firmware-export, v2 loopback, impairment-bench, and dashboard walkthrough.
 
 **v0.6 • Cross-device evaluation, embedded inference and live dashboard** · [Results and reproduction guide](V0.6_REPORT.md)
 
@@ -85,18 +87,20 @@ The 70-epoch test evaluation is an exploratory first result; further
 architecture decisions should use validation data and a new external held-out
 dataset/device cohort before reporting confirmatory improvement.
 
-## Next gates
+## Status of earlier v0.2 next gates
 
-1. Challenge the fixed base with narrower/heterogeneous representation budgets,
-   learned residual/refinement diversity and validation-only conditional routing.
-   Include a single-packet learned feature baseline, compact fixed compressed
-   features, and fragmented raw data with equivalent integrity/deadline rules.
-2. Verify cross-device behavior on UCI HHAR with explicit label/rate mapping.
-3. Implement adaptive link estimator, loss bursts, clock offset/uncertainty,
-   authenticated sessions, paced transport and receiver output logging.
-4. Run Linux netem and physical ESP32/IMU trials, distinguish replay from
-   measured data. Track energy only with hardware instrumentation.
-5. Build live dashboard from actual events, not fabricated metrics.
+1. Orientation-robust features, validation-only selection, and adaptive 8/24/48 B
+   transport are implemented in v0.3–v0.7.4 (see [V0.7_QUALIFICATION_REPORT.md](V0.7_QUALIFICATION_REPORT.md)).
+2. Cross-device UCI HHAR evaluation, subject-disjoint splits, and double-disjoint
+   device holdouts are complete under `evidence/v0.7/`.
+3. Adaptive link estimation, Gilbert-Elliott burst loss, NTP-style clock-offset
+   estimation, v2 binary framing, and bounded retries are implemented in
+   `aerion/protocol_v2.py` and `aerion/v2_transport.py`.
+4. **Open:** Linux `tc netem` execution (`scripts/netem_bench.sh` requires
+   `CAP_NET_ADMIN`) and physical ESP32 + MPU6050 + Wi-Fi measurements (energy,
+   on-silicon timing, real radio RTT/loss).
+5. Live dark edge-intelligence & network ops dashboard is implemented in
+   `aerion/dashboard.py` + `aerion/monitor.html` (`tests/browser_check.py` green in CI).
 
 ## Data attribution
 

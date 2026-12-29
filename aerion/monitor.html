@@ -271,6 +271,7 @@ tr:last-child td{border-bottom:none}
 
 <script>
 const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const form=document.querySelector('form.ctrl');
 const CLASSES=['walk','up','down','sit','stand','lay'];
 const FULL_CLASSES=['walking','upstairs','downstairs','sitting','standing','laying'];
@@ -331,9 +332,9 @@ function renderDevices(ov){
   (ov.devices||[]).forEach(d=>{
     const card=document.createElement('div');card.className='dev-card';
     const cls=d.status==='online'?'pass':'pending';
-    card.innerHTML=`<div class="sec-head" style="margin-bottom:6px"><strong>${d.device_id}</strong><span class="badge ${cls}">${d.status.toUpperCase()}</span></div>
-      <div class="sub" style="margin-bottom:4px">${d.kind} · <span class="mono">${d.transport}</span></div>
-      <div class="sub" style="margin:0">${d.notes}</div>`;
+    card.innerHTML=`<div class="sec-head" style="margin-bottom:6px"><strong>${esc(d.device_id)}</strong><span class="badge ${cls}">${esc(d.status.toUpperCase())}</span></div>
+      <div class="sub" style="margin-bottom:4px">${esc(d.kind)} · <span class="mono">${esc(d.transport)}</span></div>
+      <div class="sub" style="margin:0">${esc(d.notes)}</div>`;
     box.append(card);
   });
 }
