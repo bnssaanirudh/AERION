@@ -38,9 +38,12 @@ from .protocol_v2 import (
 )
 from .registry import LoadedModel
 from .security_v09 import (
+    HELLO_MAGIC,
     SecurityError,
     SessionManager,
     StructuredLogger,
+    decode_auth_hello,
+    encode_auth_ok,
     safe_deadline_delta_ms,
 )
 
@@ -71,6 +74,7 @@ class HardenedGatewayV09:
         psk: bytes,
         *,
         require_auth: bool = True,
+        wrap_responses: bool = True,
         session_ttl_s: float = 300.0,
         max_devices: int = 64,
         max_cache_entries: int = 4096,
@@ -84,6 +88,7 @@ class HardenedGatewayV09:
         self.loaded = loaded
         self.model_code = model_code_for(loaded.spec.model_id)
         self.require_auth = bool(require_auth)
+        self.wrap_responses = bool(wrap_responses)
         self.max_cache_entries = max(16, int(max_cache_entries))
         self.max_devices = max(1, int(max_devices))
         self.max_pps_per_device = max(1, int(max_pps_per_device))
@@ -152,6 +157,25 @@ class HardenedGatewayV09:
 
         try:
             now_s = float(self._clock_s())
+            # Authenticated session handshake (ASH9 -> ASO9) works over UDP even when require_auth=True.
+            if self.require_auth and len(wire) >= 4 and wire[:4] == HELLO_MAGIC:
+                try:
+                    dev_id, c_nonce = decode_auth_hello(self.sessions._psk, wire)
+                except SecurityError as exc:
+                    with self._lock:
+                        self.counters["auth_rejected"] += 1
+                    self.logger.log("WARN", "hello_rejected", source_id=source_id, code=exc.code, detail=exc.message)
+                    return None, {"status": "rejected", "code": exc.code, "error": exc.message}
+                with self._lock:
+                    if not self._allow_device_rate(dev_id, now_s):
+                        self.counters["rate_limited"] += 1
+                        return None, {"status": "rejected", "code": "ERR_RATE_LIMITED", "device_id": dev_id}
+                    sess, s_nonce = self.sessions.create_session(dev_id, c_nonce)
+                    ok_wire = encode_auth_ok(self.sessions._psk, sess.session_id, c_nonce, s_nonce, int(self.sessions.ttl_s))
+                    self.logger.log("INFO", "session_handshake_ok", device_id=dev_id, session_id=sess.session_id.hex())
+                return ok_wire, {"status": "auth_ok", "device_id": dev_id, "session_id": sess.session_id.hex()}
+
+            sess = None
             if self.require_auth:
                 try:
                     with self._lock:
@@ -169,6 +193,14 @@ class HardenedGatewayV09:
                 inner = bytes(wire)
                 seq = -1
                 device_id = str(source_id)[:64]
+
+            def maybe_wrap(resp_bytes: bytes | None) -> bytes | None:
+                if resp_bytes is None:
+                    return None
+                if self.require_auth and self.wrap_responses and sess is not None:
+                    with self._lock:
+                        return self.sessions.wrap(sess, sess.next_tx_seq(), resp_bytes)
+                return resp_bytes
 
             with self._lock:
                 if not self._allow_device_rate(device_id, now_s):
@@ -195,7 +227,7 @@ class HardenedGatewayV09:
                     return None, {"status": "rejected", "code": "ERR_MALFORMED_SYNC", "error": str(exc)}
                 tx_ms = int(self._clock_ms())
                 resp = PacketV2(MSG_SYNC_RESP, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_sync_resp(t1, rx_ms, tx_ms)).encode()
-                return resp, {"status": "sync_resp", "device_id": device_id, "stream": pkt.stream}
+                return maybe_wrap(resp), {"status": "sync_resp", "device_id": device_id, "stream": pkt.stream}
 
             if pkt.msg_type == MSG_TELEMETRY:
                 try:
@@ -215,8 +247,8 @@ class HardenedGatewayV09:
             if pkt.model_code != self.model_code:
                 with self._lock:
                     self.counters["model_mismatch"] += 1
-                ack = PacketV2(MSG_ACK_CODE := 2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(rx_ms, 255, 0, ACK_MODEL_MISMATCH, self.model_code)).encode()
-                return ack, {"status": "model_mismatch", "device_id": device_id, "expected": self.model_code, "got": pkt.model_code}
+                ack = PacketV2(2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(rx_ms, 255, 0, ACK_MODEL_MISMATCH, self.model_code)).encode()
+                return maybe_wrap(ack), {"status": "model_mismatch", "device_id": device_id, "expected": self.model_code, "got": pkt.model_code}
 
             if len(pkt.payload) not in DIMS:
                 with self._lock:
@@ -232,20 +264,24 @@ class HardenedGatewayV09:
                 return None, {"status": "rejected", "code": exc.code, "error": exc.message}
 
             key = (device_id, int(pkt.stream), int(pkt.window))
+            cached_resp = None
             with self._lock:
                 cached = self._dedup.get(key)
                 if cached is not None:
                     self._dedup.move_to_end(key)
                     self.counters["duplicates"] += 1
                     orig_rx, orig_cls, orig_prefix, orig_mc = cached
-                    ack = PacketV2(2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(orig_rx, orig_cls, orig_prefix, ACK_DUPLICATE, orig_mc)).encode()
-                    return ack, {"status": "duplicate", "device_id": device_id, "window": pkt.window, "class_id": orig_cls, "seq": seq}
+                    cached_resp = (orig_rx, orig_cls, orig_prefix, orig_mc)
+            if cached_resp is not None:
+                orig_rx, orig_cls, orig_prefix, orig_mc = cached_resp
+                ack = PacketV2(2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(orig_rx, orig_cls, orig_prefix, ACK_DUPLICATE, orig_mc)).encode()
+                return maybe_wrap(ack), {"status": "duplicate", "device_id": device_id, "window": pkt.window, "class_id": orig_cls, "seq": seq}
 
             if dl_delta < 0:
                 with self._lock:
                     self.counters["expired"] += 1
                 ack = PacketV2(2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(rx_ms, 255, 0, ACK_EXPIRED, self.model_code)).encode()
-                return ack, {"status": "expired", "device_id": device_id, "window": pkt.window, "seq": seq}
+                return maybe_wrap(ack), {"status": "expired", "device_id": device_id, "window": pkt.window, "seq": seq}
 
             # Deterministic inference on validated int8 latent prefix.
             q = np.frombuffer(pkt.payload, dtype=np.int8).reshape(1, -1)
@@ -258,7 +294,7 @@ class HardenedGatewayV09:
                     self._dedup.popitem(last=False)
                 self.counters["accepted"] += 1
             ack = PacketV2(2, self.model_code, pkt.stream, pkt.window, pkt.deadline_ms, pack_ack(rx_ms, cls_id, prefix, ACK_ACCEPTED, self.model_code)).encode()
-            return ack, {"status": "accepted", "device_id": device_id, "window": pkt.window, "prefix_bytes": prefix, "class_id": cls_id, "seq": seq}
+            return maybe_wrap(ack), {"status": "accepted", "device_id": device_id, "window": pkt.window, "prefix_bytes": prefix, "class_id": cls_id, "seq": seq}
         finally:
             with self._lock:
                 self._inflight = max(0, self._inflight - 1)

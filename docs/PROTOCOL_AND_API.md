@@ -37,9 +37,16 @@ Big-endian (network byte order) UDP frame. Total wire overhead including IPv4 (2
 | `6` | `hybrid_combined` | `hybrid_v1` | 589 |
 | `7` | `orient_robust_hhar_device_holdout` | `orient_robust_v1` | 331 |
 
-## 2. Authenticated Session Envelope (`ASV9`, `aerion/security_v09.py`)
+## 2. Authenticated Session Envelope (`ASV9` + `ASH9`/`ASO9`, `aerion/security_v09.py` & `firmware/security_v09.h`)
 
-Wraps a `PacketV2` frame for authenticated Python gateway sessions (firmware `mbedtls` port pending):
+Uses **mbedTLS** (`mbedtls_md_hmac` SHA-256) on ESP32 and stdlib `hmac`/`hashlib` in Python. Provides **integrity, authenticity, and replay protection** (NOT payload encryption on the wire). Legacy unauthenticated `PacketV2` is **rejected by default** and requires explicit opt-in (`require_auth=False` on Python gateway; `-DAERION_ALLOW_LEGACY_V2_DEV=1` on ESP32).
+
+### Session Handshake Frames (PSK-Authenticated)
+- **`ASH9` Hello (Client → Gateway, `22 + dev_len + 16 B`):** `magic="ASH9"`, `ver=9`, `dev_len(1)`, `client_nonce(16)`, `device_id(N)`, `tag(16) = HMAC-SHA256(psk, body)[:16]`.
+- **`ASO9` OK (Gateway → Client, `65 B`):** `magic="ASO9"`, `ver=9`, `session_id(8)`, `client_nonce(16)`, `server_nonce(16)`, `ttl_s(4)`, `tag(16) = HMAC-SHA256(psk, body)[:16]`.
+- **Key derivation:** `session_key = HKDF-SHA256(psk, salt=client_nonce||server_nonce, info="AERION-V09-SESS:"||device_id, len=32)`.
+
+### `ASV9` Data/ACK Envelope (`39 + M B`)
 
 | Offset | Size | Field | Description |
 | :--- | :--- | :--- | :--- |
@@ -49,7 +56,7 @@ Wraps a `PacketV2` frame for authenticated Python gateway sessions (firmware `mb
 | 13 | 8 | `seq` | Monotonic per-session sequence (checked via 64-pkt RFC 6479 bitmask) |
 | 21 | 2 | `inner_len` | Wrapped `PacketV2` length (`1..1232`) |
 | 23 | `M` | `inner` | Raw `PacketV2` bytes |
-| `23+M` | 16 | `tag` | Truncated **HMAC-SHA256** (128-bit) using HKDF-SHA256 session key |
+| `23+M` | 16 | `tag` | Truncated **HMAC-SHA256** (128-bit) verified constant-time |
 
 ## 3. ESP32 Serial HIL Commands (115200 baud, `firmware/firmware.ino`)
 

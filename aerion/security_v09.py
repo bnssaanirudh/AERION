@@ -25,6 +25,11 @@ ENV_HEADER = struct.Struct("!4sB8sQH")   # 23 bytes: magic(4), ver(1), session_i
 ENV_TAG_SIZE = 16                         # Truncated HMAC-SHA256 (128-bit security)
 ENV_MAX_INNER = 1232                      # PacketV2 max (28 + 1200 + 4)
 ENV_MIN_SIZE = ENV_HEADER.size + ENV_TAG_SIZE
+HELLO_MAGIC = b"ASH9"
+HELLO_HEADER = struct.Struct("!4sBB16s")       # 22 bytes: magic(4), ver(1), dev_id_len(1), client_nonce(16)
+OK_MAGIC = b"ASO9"
+OK_BODY = struct.Struct("!4sB8s16s16sI")      # 49 bytes: magic(4), ver(1), sid(8), c_nonce(16), s_nonce(16), ttl_s(4)
+OK_SIZE = OK_BODY.size + ENV_TAG_SIZE         # 65 bytes
 U32_MOD = 1 << 32
 U32_HALF = 1 << 31
 
@@ -157,6 +162,12 @@ class DeviceSession:
     replay: ReplayWindow
     last_u32_ms: int | None = None
     unwrapped_ms: int | None = None
+    tx_seq: int = 0
+
+    def next_tx_seq(self) -> int:
+        s = self.tx_seq
+        self.tx_seq += 1
+        return s
 
     def is_expired(self, now_s: float) -> bool:
         return now_s >= self.expires_s
@@ -334,6 +345,76 @@ class StructuredLogger:
     def __len__(self) -> int:
         with self._lock:
             return len(self._entries)
+
+
+def encode_auth_hello(psk: bytes, device_id: str, client_nonce: bytes) -> bytes:
+    """Build PSK-authenticated ASH9 session-establishment request."""
+    validate_psk(psk)
+    dev_b = device_id.encode("utf-8")
+    if not 1 <= len(dev_b) <= 64:
+        raise SecurityError("ERR_INVALID_DEVICE_ID", "device_id UTF-8 length must be 1..64")
+    if not isinstance(client_nonce, (bytes, bytearray)) or len(client_nonce) != 16:
+        raise SecurityError("ERR_INVALID_NONCE", "client_nonce must be exactly 16 bytes")
+    body = HELLO_HEADER.pack(HELLO_MAGIC, ENV_VERSION, len(dev_b), bytes(client_nonce)) + dev_b
+    tag = hmac.new(bytes(psk), body, hashlib.sha256).digest()[:ENV_TAG_SIZE]
+    return body + tag
+
+
+def decode_auth_hello(psk: bytes, wire: bytes) -> tuple[str, bytes]:
+    """Verify and unpack ASH9 request using constant-time PSK HMAC-SHA256."""
+    validate_psk(psk)
+    if not isinstance(wire, (bytes, bytearray)) or len(wire) < HELLO_HEADER.size + ENV_TAG_SIZE + 1:
+        raise SecurityError("ERR_MALFORMED_HELLO", "truncated ASH9 frame")
+    magic, ver, dev_len, c_nonce = HELLO_HEADER.unpack_from(wire)
+    if magic != HELLO_MAGIC or ver != ENV_VERSION:
+        raise SecurityError("ERR_BAD_MAGIC_VERSION", "invalid ASH9 magic or version")
+    if not 1 <= dev_len <= 64 or len(wire) != HELLO_HEADER.size + dev_len + ENV_TAG_SIZE:
+        raise SecurityError("ERR_INVALID_LENGTH", "ASH9 length mismatch")
+    body = bytes(wire[:-ENV_TAG_SIZE])
+    got_tag = bytes(wire[-ENV_TAG_SIZE:])
+    exp_tag = hmac.new(bytes(psk), body, hashlib.sha256).digest()[:ENV_TAG_SIZE]
+    if not hmac.compare_digest(got_tag, exp_tag):
+        raise SecurityError("ERR_BAD_MAC", "ASH9 authentication tag mismatch")
+    try:
+        dev_id = body[HELLO_HEADER.size:].decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise SecurityError("ERR_INVALID_DEVICE_ID", "device_id is not valid UTF-8") from exc
+    return dev_id, bytes(c_nonce)
+
+
+def encode_auth_ok(psk: bytes, session_id: bytes, client_nonce: bytes, server_nonce: bytes, ttl_s: int) -> bytes:
+    """Build PSK-authenticated ASO9 session-establishment response."""
+    validate_psk(psk)
+    if len(session_id) != 8 or len(client_nonce) != 16 or len(server_nonce) != 16:
+        raise SecurityError("ERR_INVALID_LENGTH", "invalid ASO9 field length")
+    if not 1 <= int(ttl_s) <= 0xFFFFFFFF:
+        raise SecurityError("ERR_INVALID_TTL", "ttl_s out of uint32 range")
+    body = OK_BODY.pack(OK_MAGIC, ENV_VERSION, bytes(session_id), bytes(client_nonce), bytes(server_nonce), int(ttl_s))
+    tag = hmac.new(bytes(psk), body, hashlib.sha256).digest()[:ENV_TAG_SIZE]
+    return body + tag
+
+
+def decode_auth_ok(psk: bytes, wire: bytes, expected_client_nonce: bytes) -> dict:
+    """Verify and unpack ASO9 response binding it to the caller's client_nonce."""
+    validate_psk(psk)
+    if not isinstance(wire, (bytes, bytearray)) or len(wire) != OK_SIZE:
+        raise SecurityError("ERR_MALFORMED_OK", "invalid ASO9 length")
+    magic, ver, sid, c_nonce, s_nonce, ttl_s = OK_BODY.unpack_from(wire)
+    if magic != OK_MAGIC or ver != ENV_VERSION:
+        raise SecurityError("ERR_BAD_MAGIC_VERSION", "invalid ASO9 magic or version")
+    body = bytes(wire[:-ENV_TAG_SIZE])
+    got_tag = bytes(wire[-ENV_TAG_SIZE:])
+    exp_tag = hmac.new(bytes(psk), body, hashlib.sha256).digest()[:ENV_TAG_SIZE]
+    if not hmac.compare_digest(got_tag, exp_tag):
+        raise SecurityError("ERR_BAD_MAC", "ASO9 authentication tag mismatch")
+    if not hmac.compare_digest(bytes(c_nonce), bytes(expected_client_nonce)):
+        raise SecurityError("ERR_NONCE_MISMATCH", "ASO9 client_nonce mismatch")
+    return {
+        "session_id": bytes(sid),
+        "client_nonce": bytes(c_nonce),
+        "server_nonce": bytes(s_nonce),
+        "ttl_s": int(ttl_s),
+    }
 
 
 def scan_for_secrets(root: str | Path = ".") -> list[dict]:

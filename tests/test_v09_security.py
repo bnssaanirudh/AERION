@@ -135,7 +135,10 @@ class TestV09SecurityAndReliability(unittest.TestCase):
                 inner = PacketV2(MSG_DATA_LATENT, self.mcode, i + 1, 1, t_ms[0] + 150, self.sample_q[i, :8].tobytes()).encode()
                 ack_w, ev = gw.handle_packet(gw.sessions.wrap(sess, 0, inner), source_id=did)
                 self.assertEqual(ev["status"], "accepted")
-                self.assertEqual(unpack_ack(PacketV2.decode(ack_w).payload)["status"], ACK_ACCEPTED)
+                # Responses are bidirectionally authenticated in ASV9
+                self.assertEqual(ack_w[:4], b"ASV9")
+                ack_inner = ack_w[23:-16]
+                self.assertEqual(unpack_ack(PacketV2.decode(ack_inner).payload)["status"], ACK_ACCEPTED)
                 if i == 0:
                     saved_pkt = inner
             gw.save_checkpoint(ckpt)
@@ -145,7 +148,8 @@ class TestV09SecurityAndReliability(unittest.TestCase):
             s_new, _ = gw2.create_device_session("esp-0", secrets.token_bytes(16))
             ack_w2, ev2 = gw2.handle_packet(gw2.sessions.wrap(s_new, 0, saved_pkt), source_id="esp-0")
             self.assertEqual(ev2["status"], "duplicate")
-            self.assertEqual(unpack_ack(PacketV2.decode(ack_w2).payload)["status"], ACK_DUPLICATE)
+            self.assertEqual(ack_w2[:4], b"ASV9")
+            self.assertEqual(unpack_ack(PacketV2.decode(ack_w2[23:-16]).payload)["status"], ACK_DUPLICATE)
             # Corrupt checkpoint safely recovered
             ckpt.write_text("{corrupt-json", encoding="utf-8")
             gw3 = self._make_gw(clock_ms=lambda: t_ms[0], checkpoint_path=ckpt)

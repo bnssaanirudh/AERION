@@ -33,6 +33,8 @@ jobs:
       - run: python -m firmware.verify --model orient_robust_uci_clean --windows 128 --output parity_orient_robust.json
       - run: python -m aerion.net_bench_v08 --manifest configs/net_bench_v08_full.json --out-dir /tmp/v08_ci --no-charts
       - run: python -m firmware.verify_policy_v082
+      - run: sudo apt-get update && sudo apt-get install -y libmbedtls-dev
+      - run: python -m firmware.verify_security_v09
       - run: python -m aerion.reliability_bench_v09 --packets 2000 --devices 4 --output /tmp/reliability_v09_ci.json
       - run: python -c "from aerion.security_v09 import scan_for_secrets; hits = scan_for_secrets('.'); assert not hits, hits; print('secret_scan_ok')"
       - run: python scripts/check_links.py
@@ -69,16 +71,17 @@ jobs:
       - run: python -m platformio run -d firmware -e esp32dev
       - run: python -m platformio run -d firmware -e esp32dev_orient_robust
       - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust
-      - run: python -m platformio run -d firmware -e esp32dev -t size
-      - run: python -m platformio run -d firmware -e esp32dev_orient_robust -t size
-      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust -t size
+      - run: python -m platformio run -d firmware -e esp32dev -t size | tee size_esp32dev.txt
+      - run: python -m platformio run -d firmware -e esp32dev_orient_robust -t size | tee size_orient_robust.txt
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust -t size | tee size_wifi_orient_robust.txt
       - run: |
           mkdir -p dist_firmware
-          cp firmware/.pio/build/esp32dev/firmware.bin dist_firmware/aerion-v1.0.0-rc1-esp32dev.bin
-          cp firmware/.pio/build/esp32dev_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc1-orient-robust.bin
-          cp firmware/.pio/build/esp32dev_wifi_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc1-wifi-orient-robust.bin
+          cp firmware/.pio/build/esp32dev/firmware.bin dist_firmware/aerion-v1.0.0-rc2-esp32dev.bin
+          cp firmware/.pio/build/esp32dev_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc2-orient-robust.bin
+          cp firmware/.pio/build/esp32dev_wifi_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc2-wifi-orient-robust.bin
+          cat size_esp32dev.txt size_orient_robust.txt size_wifi_orient_robust.txt > dist_firmware/size_report_rc2.txt
           (cd dist_firmware && sha256sum *.bin > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         with:
-          name: aerion-firmware-v1.0.0-rc1
+          name: aerion-firmware-v1.0.0-rc2
           path: dist_firmware/

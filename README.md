@@ -1,6 +1,6 @@
-# AERION — Deadline-Aware Edge Inference (`v1.0.0-rc1`)
+# AERION — Deadline-Aware Edge Inference (`v1.0.0-rc2`)
 
-> **Release Candidate (`v1.0.0-rc1`) — Awaiting Approval.**  
+> **Release Candidate (`v1.0.0-rc2`) — Awaiting Approval.**  
 > `v0.6_baseline` (`evidence/encoder.npz`) remains the **default deployed model**. Final publication and any default-model promotion require explicit review and physical ESP32 + MPU6050 hardware validation.
 
 **AERION** compresses 50 Hz 6-axis IMU windows (`3,072 B` raw) into a **single nested `48`-byte `int8` latent vector** whose **`8 / 24 / 48`-byte prefixes** classify independently — reducing wire payload by **96–98%** under hard deadlines, with SO(3) orientation robustness, zero-heap ESP32 C++17 firmware, authenticated sessions, replay protection, and reproducible evidence.
@@ -104,13 +104,13 @@ python scripts/check_links.py
 | Live 3–5 Min Demo Script | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 | Interview Prep (30 Q&A) | [`docs/INTERVIEW_PREP.md`](docs/INTERVIEW_PREP.md) |
 | Verified Resume Bullets | [`docs/RESUME_BULLETS.md`](docs/RESUME_BULLETS.md) |
-| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc1.json`](RELEASE_MANIFEST_v1.0.0-rc1.json) |
+| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc2.json`](RELEASE_MANIFEST_v1.0.0-rc2.json) |
 | Versioned Technical Reports | [`V0.6_REPORT.md`](V0.6_REPORT.md) · [`V0.7_REPORT.md`](V0.7_REPORT.md) · [`V0.7_QUALIFICATION_REPORT.md`](V0.7_QUALIFICATION_REPORT.md) · [`V0.8_NETWORK_REPORT.md`](V0.8_NETWORK_REPORT.md) · [`V0.8.2_ADAPTIVE_POLICY_REPORT.md`](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [`V0.8_HARDWARE_REPORT.md`](V0.8_HARDWARE_REPORT.md) · [`V0.9_RELIABILITY_REPORT.md`](V0.9_RELIABILITY_REPORT.md) |
 
 ---
 
 ## Release Candidate Approval Checklist
-- [x] All `111` tests, Playwright UI check, C++17 parity, secret scan, and 3 PlatformIO ESP32 builds green in CI.
-- [x] Docker, install scripts, `.env.example`, link validation, and `RELEASE_MANIFEST_v1.0.0-rc1.json` committed.
+- [x] All `114` tests, Playwright UI check, C++17 `policy_v082.h` parity, `mbedTLS` `ASV9` golden-vector parity, secret scan, and 3 PlatformIO ESP32 builds green in CI.
+- [x] Docker, install scripts, `.env.example`, link validation, and `RELEASE_MANIFEST_v1.0.0-rc2.json` committed.
 - [ ] Physical ESP32 + MPU6050 + Wi-Fi AP HIL validation (`PENDING_HARDWARE`).
 - [ ] Explicit human approval to tag final `v1.0.0`, merge PR into `main`, and decide whether to promote `orient_robust_uci_clean` over `v0.6_baseline`.

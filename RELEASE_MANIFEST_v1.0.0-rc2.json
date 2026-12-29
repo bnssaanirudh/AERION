@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "release_version": "1.0.0-rc2",
+  "release_status": "release_candidate_awaiting_approval",
+  "generated_utc": "2026-12-29T11:58:26.344078+00:00",
+  "default_model_id": "v0.6_baseline",
+  "default_model_replaced": false,
+  "final_release_published": false,
+  "physical_hardware_status": "PENDING_HARDWARE",
+  "embedded_security": {
+    "protocol": "ASV9 + ASH9/ASO9",
+    "crypto_backend_esp32": "mbedTLS (mbedtls_md_hmac SHA-256 + RFC 5869 HKDF-SHA256)",
+    "wire_encryption": false,
+    "mutual_tls": false,
+    "legacy_v2_downgrade": "explicit_opt_in_only (-DAERION_ALLOW_LEGACY_V2_DEV=1 / require_auth=False)",
+    "golden_vectors": "tests/golden_asv9_vectors.json",
+    "ci_verifier": "firmware/verify_security_v09.py",
+    "firmware_size_report": "CI artifact aerion-firmware-v1.0.0-rc2/size_report_rc2.txt (not fabricated locally)"
+  },
+  "models": {
+    "v0.6_baseline": {
+      "path": "evidence/encoder.npz",
+      "sha256": "27d5f48f556a0fe7689a9e00562d28e81312f5ee7d932016b2e0e41048017db8",
+      "is_default": true,
+      "preprocess_version": "baseline_v0.6",
+      "n_features": 258
+    },
+    "orient_robust_uci_clean": {
+      "path": "evidence/v0.7/orient_robust_uci_clean/encoder.npz",
+      "sha256": "af92e6a537f3a3898449a521fecc3d31a8594ed0a7d713517d58b3e91d538cb9",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_uci_clean": {
+      "path": "evidence/v0.7/hybrid_uci_clean/encoder.npz",
+      "sha256": "26075708c36486a0261a7b93946609958a24ddeb6ec0b59f7464ec7eb8011108",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_uci_aug": {
+      "path": "evidence/v0.7/orient_robust_uci_only/encoder.npz",
+      "sha256": "ba8252ffa44f2b23829911ec2f56f9a2bd6cf17ab357cd628ad902fa40b0a261",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_uci_aug": {
+      "path": "evidence/v0.7/hybrid_uci_only/encoder.npz",
+      "sha256": "41ebba9da42bcb40f71d1dcd7df3799eddece07d25be23bd05516acb2dc85fd8",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_combined": {
+      "path": "evidence/v0.7/orient_robust_combined/encoder.npz",
+      "sha256": "ff26009a0d4d7f6ed8ac85c2808a1b50ebf1d1d95fa615321bfbaa357ce26266",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_combined": {
+      "path": "evidence/v0.7/hybrid_combined/encoder.npz",
+      "sha256": "67ac636ea8fcb1616050e96a940032a49caf94bea796209d70001a2cf6bc5337",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_hhar_device_holdout": {
+      "path": "evidence/v0.7/orient_robust_hhar_device_holdout/encoder.npz",
+      "sha256": "c34c243cf4c97dce1ad03eee7d778a3c8b184f2e4e5145d8708252e4d8ba5096",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    }
+  },
+  "firmware_sha256": {
+    "firmware/firmware.ino": "b61bd63d3177e2e4479b9c2228bc51841cd1666dbeebc7f351cc6508c1143502",
+    "firmware/inference.h": "2ece272666f482f0de06f76830f9f8f06a191e1883b677cf628c775cbc25bf9d",
+    "firmware/aerion_features.h": "e63a1166cd5241ef0da77732f9e1572bd7638e67c29bded3f13cea23aa20830f",
+    "firmware/mpu6050_driver.h": "1cf1549f75b9e6b865b4068e07eda7b2f76bf6deba03108c2848fa72fb5a9754",
+    "firmware/ring_buffer.h": "c2b77966a7198e19185d3c31b0f7771d7e4b74544f81bb1288bdb1b301f38686",
+    "firmware/protocol_v2.h": "45fdf2c2aa0483d74dc4afa83e702a086f899b9130587a959ea1dccec5952484",
+    "firmware/wifi_transport.h": "69a94f78cd97ed30d031e775812fcb26b7c0be87bfc7cd9071717421915666bf",
+    "firmware/policy_v082.h": "60c7edfb53188ae7d06deff27945204fd8ea35e4f73a5c316448c5a74f20c4ba",
+    "firmware/security_v09.h": "1db31f310a59dc5d036a6554c55f442c2b1d22268a0fc8ce1b87e973ad5b2cee",
+    "firmware/wifi_secrets.example.h": "1341fbc5a3a2d7dce363e83f436823419c2e8232af981866be040838c21c6698",
+    "firmware/platformio.ini": "45976ab7a8a8a1df911dac64e37b696bbd57a04475a17c023d59aeef38642322"
+  },
+  "golden_vectors_sha256": "395e2e750f236e562de8ef76c1679eb0b46cecd94b84d722963a14bc5b4b7fe7",
+  "dataset_hashes": {
+    "UCI_HAR": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+  },
+  "secret_scan_findings": [],
+  "firmware_ci_artifacts": [
+    "aerion-v1.0.0-rc2-esp32dev.bin",
+    "aerion-v1.0.0-rc2-orient-robust.bin",
+    "aerion-v1.0.0-rc2-wifi-orient-robust.bin",
+    "size_report_rc2.txt",
+    "SHA256SUMS.txt"
+  ]
+}
