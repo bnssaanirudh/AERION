@@ -28,6 +28,12 @@ jobs:
                       assert math.isclose(float(a[k]), float(b[k]), abs_tol=1e-8), (k,a,b)
           PY
       - run: python firmware/export.py && python -m firmware.verify
+      - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
+      - run: python -m firmware.verify --model orient_robust_uci_clean --windows 128 --output parity_orient_robust.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-parity-v072
+          path: parity_orient_robust.json
   monitor:
     runs-on: ubuntu-latest
     steps:
@@ -47,4 +53,8 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt platformio
       - run: python firmware/export.py
-      - run: python -m platformio run -d firmware
+      - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
+      - run: python -m platformio run -d firmware -e esp32dev
+      - run: python -m platformio run -d firmware -e esp32dev_orient_robust
+      - run: python -m platformio run -d firmware -e esp32dev -t size
+      - run: python -m platformio run -d firmware -e esp32dev_orient_robust -t size
