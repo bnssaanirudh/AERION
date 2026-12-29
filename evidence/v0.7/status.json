@@ -2,8 +2,9 @@
   "aerion_version": "0.7.1",
   "scope": "leakage_fixed_manifest_bound_evaluation_and_real_cpu_experiments",
   "baseline_commit": "e3626afea109403cba3f1ea0089b73b37775ad45",
-  "previous_reviewed_commit": "160ad1855ff43747257d3c0208fa35e322a9a886",
+  "previous_reviewed_commit": "0ad9ba2dac4c52865b17f4317c1e04dfefad2ac6",
   "branch": "feature/v0.7-cross-device-generalization",
+  "default_deployed_model_id": "v0.6_baseline",
   "default_deployed_model_changed": false,
   "historical_evidence_modified": false,
   "v06_evidence_integrity": {
@@ -13,16 +14,30 @@
     "network_replay.csv": "EXACT",
     "loopback.json": "MATCH_LF_NORMALIZED"
   },
-  "github_ci_prior_commit_160ad18": {
-    "run_id": 52453488562,
-    "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52453488562",
-    "workflow": "transport-tests",
-    "status": "completed",
-    "conclusion": "success",
-    "jobs": {
-      "test": "success",
-      "monitor": "success",
-      "esp32": "success"
+  "github_ci_verified_runs": {
+    "160ad18": {
+      "run_id": 52453488562,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52453488562",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "0ad9ba2": {
+      "run_id": 52457185505,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52457185505",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
     }
   },
   "datasets_verified": {
@@ -52,23 +67,43 @@
   "local_checks": {
     "unit_tests": {
       "command": "python -m unittest discover -s tests -v",
-      "total": 60,
-      "passed": 60,
+      "total": 64,
+      "passed": 64,
       "failed": 0,
-      "includes_leakage_regression_tests": true
+      "includes_leakage_regression_tests": true,
+      "includes_registry_integration_tests": true
+    },
+    "recovery_csv_parity": {
+      "command": "python -m aerion.recovery --output <tmp>/recovery.csv",
+      "rows": 45,
+      "passed": true,
+      "abs_tol": 1e-8
     },
     "firmware_cpp_parity": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
       "reason": "g++ not installed locally"
     },
     "esp32_platformio_build": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
       "reason": "platformio not installed locally"
     },
     "dashboard_playwright_check": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
       "reason": "playwright not installed locally"
     }
+  },
+  "model_registry": {
+    "module": "aerion/registry.py",
+    "default_model_id": "v0.6_baseline",
+    "registered_models": 8,
+    "all_sha256_verified": true,
+    "pipeline_modules_integrated": [
+      "aerion/registry.py",
+      "aerion/udp.py",
+      "aerion/packed_gateway.py",
+      "aerion/evaluate.py",
+      "aerion/live.py"
+    ]
   },
   "promotion_targets": {
     "min_hhar_macro_f1_gain_pp": 5.0,
