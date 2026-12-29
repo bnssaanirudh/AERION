@@ -92,13 +92,14 @@ int main() {
             printf("UNWRAP %d %llu %zu\n", ok ? 1 : 0, (unsigned long long)rseq, ok ? il : 0);
         } else if (strcmp(cmd, "REPLAY") == 0) {
             aerion::sec_v09::ReplayWindow64 rw;
-            printf("REPLAY %d %d %d %d %d %d\n",
-                   rw.check_and_record(10),
-                   rw.check_and_record(10),
-                   rw.check_and_record(5),
-                   rw.check_and_record(5),
-                   rw.check_and_record(100),
-                   rw.check_and_record(20));
+            // Sequential statements: C++ function-argument evaluation order is unspecified.
+            int r0 = rw.check_and_record(10) ? 1 : 0;
+            int r1 = rw.check_and_record(10) ? 1 : 0;
+            int r2 = rw.check_and_record(5) ? 1 : 0;
+            int r3 = rw.check_and_record(5) ? 1 : 0;
+            int r4 = rw.check_and_record(100) ? 1 : 0;
+            int r5 = rw.check_and_record(20) ? 1 : 0;
+            printf("REPLAY %d %d %d %d %d %d\n", r0, r1, r2, r3, r4, r5);
         } else if (strcmp(cmd, "ROLLOVER") == 0) {
             uint64_t u = aerion::sec_v09::unwrap_u32_ms(0xFFFFFFF0ull, true, 0x00000020u);
             printf("ROLLOVER %llu\n", (unsigned long long)u);
