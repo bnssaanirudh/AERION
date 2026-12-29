@@ -40,7 +40,7 @@ class FirmwareExportTests(unittest.TestCase):
     def test_no_dynamic_allocation_in_embedded_headers(self):
         forbidden = ("malloc(", "calloc(", "realloc(", "free(", "new ", "delete ", "std::vector", "String ")
         fw = Path("firmware")
-        for fname in ("features.h", "inference.h", "ring_buffer.h", "mpu6050_driver.h", "firmware.ino"):
+        for fname in ("aerion_features.h", "inference.h", "ring_buffer.h", "mpu6050_driver.h", "firmware.ino"):
             content = (fw / fname).read_text(encoding="utf-8")
             for token in forbidden:
                 self.assertNotIn(token, content, f"unexpected dynamic allocation token {token!r} in {fname}")

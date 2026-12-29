@@ -91,16 +91,42 @@
       "passed": true,
       "abs_tol": 1e-8
     },
-    "firmware_cpp_parity": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
-      "reason": "g++ not installed locally"
+    "firmware_cpp_parity_v06": {
+      "status": "PASS_WSL_GPP_AND_CI_CHECKING",
+      "real_latent_labels_matched": 2947,
+      "synthetic_feature_labels_matched": 256,
+      "max_code_delta": 0
+    },
+    "firmware_cpp_parity_orient_robust_v1": {
+      "status": "PASS_REAL_UCI_HAR_WINDOWS",
+      "report": "evidence/v0.7/firmware_parity_orient_robust.json",
+      "compiler": "g++ (Ubuntu 15.2.0) -std=c++11 -O2 via WSL",
+      "window_source": "real_uci_har_test:256",
+      "feature_max_abs_err": 0.0,
+      "feature_mean_abs_err": 0.0,
+      "max_code_delta": 0,
+      "saved_latent_labels_matched": {
+        "8": 2947,
+        "24": 2947,
+        "48": 2947
+      },
+      "window_class_agreement_rate": {
+        "8": 1.0,
+        "24": 1.0,
+        "48": 1.0
+      },
+      "ring_buffer_tests": "PASS",
+      "mpu6050_conversion_tests": "PASS"
     },
     "esp32_platformio_build": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
-      "reason": "platformio not installed locally"
+      "status": "CI_GREEN_BOTH_ENVS_ON_2c9e255_AND_47d2fb1",
+      "environments": [
+        "esp32dev",
+        "esp32dev_orient_robust"
+      ]
     },
     "dashboard_playwright_check": {
-      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2",
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2_6a3515a_2c9e255_47d2fb1",
       "reason": "playwright not installed locally"
     }
   },

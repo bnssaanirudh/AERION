@@ -1,5 +1,5 @@
 #pragma once
-#include <cmath>
+#include <math.h>
 #include <stdint.h>
 
 #ifdef AERION_USE_ORIENT_ROBUST
@@ -7,7 +7,7 @@
 #else
 #include "weights.h"
 #endif
-#include "features.h"
+#include "aerion_features.h"
 
 #ifndef AERION_N_FEATURES
 #define AERION_N_FEATURES 258
@@ -51,9 +51,9 @@ inline void encode_dims(const float* feat, int8_t* q, int out_dim) {
         float s = param_b1[j];
         for (int i = 0; i < AERION_N_FEATURES; ++i) {
             float f = (feat[i] - param_mean[i]) / param_std[i];
-            s += std::fmax( -10.f, std::fmin(10.f, f)) * param_w1[i * AERION_HIDDEN + j];
+            s += fmaxf(-10.f, fminf(10.f, f)) * param_w1[i * AERION_HIDDEN + j];
         }
-        h[j] = std::tanh(s);
+        h[j] = tanhf(s);
     }
     const int n = out_dim < AERION_LATENT_DIM ? out_dim : AERION_LATENT_DIM;
     for (int j = 0; j < n; ++j) {
@@ -61,9 +61,9 @@ inline void encode_dims(const float* feat, int8_t* q, int out_dim) {
         for (int i = 0; i < AERION_HIDDEN; ++i) {
             s += h[i] * param_w2[i * AERION_LATENT_DIM + j];
         }
-        float z = std::tanh(s);
-        float clipped = std::fmax(-1.f, std::fmin(1.f, z));
-        q[j] = static_cast<int8_t>(std::nearbyint(clipped * 127.f));
+        float z = tanhf(s);
+        float clipped = fmaxf(-1.f, fminf(1.f, z));
+        q[j] = static_cast<int8_t>(nearbyintf(clipped * 127.f));
     }
 }
 

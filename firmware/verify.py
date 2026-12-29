@@ -4,7 +4,7 @@ Default (no flags) runs the original v0.6 base-encoder check against
 evidence/encoder.npz and evidence/test_latents.npz.
 
 With --model orient_robust_uci_clean, compiles and verifies:
-  - C++ orient_robust_v1 feature extraction (features.h) vs Python
+  - C++ orient_robust_v1 feature extraction (aerion_features.h) vs Python
   - C++ 8/24/48-byte int8 encoding & classification (inference.h) vs Python
   - Bounded 128-sample ring buffer behavior (ring_buffer.h)
   - MPU6050 raw-to-units & calibration conversion (mpu6050_driver.h)
