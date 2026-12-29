@@ -44,7 +44,13 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium --only-shell
-      - run: python tests/browser_check.py
+      - run: AERION_SCREENSHOTS=1 python tests/browser_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots-v074
+          path: |
+            dashboard_desktop.png
+            dashboard_mobile.png
   esp32:
     runs-on: ubuntu-latest
     steps:

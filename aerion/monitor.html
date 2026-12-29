@@ -1,49 +1,533 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AERION | UDP monitor</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AERION | Edge Intelligence &amp; Network Operations</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a111b;color:#e9f1fa;font:16px system-ui}
-main{max-width:1020px;margin:auto;padding:5vh 5%}header,form,.line{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-header{color:#69e0c2;letter-spacing:.18em;font-weight:750}small,label,p{color:#a6b8cd}
-h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.045em;margin:30px 0 6px}p{margin:6px 0 25px}
-button,select{font:inherit;border:1px solid #334459;border-radius:8px;padding:12px;background:#152133;color:inherit}
-button{margin-left:auto;cursor:pointer;background:#65e3bf;color:#08231c;font-weight:700}button:disabled{opacity:.55}
-section,.stats{margin-top:24px;border:1px solid #29384b;border-radius:14px;background:#101c2b;padding:22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}strong{display:block;font-size:28px;font-variant-numeric:tabular-nums}
-.line{justify-content:space-between}#plot{display:flex;gap:1%;height:158px;align-items:end;margin:18px 0;border-bottom:1px solid #47546b;background:repeating-linear-gradient(0deg,transparent 0 49px,#233349 49px 50px)}
-i{flex:1;background:#63dbbd;min-height:3px;border-radius:3px 3px 0 0}#log{max-height:175px;overflow:auto;font:14px/2 monospace;color:#a6b8cd}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}button,select{width:100%}section{padding:16px}}
-</style><main><header>AERION <small>UDP / LOOPBACK</small></header>
-<h1>Delivery monitor</h1><p>24 recorded sensor windows · 150 ms deadline · local fault injection</p>
-<form><select aria-label="Fault scenario" id="fault"><option value="clean">Clean link</option><option value="drop_data">Drop first packet</option><option value="drop_ack">Suppress first ACK</option><option value="blackout">Blackout</option></select>
-<label><input type="checkbox" id="retry" checked> Allow one retry</label><button>Run experiment</button></form>
-<div class="stats"><div><small>Confirmed</small><strong id="confirmed">—</strong></div><div><small>Retries</small><strong id="retries">—</strong></div><div><small>Inferences</small><strong id="inferred">—</strong></div><div><small>Duplicates</small><strong id="duplicates">—</strong></div></div>
-<section><div class="line"><b>ACK time (ms)</b><small id="state" role="status">Ready</small></div>
-<div id="plot"></div><small>Green · confirmed &nbsp; Amber · confirmed after retry &nbsp; Red · timeout at 150 ms</small></section>
-<section><div class="line"><b>Window log</b><small id="traffic">Gateway totals appear after each run</small></div><div id="log"></div></section></main>
+:root{
+  --bg:#070d16;--panel:#0e1826;--panel-alt:#132033;--border:#22324a;
+  --text:#eaf1fa;--muted:#9cb1c9;--teal:#5eead4;--teal-dim:#123836;
+  --amber:#f5b942;--red:#f87171;--blue:#60a5fa;--purple:#c084fc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 20px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:800;letter-spacing:.16em;color:var(--teal);font-size:17px}
+.brand span{font-weight:500;letter-spacing:.04em;color:var(--muted);font-size:12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid var(--border);background:var(--panel-alt);color:var(--muted)}
+.badge.replay{color:var(--teal);border-color:#205450;background:#0d2525}
+.badge.sim{color:var(--blue);border-color:#22436b;background:#0d1f36}
+.badge.pending{color:var(--amber);border-color:#5a4319;background:#261d0b}
+.badge.pass{color:var(--teal);border-color:#205450;background:#0d2525}
+.badge.fail{color:var(--red);border-color:#5c2428;background:#291215}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+nav a{padding:6px 11px;border-radius:8px;background:var(--panel);border:1px solid var(--border);color:var(--muted);font-size:12px;font-weight:600}
+nav a:hover{color:var(--text);border-color:var(--teal);text-decoration:none}
+h1{font-size:clamp(22px,3.6vw,34px);letter-spacing:-.03em;margin:4px 0 4px}
+h2{font-size:16px;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:13px;margin:0 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sub{color:var(--muted);margin:0 0 16px;font-size:13px}
+section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-top:18px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+form.ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+select,button,input[type=number]{font:inherit;border:1px solid var(--border);border-radius:8px;padding:9px 12px;background:var(--panel-alt);color:var(--text)}
+button.primary{background:var(--teal);color:#06231e;border-color:var(--teal);font-weight:700;cursor:pointer;margin-left:auto}
+button.sec{cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+label.inline{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel-alt);border:1px solid var(--border);border-radius:10px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.kpi strong{display:block;font-size:24px;margin-top:2px;font-variant-numeric:tabular-nums}
+#plot{display:flex;gap:1%;height:150px;align-items:end;margin:12px 0 8px;border-bottom:1px solid #415570;background:repeating-linear-gradient(0deg,transparent 0 49px,#1d2c42 49px 50px)}
+#plot i{flex:1;background:var(--teal);min-height:3px;border-radius:3px 3px 0 0;max-width:3.6%}
+.legend{font-size:12px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:10px 0 4px}
+.timeline .cell{height:22px;border-radius:4px;background:var(--panel-alt);border:1px solid var(--border);font-size:10px;display:flex;align-items:center;justify-content:center;color:#06231e;font-weight:700}
+#log{max-height:150px;overflow:auto;font:12px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dev-card{background:var(--panel-alt);border:1px solid var(--border);border-radius:10px;padding:12px}
+.chart-box{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th{background:var(--panel-alt);color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+.bar-row{display:grid;grid-template-columns:150px 1fr 78px;gap:8px;align-items:center;margin:7px 0;font-size:12px}
+.bar-track{height:10px;background:#192638;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--teal)}
+.cm-grid{display:grid;gap:3px;margin-top:8px}
+.cm-cell{padding:8px 4px;border-radius:5px;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.06)}
+.cm-hdr{color:var(--muted);font-size:10px;text-align:center;font-weight:700;padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:16px;color:var(--muted);background:var(--bg);border:1px dashed var(--border);border-radius:10px;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(max-width:520px){
+  .wrap{padding:12px}
+  form.ctrl select,form.ctrl button.primary{width:100%;margin-left:0}
+  .bar-row{grid-template-columns:108px 1fr 64px;font-size:11px}
+  section{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">AERION <span>EDGE INTELLIGENCE &amp; NETWORK OPS · v0.7.4</span></div>
+    <div class="badges">
+      <span class="badge replay">RECORDED REPLAY · LOOPBACK</span>
+      <span class="badge sim">SIMULATION · IMPAIRMENT</span>
+      <span class="badge pending" id="hw-badge">PHYSICAL ESP32 · PENDING</span>
+    </div>
+  </header>
+
+  <nav aria-label="Dashboard sections">
+    <a href="#live">Live Ops</a>
+    <a href="#devices">Devices</a>
+    <a href="#sensors">IMU Replay</a>
+    <a href="#network">Network &amp; Prefixes</a>
+    <a href="#models">Models &amp; Benchmarks</a>
+    <a href="#matrix">Confusion &amp; Per-Device</a>
+    <a href="#history">History &amp; Export</a>
+  </nav>
+
+  <main>
+    <h1>Deadline-aware edge inference console</h1>
+    <p class="sub">Real-time local UDP feedback loop paired with verified UCI HAR / HHAR experimental evidence. No synthetic telemetry or unverified hardware claims.</p>
+
+    <section id="live">
+      <div class="sec-head">
+        <h2>Live UDP delivery &amp; fault injection</h2>
+        <span class="badge replay">RECORDED REPLAY</span>
+      </div>
+      <form class="ctrl">
+        <select aria-label="Fault scenario" id="fault">
+          <option value="clean">Clean link</option>
+          <option value="drop_data">Drop first packet</option>
+          <option value="drop_ack">Suppress first ACK</option>
+          <option value="blackout">Blackout</option>
+        </select>
+        <select aria-label="Model version" id="model-select">
+          <option value="v0.6_baseline">v0.6_baseline (default)</option>
+          <option value="orient_robust_uci_clean">orient_robust_uci_clean (v0.7.1)</option>
+          <option value="hybrid_uci_clean">hybrid_uci_clean (v0.7.1)</option>
+        </select>
+        <label class="inline"><input type="checkbox" id="retry" checked> Allow one retry</label>
+        <button class="primary">Run experiment</button>
+      </form>
+
+      <div class="stats">
+        <div class="kpi"><small>Confirmed</small><strong id="confirmed">—</strong></div>
+        <div class="kpi"><small>Retries</small><strong id="retries">—</strong></div>
+        <div class="kpi"><small>Inferences</small><strong id="inferred">—</strong></div>
+        <div class="kpi"><small>Duplicates</small><strong id="duplicates">—</strong></div>
+      </div>
+
+      <div class="sec-head">
+        <h3>ACK latency (ms) · 150 ms deadline</h3>
+        <small id="state" role="status" class="mono">Ready</small>
+      </div>
+      <div id="plot" role="img" aria-label="Per-window ACK latency bar chart"></div>
+      <div class="legend">Teal · confirmed &nbsp;|&nbsp; Amber · confirmed after retry &nbsp;|&nbsp; Red · timeout at 150 ms</div>
+
+      <div style="margin-top:14px">
+        <div class="sec-head"><h3>Inference activity timeline</h3><small id="traffic" class="mono">Gateway totals appear after each run</small></div>
+        <div class="timeline" id="timeline" aria-label="Per-window activity prediction timeline"></div>
+      </div>
+
+      <div style="margin-top:12px">
+        <h3>Window event log</h3>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <section id="devices">
+      <div class="sec-head">
+        <h2>Connected-device overview</h2>
+        <span class="badge pending">0 PHYSICAL BOARDS CONNECTED</span>
+      </div>
+      <div class="grid2" id="device-cards">
+        <div class="empty">Loading device status…</div>
+      </div>
+    </section>
+
+    <section id="sensors">
+      <div class="sec-head">
+        <h2>Recorded IMU waveforms (UCI HAR test split)</h2>
+        <div class="actions">
+          <span class="badge replay" id="imu-source">RECORDED REPLAY</span>
+          <button type="button" class="sec" id="imu-prev">Prev</button>
+          <span class="mono" id="imu-meta">—</span>
+          <button type="button" class="sec" id="imu-next">Next</button>
+        </div>
+      </div>
+      <div class="grid2" id="imu-charts">
+        <div class="chart-box"><h3>Total Acceleration (g) · X / Y / Z</h3><svg id="acc-svg" viewBox="0 0 520 150" role="img" aria-label="Accelerometer waveform"></svg></div>
+        <div class="chart-box"><h3>Body Gyroscope (rad/s) · X / Y / Z</h3><svg id="gyro-svg" viewBox="0 0 520 150" role="img" aria-label="Gyroscope waveform"></svg></div>
+      </div>
+      <div id="imu-empty" class="empty" style="display:none"></div>
+    </section>
+
+    <section id="network">
+      <div class="sec-head">
+        <h2>Network impairment &amp; adaptive representation breakdown</h2>
+        <div class="actions">
+          <span class="badge sim">SIMULATION · VIRTUAL CLOCK</span>
+          <select id="scenario-select" aria-label="Network impairment scenario"></select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3>Deadline success rate &amp; macro-F1</h3>
+          <div id="net-bars"></div>
+        </div>
+        <div>
+          <h3>Wire bytes per window &amp; latency (p50/p95/p99)</h3>
+          <div class="table-wrap"><table id="net-table"><thead><tr><th>Strategy</th><th>B/win</th><th>Retx</th><th>Rec / FB</th><th>p50/p95/p99 ms</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <h3>Prefix comparison: v0.6 baseline vs orient_robust_uci_clean (8 / 24 / 48 B)</h3>
+        <div id="prefix-bars"></div>
+      </div>
+    </section>
+
+    <section id="models">
+      <div class="sec-head">
+        <h2>Baseline vs candidate model comparisons</h2>
+        <div class="actions">
+          <span class="badge replay">REAL DATA · FROZEN &amp; MANIFEST-BOUND</span>
+          <select id="prefix-select" aria-label="Representation prefix bytes">
+            <option value="8">8 bytes</option>
+            <option value="24">24 bytes</option>
+            <option value="48">48 bytes</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="model-table">
+          <thead><tr><th>Model</th><th>Protocol</th><th>Features</th><th>UCI F1</th><th>HHAR F1</th><th>Δ HHAR</th><th>Target</th><th>Ckpt KB</th><th>CPU ms</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin:10px 0 0">Note: <b>HHAR-trained</b> and <b>device-holdout</b> rows use manifest-bound held-out test sets and are never mixed with frozen zero-shot transfer promotion checks.</p>
+    </section>
+
+    <section id="matrix">
+      <div class="sec-head">
+        <h2>Confusion matrix &amp; per-device performance</h2>
+        <div class="actions">
+          <select id="cm-model" aria-label="Confusion matrix model">
+            <option value="v06_baseline">v06_baseline (frozen)</option>
+            <option value="orient_robust_uci_clean">orient_robust_uci_clean (frozen)</option>
+            <option value="hybrid_uci_clean">hybrid_uci_clean (frozen)</option>
+            <option value="orient_robust_uci_aug">orient_robust_uci_aug (frozen)</option>
+            <option value="hybrid_uci_aug">hybrid_uci_aug (frozen)</option>
+          </select>
+          <select id="cm-dataset" aria-label="Confusion matrix dataset">
+            <option value="uci_har">UCI HAR test (6×6)</option>
+            <option value="hhar">HHAR (5×6)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3 id="cm-title">Confusion matrix</h3>
+          <div id="cm-container"></div>
+        </div>
+        <div>
+          <h3>HHAR per-device accuracy &amp; macro-F1 (selected model &amp; prefix)</h3>
+          <div class="table-wrap">
+            <table id="dev-table"><thead><tr><th>Device</th><th>Type</th><th>n</th><th>Acc</th><th>Macro-F1</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="sec-head">
+        <h2>Experiment history &amp; export</h2>
+        <div class="actions">
+          <a class="badge replay" href="/api/export/history.json">Export JSON</a>
+          <a class="badge replay" href="/api/export/history.csv">Export CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="history-table">
+          <thead><tr><th>#</th><th>UTC</th><th>Model</th><th>Fault</th><th>Retry</th><th>Confirmed</th><th>Inferred</th><th>Dup</th><th>Bytes</th></tr></thead>
+          <tbody><tr><td colspan="9" style="color:var(--muted)">No live runs recorded in this server session yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
 <script>
-const $=id=>document.getElementById(id),form=document.querySelector('form');
+const $=id=>document.getElementById(id);
+const form=document.querySelector('form.ctrl');
+const CLASSES=['walk','up','down','sit','stand','lay'];
+const FULL_CLASSES=['walking','upstairs','downstairs','sitting','standing','laying'];
+let cache={frozen:null,combined:null,holdout:null,net:null,overview:null,imuIdx:0};
+
 form.onsubmit=async e=>{
- e.preventDefault();let n=0,c=0,r=0,done=false;
- const url='/run/'+$('fault').value+'/'+Number($('retry').checked);
- for(const x of form.elements)x.disabled=true;
- for(const k of ['confirmed','retries','inferred','duplicates'])$(k).textContent='—';
- $('log').replaceChildren();$('plot').replaceChildren();$('state').textContent='Running';$('traffic').textContent='Waiting for gateway totals';
- function render(a){
-  if(a.events){done=true;$('state').textContent='Complete';$('inferred').textContent=a.inferences;$('duplicates').textContent=a.duplicates;$('traffic').textContent=a.application_bytes+' application bytes';return}
-  n++;c+=Number(a.confirmed);r+=Number(a.attempts===2);
-  $('confirmed').textContent=c+' / '+n;$('retries').textContent=r;$('state').textContent=n+' / 24';
-  let bar=document.createElement('i'),line=document.createElement('div');
-  bar.style.height=(a.elapsed_ms??150)/1.5+'%';bar.style.maxWidth='3.2%';
-  bar.style.background=!a.confirmed?'#f88787':a.attempts===2?'#efbe62':'#63dbbd';
-  line.textContent=bar.title='Window '+n+' · '+a.attempts+' sent · '+(a.confirmed?'ACK '+a.elapsed_ms+' ms':'timeout');
-  $('plot').append(bar);$('log').prepend(line);
- }
- try{
-  let res=await fetch(url,{method:'POST'});if(!res.ok)throw Error();
-  let reader=res.body.pipeThrough(new TextDecoderStream()).getReader(),buf='';
-  while(true){let part=await reader.read();if(part.done)break;buf+=part.value;let rows=buf.split('\n');buf=rows.pop();rows.forEach(s=>render(JSON.parse(s)))}
-  if(!done)throw Error()
- }catch{$('state').textContent='Run interrupted. Check the local server.'}
- finally{for(const x of form.elements)x.disabled=false}
+  e.preventDefault();
+  let n=0,c=0,r=0,done=false;
+  const m=$('model-select').value;
+  const url='/run/'+$('fault').value+'/'+Number($('retry').checked)+'?model='+encodeURIComponent(m);
+  for(const x of form.elements)x.disabled=true;
+  for(const k of ['confirmed','retries','inferred','duplicates'])$(k).textContent='—';
+  $('log').replaceChildren();$('plot').replaceChildren();$('timeline').replaceChildren();
+  $('state').textContent='Running';$('traffic').textContent='Waiting for gateway totals';
+  function render(a){
+    if(a.events){
+      done=true;$('state').textContent='Complete';
+      $('inferred').textContent=a.inferences;$('duplicates').textContent=a.duplicates;
+      $('traffic').textContent=a.application_bytes+' application bytes · '+(a.model_id||m);
+      refreshHistory();
+      return;
+    }
+    n++;c+=Number(a.confirmed);r+=Number(a.attempts===2);
+    $('confirmed').textContent=c+' / '+n;$('retries').textContent=r;$('state').textContent=n+' / 24';
+    const bar=document.createElement('i');
+    bar.style.height=((a.elapsed_ms??150)/1.5)+'%';
+    bar.style.background=!a.confirmed?'#f87171':a.attempts===2?'#f5b942':'#5eead4';
+    bar.title='Window '+n+' · '+a.attempts+' sent · '+(a.confirmed?'ACK '+a.elapsed_ms+' ms':'timeout');
+    $('plot').append(bar);
+    const cell=document.createElement('div');
+    cell.className='cell';
+    cell.style.background=!a.confirmed?'#f87171':a.attempts===2?'#f5b942':'#5eead4';
+    cell.textContent=(a.prediction!=null?a.prediction:'—');
+    cell.title='W'+n+' pred='+(a.prediction!=null?FULL_CLASSES[a.prediction]:'none')+' '+(a.confirmed?'ACK':'timeout');
+    $('timeline').append(cell);
+    const line=document.createElement('div');
+    line.textContent='W'+String(n).padStart(2,'0')+' | sent='+a.attempts+' | '+(a.confirmed?'ACK '+a.elapsed_ms+'ms':'TIMEOUT')+' | pred='+(a.prediction!=null?CLASSES[a.prediction]:'—');
+    $('log').prepend(line);
+  }
+  try{
+    const res=await fetch(url,{method:'POST'});if(!res.ok)throw Error();
+    const reader=res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf='';
+    while(true){
+      const part=await reader.read();if(part.done)break;
+      buf+=part.value;const rows=buf.split('\n');buf=rows.pop();
+      rows.filter(Boolean).forEach(s=>render(JSON.parse(s)));
+    }
+    if(!done)throw Error();
+  }catch{$('state').textContent='Run interrupted. Check the local server.';}
+  finally{for(const x of form.elements)x.disabled=false;}
 };
-</script></html>
+
+async function getJson(url){const r=await fetch(url);if(!r.ok)return null;return r.json();}
+
+function renderDevices(ov){
+  const box=$('device-cards');box.replaceChildren();
+  (ov.devices||[]).forEach(d=>{
+    const card=document.createElement('div');card.className='dev-card';
+    const cls=d.status==='online'?'pass':'pending';
+    card.innerHTML=`<div class="sec-head" style="margin-bottom:6px"><strong>${d.device_id}</strong><span class="badge ${cls}">${d.status.toUpperCase()}</span></div>
+      <div class="sub" style="margin-bottom:4px">${d.kind} · <span class="mono">${d.transport}</span></div>
+      <div class="sub" style="margin:0">${d.notes}</div>`;
+    box.append(card);
+  });
+}
+
+function drawSeries(svgId, series){
+  const svg=$(svgId);svg.replaceChildren();
+  const W=520,H=150,pad=14;
+  let mn=Infinity,mx=-Infinity;
+  series.forEach(s=>s.forEach(v=>{if(v<mn)mn=v;if(v>mx)mx=v;}));
+  if(mx-mn<1e-4){mn-=1;mx+=1;}
+  const colors=['#5eead4','#f5b942','#60a5fa'];
+  const ns='http://www.w3.org/2000/svg';
+  for(let g=0;g<4;g++){
+    const y=pad+(H-2*pad)*g/3;
+    const ln=document.createElementNS(ns,'line');
+    ln.setAttribute('x1',0);ln.setAttribute('x2',W);ln.setAttribute('y1',y);ln.setAttribute('y2',y);
+    ln.setAttribute('stroke','#1d2c42');ln.setAttribute('stroke-width','1');
+    svg.append(ln);
+  }
+  series.forEach((arr,ci)=>{
+    const pts=arr.map((v,i)=>{
+      const x=(i/(arr.length-1))*W;
+      const y=H-pad-((v-mn)/(mx-mn))*(H-2*pad);
+      return x.toFixed(1)+','+y.toFixed(1);
+    }).join(' ');
+    const pl=document.createElementNS(ns,'polyline');
+    pl.setAttribute('fill','none');pl.setAttribute('stroke',colors[ci]);pl.setAttribute('stroke-width','1.8');
+    pl.setAttribute('points',pts);svg.append(pl);
+  });
+}
+
+async function loadImu(idx){
+  const d=await getJson('/api/sensors/sample?index='+idx);
+  if(!d||!d.available){
+    $('imu-charts').style.display='none';
+    $('imu-empty').style.display='block';
+    $('imu-empty').textContent=(d&&d.reason)||'Raw UCI HAR archive not available locally.';
+    $('imu-source').textContent='UNAVAILABLE';
+    $('imu-meta').textContent='—';
+    return;
+  }
+  $('imu-charts').style.display='';$('imu-empty').style.display='none';
+  cache.imuIdx=d.index;
+  $('imu-meta').textContent=`#${d.index}/${d.total_windows} · subj ${d.subject} · ${d.activity}`;
+  drawSeries('acc-svg',d.acc);
+  drawSeries('gyro-svg',d.gyro);
+}
+$('imu-prev').onclick=()=>loadImu(Math.max(0,cache.imuIdx-1));
+$('imu-next').onclick=()=>loadImu(cache.imuIdx+1);
+
+function renderNetwork(){
+  if(!cache.net)return;
+  const idx=Number($('scenario-select').value||0);
+  const sc=cache.net.scenarios[idx];if(!sc)return;
+  const bars=$('net-bars');bars.replaceChildren();
+  const tbody=$('net-table').querySelector('tbody');tbody.replaceChildren();
+  Object.entries(sc.strategies).forEach(([name,m])=>{
+    const row=document.createElement('div');row.className='bar-row';
+    const pct=(m.deadline_success_rate*100).toFixed(1);
+    const col=name==='adaptive_aerion'?'#5eead4':name==='raw_sensor'?'#f87171':'#60a5fa';
+    row.innerHTML=`<span class="mono">${name}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col}"></div></div><span class="mono">${pct}% · ${m.end_to_end_macro_f1.toFixed(3)}</span>`;
+    bars.append(row);
+    const tr=document.createElement('tr');
+    const l=(v)=>v==null?'—':v.toFixed(1);
+    tr.innerHTML=`<td class="mono">${name}</td><td class="mono">${m.wire_bytes_per_window.toFixed(1)}</td><td class="mono">${(m.retransmission_overhead_ratio*100).toFixed(1)}%</td><td class="mono">${m.recovered_by_retry} / ${m.local_fallbacks}</td><td class="mono">${l(m.latency_p50_ms)} / ${l(m.latency_p95_ms)} / ${l(m.latency_p99_ms)}</td>`;
+    tbody.append(tr);
+  });
+}
+
+function renderModelsAndPrefixes(){
+  const p=$('prefix-select').value;
+  const tbody=$('model-table').querySelector('tbody');tbody.replaceChildren();
+  const pbars=$('prefix-bars');pbars.replaceChildren();
+
+  if(cache.frozen){
+    const ft=cache.frozen.frozen_transfer_results;
+    Object.entries(ft).forEach(([name,r])=>{
+      const u=r.uci_har.prefixes[p],h=r.hhar.prefixes[p];
+      const promo=cache.frozen.promotion_checks[name]?cache.frozen.promotion_checks[name][p]:null;
+      const dH=promo?(promo.hhar_macro_f1_delta>=0?'+':'')+(promo.hhar_macro_f1_delta*100).toFixed(2)+' pp':'—';
+      const badge=promo?`<span class="badge ${promo.status==='PASS'?'pass':'fail'}">${promo.status}</span>`:'<span class="badge">BASE</span>';
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="mono">${name}</td><td><span class="badge replay">FROZEN</span></td><td class="mono">${r.uci_har.preprocess_config.n_features}</td><td class="mono">${u.macro_f1.toFixed(4)}</td><td class="mono">${h.macro_f1.toFixed(4)}</td><td class="mono">${dH}</td><td>${badge}</td><td class="mono">${(r.checkpoint_bytes/1024).toFixed(1)}</td><td class="mono">${u.single_window_latency_ms.mean_ms.toFixed(2)}</td>`;
+      tbody.append(tr);
+    });
+
+    ['8','24','48'].forEach(sz=>{
+      const b=ft.v06_baseline.hhar.prefixes[sz].macro_f1;
+      const c=ft.orient_robust_uci_clean.hhar.prefixes[sz].macro_f1;
+      const r1=document.createElement('div');r1.className='bar-row';
+      r1.innerHTML=`<span class="mono">v06 ${sz}B HHAR</span><div class="bar-track"><div class="bar-fill" style="width:${(b*100).toFixed(1)}%;background:#60a5fa"></div></div><span class="mono">${b.toFixed(4)}</span>`;
+      const r2=document.createElement('div');r2.className='bar-row';
+      r2.innerHTML=`<span class="mono">v07 ${sz}B HHAR</span><div class="bar-track"><div class="bar-fill" style="width:${(c*100).toFixed(1)}%;background:#5eead4"></div></div><span class="mono">${c.toFixed(4)}</span>`;
+      pbars.append(r1,r2);
+    });
+  }
+
+  if(cache.combined){
+    Object.entries(cache.combined.hhar_trained_results).forEach(([name,r])=>{
+      const u=r.uci_har.prefixes[p],h=r.hhar.prefixes[p];
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="mono">${name}</td><td><span class="badge sim">HHAR-TRAINED</span></td><td class="mono">${r.uci_har.preprocess_config.n_features}</td><td class="mono">${u.macro_f1.toFixed(4)}</td><td class="mono">${h.macro_f1.toFixed(4)}</td><td class="mono">n/a</td><td><span class="badge pending">SEPARATE</span></td><td class="mono">${(r.checkpoint_bytes/1024).toFixed(1)}</td><td class="mono">${h.single_window_latency_ms.mean_ms.toFixed(2)}</td>`;
+      tbody.append(tr);
+    });
+  }
+
+  if(cache.holdout){
+    Object.entries(cache.holdout.hhar_trained_results).forEach(([name,r])=>{
+      const h=r.hhar.prefixes[p];
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td class="mono">${name}</td><td><span class="badge pending">DEVICE HOLDOUT</span></td><td class="mono">${r.hhar.preprocess_config.n_features}</td><td class="mono">—</td><td class="mono">${h.macro_f1.toFixed(4)}</td><td class="mono">n/a</td><td><span class="badge pending">SEPARATE</span></td><td class="mono">${(r.checkpoint_bytes/1024).toFixed(1)}</td><td class="mono">${h.single_window_latency_ms.mean_ms.toFixed(2)}</td>`;
+      tbody.append(tr);
+    });
+  }
+}
+
+function renderMatrixAndDevices(){
+  if(!cache.frozen)return;
+  const m=$('cm-model').value,ds=$('cm-dataset').value,p=$('prefix-select').value;
+  const entry=cache.frozen.frozen_transfer_results[m];if(!entry)return;
+  const block=entry[ds].prefixes[p];
+  $('cm-title').textContent=`Confusion matrix · ${m} · ${ds.toUpperCase()} · ${p}B`;
+  const mat=block.confusion_matrix;
+  const maxVal=Math.max(1,...mat.flat());
+  const cols=mat[0].length;
+  const cont=$('cm-container');cont.replaceChildren();
+  const grid=document.createElement('div');
+  grid.className='cm-grid';
+  grid.style.gridTemplateColumns=`56px repeat(${cols}, minmax(0, 1fr))`;
+  grid.append(document.createElement('div'));
+  for(let c=0;c<cols;c++){
+    const h=document.createElement('div');h.className='cm-hdr';h.textContent=CLASSES[c]||c;grid.append(h);
+  }
+  mat.forEach((row,ri)=>{
+    const rh=document.createElement('div');rh.className='cm-hdr';rh.style.textAlign='right';rh.textContent=CLASSES[ri]||ri;grid.append(rh);
+    row.forEach((val,ci)=>{
+      const cell=document.createElement('div');cell.className='cm-cell mono';
+      const intensity=val/maxVal;
+      cell.style.background=ri===ci?`rgba(94,234,212,${0.12+0.68*intensity})`:`rgba(248,113,113,${0.04+0.55*intensity})`;
+      cell.style.color=intensity>0.55?'#061816':'#eaf1fa';
+      cell.textContent=val;
+      cell.title=`True ${FULL_CLASSES[ri]} → Pred ${FULL_CLASSES[ci]}: ${val}`;
+      grid.append(cell);
+    });
+  });
+  cont.append(grid);
+
+  const dt=$('dev-table').querySelector('tbody');dt.replaceChildren();
+  (entry.hhar.prefixes[p].per_device||[]).forEach(dev=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="mono">${dev.device}</td><td>${dev.kind}</td><td class="mono">${dev.n}</td><td class="mono">${(dev.accuracy*100).toFixed(1)}%</td><td class="mono">${dev.macro_f1.toFixed(4)}</td>`;
+    dt.append(tr);
+  });
+}
+
+async function refreshHistory(){
+  const d=await getJson('/api/history');if(!d)return;
+  const tb=$('history-table').querySelector('tbody');tb.replaceChildren();
+  if(!d.history.length){
+    tb.innerHTML='<tr><td colspan="9" style="color:var(--muted)">No live runs recorded in this server session yet.</td></tr>';
+    return;
+  }
+  d.history.slice().reverse().forEach(h=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="mono">${h.id}</td><td class="mono">${h.timestamp_utc.replace('T',' ').replace('+00:00','Z')}</td><td class="mono">${h.model_id}</td><td class="mono">${h.fault}</td><td>${h.retry?'yes':'no'}</td><td class="mono">${h.confirmed}/${h.windows}</td><td class="mono">${h.inferences}</td><td class="mono">${h.duplicates}</td><td class="mono">${h.application_bytes}</td>`;
+    tb.append(tr);
+  });
+}
+
+$('scenario-select').onchange=renderNetwork;
+$('prefix-select').onchange=()=>{renderModelsAndPrefixes();renderMatrixAndDevices();};
+$('cm-model').onchange=renderMatrixAndDevices;
+$('cm-dataset').onchange=renderMatrixAndDevices;
+
+(async()=>{
+  const [ov,ft,cb,ho,net]=await Promise.all([
+    getJson('/api/overview'),
+    getJson('/api/evidence/frozen'),
+    getJson('/api/evidence/combined'),
+    getJson('/api/evidence/holdout'),
+    getJson('/api/evidence/network'),
+  ]);
+  cache.overview=ov;cache.frozen=ft;cache.combined=cb;cache.holdout=ho;cache.net=net;
+  if(ov)renderDevices(ov);
+  if(net){
+    const sel=$('scenario-select');
+    net.scenarios.forEach((sc,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=sc.scenario;sel.append(o);});
+    renderNetwork();
+  }
+  renderModelsAndPrefixes();
+  renderMatrixAndDevices();
+  loadImu(0);
+  refreshHistory();
+})();
+</script>
+</body>
+</html>

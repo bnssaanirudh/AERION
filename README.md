@@ -1,6 +1,6 @@
 # AERION — Deadline-aware edge inference
 
-**v0.7.1 • Cross-device generalization & leakage-free benchmarks** · [Results and evidence](V0.7_REPORT.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending review & firmware port)
+**v0.7.4 • Edge ops dashboard, v2 Wi-Fi UDP protocol & ESP32 `orient_robust_v1` firmware** · [Results & evidence](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending hardware validation)
 
 **v0.6 • Cross-device evaluation, embedded inference and live dashboard** · [Results and reproduction guide](V0.6_REPORT.md)
 
