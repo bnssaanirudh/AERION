@@ -1,0 +1,273 @@
+{
+  "evidence_type": "virtual_esp32_udp_loopback",
+  "model_id": "orient_robust_uci_clean",
+  "model_code": 1,
+  "fault": "clean",
+  "adaptive": true,
+  "budget_ms": 150,
+  "windows": 24,
+  "confirmed": 24,
+  "retries": 0,
+  "local_fallbacks": 0,
+  "wire_bytes_per_window": 73.0,
+  "latency_p50_ms": 0.5,
+  "latency_p95_ms": 1.0,
+  "clock_sync": {
+    "synced": true,
+    "offset_ms": 12344.5,
+    "rtt_ms": 1.0,
+    "uncertainty_ms": 0.5,
+    "samples": 1
+  },
+  "expected_gw_clock_offset_ms": 12345,
+  "gateway_stats": {
+    "packets_rx": 26,
+    "acks_tx": 24,
+    "inferences": 24,
+    "duplicates": 0,
+    "expired": 0,
+    "model_mismatches": 0
+  },
+  "events": [
+    {
+      "window": 0,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 4,
+      "correct": true
+    },
+    {
+      "window": 1,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 2,
+      "correct": true
+    },
+    {
+      "window": 2,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 2,
+      "correct": true
+    },
+    {
+      "window": 3,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 0,
+      "correct": true
+    },
+    {
+      "window": 4,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": true
+    },
+    {
+      "window": 5,
+      "prefix_bytes": 48,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": false
+    },
+    {
+      "window": 6,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 4,
+      "correct": true
+    },
+    {
+      "window": 7,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 1,
+      "correct": true
+    },
+    {
+      "window": 8,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 2,
+      "correct": true
+    },
+    {
+      "window": 9,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 2,
+      "correct": false
+    },
+    {
+      "window": 10,
+      "prefix_bytes": 48,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 5,
+      "correct": true
+    },
+    {
+      "window": 11,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": true
+    },
+    {
+      "window": 12,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 4,
+      "correct": true
+    },
+    {
+      "window": 13,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 1,
+      "correct": true
+    },
+    {
+      "window": 14,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 0,
+      "correct": true
+    },
+    {
+      "window": 15,
+      "prefix_bytes": 48,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 5,
+      "correct": true
+    },
+    {
+      "window": 16,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 4,
+      "correct": true
+    },
+    {
+      "window": 17,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 1,
+      "correct": true
+    },
+    {
+      "window": 18,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": false
+    },
+    {
+      "window": 19,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": true
+    },
+    {
+      "window": 20,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 0,
+      "correct": false
+    },
+    {
+      "window": 21,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 0,
+      "correct": true
+    },
+    {
+      "window": 22,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 3,
+      "correct": true
+    },
+    {
+      "window": 23,
+      "prefix_bytes": 8,
+      "attempts": 1,
+      "confirmed": true,
+      "ack_status": 0,
+      "local_fallback": false,
+      "prediction": 1,
+      "correct": true
+    }
+  ]
+}

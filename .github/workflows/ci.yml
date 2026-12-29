@@ -57,5 +57,7 @@ jobs:
       - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
       - run: python -m platformio run -d firmware -e esp32dev
       - run: python -m platformio run -d firmware -e esp32dev_orient_robust
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust
       - run: python -m platformio run -d firmware -e esp32dev -t size
       - run: python -m platformio run -d firmware -e esp32dev_orient_robust -t size
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust -t size

@@ -7,4 +7,5 @@ Activity recognition exp.zip
 *.part
 /firmware/weights.h
 /firmware/weights_orient_robust.h
+/firmware/wifi_secrets.h
 /firmware/.pio/
