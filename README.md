@@ -1,6 +1,6 @@
 # AERION — Deadline-aware edge inference
 
-**v0.7.4 • Edge ops dashboard, v2 Wi-Fi UDP protocol & ESP32 `orient_robust_v1` firmware** · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Detailed v0.7 results](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending review & hardware validation)
+**v0.8.1 • Comprehensive network benchmarking & kernel `netem` suite** · [Network report](V0.8_NETWORK_REPORT.md) · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Detailed v0.7 results](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending review & hardware validation)
 
 Run `scripts/demo.sh` (Linux/macOS) or `scripts/demo.ps1` (Windows) for the reproducible v0.7 installation, test, firmware-export, v2 loopback, impairment-bench, and dashboard walkthrough.
 

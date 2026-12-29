@@ -1,0 +1,12 @@
+{
+  "name": "v08_expanded_10seed_matrix",
+  "model_id": "orient_robust_uci_clean",
+  "seeds": [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035],
+  "max_windows": 2947,
+  "scenarios": [
+    {"name": "loss_10pct_64kbps", "group": "stress", "bitrate_bps": 64000, "one_way_ms": 25, "jitter_ms": 8, "loss_prob": 0.10, "deadline_ms": 150},
+    {"name": "loss_20pct_32kbps", "group": "stress", "bitrate_bps": 32000, "one_way_ms": 25, "jitter_ms": 8, "loss_prob": 0.20, "deadline_ms": 150},
+    {"name": "burst_plus_ack_loss", "group": "stress", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 6, "loss_mode": "burst", "p_gb": 0.06, "p_bg": 0.25, "ack_loss_prob": 0.15, "deadline_ms": 150},
+    {"name": "combined_chaos", "group": "stress", "bitrate_bps": 128000, "degraded_bitrate_bps": 32000, "loss_mode": "bw_drop", "one_way_ms": 30, "jitter_ms": 12, "loss_prob": 0.15, "ack_loss_prob": 0.10, "dup_prob": 0.10, "corrupt_prob": 0.05, "reorder_prob": 0.15, "reorder_extra_ms": 25, "deadline_ms": 150}
+  ]
+}

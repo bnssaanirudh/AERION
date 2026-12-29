@@ -31,6 +31,7 @@ jobs:
       - run: python -m firmware.verify
       - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
       - run: python -m firmware.verify --model orient_robust_uci_clean --windows 128 --output parity_orient_robust.json
+      - run: python -m aerion.net_bench_v08 --manifest configs/net_bench_v08_full.json --out-dir /tmp/v08_ci --no-charts
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-parity-v072

@@ -1,0 +1,232 @@
+{
+  "bw_4kbps": {
+    "bytes_f1": [
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": []
+  },
+  "bw_8kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_16kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_32kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_64kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_128kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_256kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "bw_512kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "loss_0pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b"
+    ],
+    "latency_f1": [
+      "fixed_8b"
+    ]
+  },
+  "loss_5pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "loss_10pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "loss_15pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "loss_20pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "loss_30pct_128kbps": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "deadline_50ms": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "deadline_100ms": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "deadline_150ms": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "deadline_250ms": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "deadline_500ms": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "variable_delay_jitter": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "gilbert_elliott_burst": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "sudden_bw_drop_256_to_16": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "disconnect_reconnect": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "ack_loss_20pct": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  },
+  "dup_corrupt_reorder": {
+    "bytes_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ],
+    "latency_f1": [
+      "fixed_8b",
+      "adaptive_retry_fallback"
+    ]
+  }
+}

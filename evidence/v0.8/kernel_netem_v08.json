@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "aerion_version": "0.8.1",
+  "evidence_type": "linux_kernel_netem",
+  "interface": "lo",
+  "disclaimer": "Real Linux kernel tc-netem shaping on loopback UDP sockets; NOT physical Wi-Fi radio performance.",
+  "results": [
+    {
+      "scenario": "netem_clean_20ms",
+      "netem_args": [
+        "delay",
+        "20ms",
+        "3ms"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 40,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 0,
+      "deadline_success_rate": 1.0,
+      "latency_p50_ms": 20.511449,
+      "latency_p95_ms": 23.04315,
+      "latency_p99_ms": 23.113004
+    },
+    {
+      "scenario": "netem_loss5_20ms",
+      "netem_args": [
+        "delay",
+        "20ms",
+        "5ms",
+        "loss",
+        "random",
+        "5%"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 38,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 2,
+      "deadline_success_rate": 0.95,
+      "latency_p50_ms": 20.595934,
+      "latency_p95_ms": 25.072747,
+      "latency_p99_ms": 25.084493
+    },
+    {
+      "scenario": "netem_loss15_25ms",
+      "netem_args": [
+        "delay",
+        "25ms",
+        "8ms",
+        "loss",
+        "random",
+        "15%"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 30,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 10,
+      "deadline_success_rate": 0.75,
+      "latency_p50_ms": 22.567089,
+      "latency_p95_ms": 31.193798,
+      "latency_p99_ms": 32.262406
+    },
+    {
+      "scenario": "netem_rate128k_loss5",
+      "netem_args": [
+        "rate",
+        "128kbit",
+        "delay",
+        "20ms",
+        "5ms",
+        "loss",
+        "random",
+        "5%"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 38,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 2,
+      "deadline_success_rate": 0.95,
+      "latency_p50_ms": 25.737156,
+      "latency_p95_ms": 29.215267,
+      "latency_p99_ms": 29.464061
+    },
+    {
+      "scenario": "netem_reorder_dup",
+      "netem_args": [
+        "delay",
+        "20ms",
+        "5ms",
+        "reorder",
+        "15%",
+        "50%",
+        "duplicate",
+        "10%"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 40,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 0,
+      "deadline_success_rate": 1.0,
+      "latency_p50_ms": 6.429952,
+      "latency_p95_ms": 21.890415,
+      "latency_p99_ms": 23.242572
+    },
+    {
+      "scenario": "netem_corrupt5",
+      "netem_args": [
+        "delay",
+        "20ms",
+        "5ms",
+        "corrupt",
+        "5%"
+      ],
+      "windows": 40,
+      "payload_bytes": 24,
+      "on_time_ok": 39,
+      "corrupted_rejected": 0,
+      "timeouts_or_dropped": 1,
+      "deadline_success_rate": 0.975,
+      "latency_p50_ms": 20.210946,
+      "latency_p95_ms": 24.607442,
+      "latency_p99_ms": 25.0393
+    }
+  ]
+}

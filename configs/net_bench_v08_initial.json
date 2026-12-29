@@ -1,0 +1,36 @@
+{
+  "name": "v08_initial_matrix",
+  "model_id": "orient_robust_uci_clean",
+  "seeds": [2026, 2027, 2028, 2029, 2030],
+  "max_windows": 2947,
+  "scenarios": [
+    {"name": "bw_4kbps", "group": "bandwidth", "bitrate_bps": 4000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_8kbps", "group": "bandwidth", "bitrate_bps": 8000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_16kbps", "group": "bandwidth", "bitrate_bps": 16000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_32kbps", "group": "bandwidth", "bitrate_bps": 32000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_64kbps", "group": "bandwidth", "bitrate_bps": 64000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_128kbps", "group": "bandwidth", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_256kbps", "group": "bandwidth", "bitrate_bps": 256000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+    {"name": "bw_512kbps", "group": "bandwidth", "bitrate_bps": 512000, "one_way_ms": 20, "jitter_ms": 0, "deadline_ms": 150},
+
+    {"name": "loss_0pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.00, "deadline_ms": 150},
+    {"name": "loss_5pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.05, "deadline_ms": 150},
+    {"name": "loss_10pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.10, "deadline_ms": 150},
+    {"name": "loss_15pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.15, "deadline_ms": 150},
+    {"name": "loss_20pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.20, "deadline_ms": 150},
+    {"name": "loss_30pct_128kbps", "group": "loss", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.30, "deadline_ms": 150},
+
+    {"name": "deadline_50ms", "group": "deadline", "bitrate_bps": 128000, "one_way_ms": 15, "jitter_ms": 3, "loss_prob": 0.10, "deadline_ms": 50},
+    {"name": "deadline_100ms", "group": "deadline", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.10, "deadline_ms": 100},
+    {"name": "deadline_150ms", "group": "deadline", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.10, "deadline_ms": 150},
+    {"name": "deadline_250ms", "group": "deadline", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.10, "deadline_ms": 250},
+    {"name": "deadline_500ms", "group": "deadline", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.10, "deadline_ms": 500},
+
+    {"name": "variable_delay_jitter", "group": "impairments", "bitrate_bps": 512000, "one_way_ms": 45, "jitter_ms": 18, "loss_prob": 0.05, "deadline_ms": 150},
+    {"name": "gilbert_elliott_burst", "group": "impairments", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_mode": "burst", "p_gb": 0.05, "p_bg": 0.30, "deadline_ms": 150},
+    {"name": "sudden_bw_drop_256_to_16", "group": "impairments", "bitrate_bps": 256000, "degraded_bitrate_bps": 16000, "loss_mode": "bw_drop", "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.05, "deadline_ms": 150},
+    {"name": "disconnect_reconnect", "group": "impairments", "bitrate_bps": 128000, "loss_mode": "disconnect", "disconnect_frac": 0.05, "one_way_ms": 20, "jitter_ms": 5, "deadline_ms": 150},
+    {"name": "ack_loss_20pct", "group": "impairments", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.05, "ack_loss_prob": 0.20, "deadline_ms": 150},
+    {"name": "dup_corrupt_reorder", "group": "impairments", "bitrate_bps": 128000, "one_way_ms": 20, "jitter_ms": 5, "loss_prob": 0.05, "dup_prob": 0.10, "corrupt_prob": 0.05, "reorder_prob": 0.10, "reorder_extra_ms": 30, "deadline_ms": 150}
+  ]
+}
