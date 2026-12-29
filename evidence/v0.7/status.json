@@ -1,8 +1,9 @@
 {
   "aerion_version": "0.7.1",
-  "scope": "local_implementation_and_host_unit_tests_only",
+  "scope": "leakage_fixed_manifest_bound_evaluation_and_real_cpu_experiments",
   "baseline_commit": "e3626afea109403cba3f1ea0089b73b37775ad45",
-  "local_branch": "feature/v0.7-cross-device-generalization",
+  "previous_reviewed_commit": "160ad1855ff43747257d3c0208fa35e322a9a886",
+  "branch": "feature/v0.7-cross-device-generalization",
   "default_deployed_model_changed": false,
   "historical_evidence_modified": false,
   "v06_evidence_integrity": {
@@ -12,11 +13,38 @@
     "network_replay.csv": "EXACT",
     "loopback.json": "MATCH_LF_NORMALIZED"
   },
+  "github_ci_prior_commit_160ad18": {
+    "run_id": 52453488562,
+    "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52453488562",
+    "workflow": "transport-tests",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": {
+      "test": "success",
+      "monitor": "success",
+      "esp32": "success"
+    }
+  },
+  "datasets_verified": {
+    "UCI_HAR": {
+      "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+      "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+      "bytes": 61005872,
+      "committed": false
+    },
+    "HHAR_inner_activity_recognition_exp": {
+      "outer_url": "https://archive.ics.uci.edu/static/public/344/heterogeneity+activity+recognition.zip",
+      "sha256": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582",
+      "bytes": 777127275,
+      "committed": false
+    }
+  },
   "environment": {
     "python": "3.13.1",
     "numpy": "2.4.6",
     "pandas": "2.3.0",
     "os": "Windows",
+    "logical_cpus": 12,
     "gpp_available": false,
     "platformio_available": false,
     "playwright_available": false
@@ -24,74 +52,84 @@
   "local_checks": {
     "unit_tests": {
       "command": "python -m unittest discover -s tests -v",
-      "total": 59,
-      "passed": 59,
+      "total": 60,
+      "passed": 60,
       "failed": 0,
-      "duration_seconds": 1.95
-    },
-    "recovery_csv_parity": {
-      "command": "python -m aerion.recovery --output <tmp>/recovery.csv",
-      "rows": 45,
-      "passed": true,
-      "abs_tol": 1e-8
-    },
-    "demo_simulation": {
-      "command": "python -m aerion.demo --csv <tmp>/sim.csv",
-      "passed": true,
-      "evidence_type": "synthetic_virtual_clock_simulation"
+      "includes_leakage_regression_tests": true
     },
     "firmware_cpp_parity": {
-      "status": "BLOCKED",
-      "reason": "g++ not installed in local environment"
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "reason": "g++ not installed locally"
     },
     "esp32_platformio_build": {
-      "status": "BLOCKED",
-      "reason": "platformio not installed in local environment"
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "reason": "platformio not installed locally"
     },
     "dashboard_playwright_check": {
-      "status": "BLOCKED",
-      "reason": "playwright not installed in local environment"
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_160ad18",
+      "reason": "playwright not installed locally"
     }
   },
-  "datasets_present_locally": {
-    "uci_har_zip": false,
-    "hhar_activity_zip": false
-  },
-  "promotion_status": "PENDING_REAL_DATA",
   "promotion_targets": {
     "min_hhar_macro_f1_gain_pp": 5.0,
     "max_uci_har_macro_f1_regression_pp": 2.0
   },
-  "historical_v06_reference": {
-    "source": "evidence/training.json and evidence/hhar.json (historical v0.6; not re-run in v0.7.1)",
-    "uci_har_test_8b": {
-      "windows": 2947,
-      "accuracy": 0.9202578893790295,
-      "macro_f1": 0.917662737229591
-    },
-    "hhar_frozen_transfer_8b_phones": {
-      "windows": 20699,
-      "accuracy": 0.199188,
-      "macro_f1_5class": 0.194574
-    },
-    "hhar_frozen_transfer_8b_watch": {
-      "windows": 4347,
-      "accuracy": 0.291465,
-      "macro_f1_5class": 0.284967
-    },
-    "hhar_frozen_transfer_8b_all": {
-      "windows": 25046,
-      "devices": 10,
-      "accuracy": 0.215204,
-      "macro_f1_5class": 0.228853
+  "promotion_decision": {
+    "default_model_replaced": false,
+    "best_frozen_candidate_all_prefixes": "orient_robust_uci_clean",
+    "status": "CANDIDATE_PASSES_TARGETS_RETAIN_V06_PENDING_REVIEW_AND_FIRMWARE_PORT",
+    "frozen_transfer_summary_8b": {
+      "v06_baseline": {
+        "uci_har_macro_f1": 0.917662737229591,
+        "hhar_macro_f1": 0.228853
+      },
+      "orient_robust_uci_clean": {
+        "uci_har_macro_f1": 0.9039340816465985,
+        "hhar_macro_f1": 0.394962,
+        "uci_delta_pp": -1.37,
+        "hhar_delta_pp": 16.61,
+        "target_status": "PASS"
+      },
+      "hybrid_uci_clean": {
+        "uci_har_macro_f1": 0.9490274761328799,
+        "hhar_macro_f1": 0.249751,
+        "uci_delta_pp": 3.14,
+        "hhar_delta_pp": 2.09,
+        "target_status": "FAIL_8B_PASS_24B_48B"
+      },
+      "orient_robust_uci_aug": {
+        "uci_har_macro_f1": 0.6552785544812051,
+        "hhar_macro_f1": 0.492917,
+        "uci_delta_pp": -26.24,
+        "hhar_delta_pp": 26.41,
+        "target_status": "FAIL"
+      },
+      "hybrid_uci_aug": {
+        "uci_har_macro_f1": 0.7359403843119372,
+        "hhar_macro_f1": 0.530488,
+        "uci_delta_pp": -18.17,
+        "hhar_delta_pp": 30.16,
+        "target_status": "FAIL"
+      }
     }
   },
-  "experimental_real_data_results": null,
+  "artifacts": {
+    "frozen_transfer_benchmark": "evidence/v0.7/benchmark_frozen_transfer.json",
+    "combined_subject_disjoint_benchmark": "evidence/v0.7/benchmark_combined_subject_disjoint.json",
+    "hhar_device_holdout_benchmark": "evidence/v0.7/benchmark_hhar_device_holdout.json",
+    "experiments": [
+      "evidence/v0.7/orient_robust_uci_only",
+      "evidence/v0.7/hybrid_uci_only",
+      "evidence/v0.7/orient_robust_uci_clean",
+      "evidence/v0.7/hybrid_uci_clean",
+      "evidence/v0.7/orient_robust_combined",
+      "evidence/v0.7/hybrid_combined",
+      "evidence/v0.7/orient_robust_hhar_device_holdout"
+    ]
+  },
   "blockers": [
-    "Official raw archives (uci_har.zip, Activity recognition exp.zip) are not present locally; no outbound download performed.",
-    "g++ is not installed locally; firmware/verify.py C++ parity check could not be run.",
-    "platformio is not installed locally; ESP32 build could not be run.",
-    "playwright is not installed locally; tests/browser_check.py could not be run.",
-    "No physical ESP32/MPU6050 hardware or physical Wi-Fi measurements were performed."
+    "No physical ESP32/MPU6050 hardware acquisition or physical Wi-Fi measurements performed (planned for v0.7.2/v0.7.3).",
+    "ESP32 C++ inference (firmware/inference.h) currently implements baseline_v0.6 (258 features); orient_robust_v1/hybrid_v1 C++ feature extraction is not yet ported.",
+    "Local host lacks g++, platformio, and playwright (all three passed in GitHub Actions run 52453488562 on commit 160ad18)."
   ]
 }

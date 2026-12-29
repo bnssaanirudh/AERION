@@ -2,7 +2,8 @@
 
 Guarantees and verifies zero subject overlap across train/validation/test splits,
 zero held-out device leakage in device-holdout protocols, and zero duplicate
-window provenance across partitions.
+window provenance across partitions. Records per-split window fingerprints and
+exact provenance assignments for manifest-bound, leakage-free benchmarking.
 """
 from dataclasses import dataclass
 import hashlib
@@ -13,7 +14,7 @@ from .data import CLASSES, split_subjects as ucihar_split_subjects
 from .hhar import HHARDataset, LABELS as HHAR_LABELS
 
 SPLIT_NAMES = ("train", "validation", "test")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 @dataclass
@@ -29,21 +30,68 @@ def _class_counts(y: np.ndarray, n_classes: int = 6) -> dict:
     return {str(c): int(np.sum(y == c)) for c in range(n_classes) if np.any(y == c)}
 
 
+def canonical_provenance_key(rec: dict) -> str:
+    """Return a deterministic string key uniquely identifying one sensor window."""
+    ds = str(rec.get("dataset", ""))
+    subj = str(rec.get("subject", ""))
+    dev = str(rec.get("device", ""))
+    act = str(rec.get("activity", rec.get("label_id", "")))
+    if ds == "HHAR":
+        return "|".join([
+            ds,
+            str(rec.get("device_kind", "")),
+            subj,
+            dev,
+            act,
+            str(rec.get("start_time_ns", "")),
+            str(rec.get("end_time_ns", "")),
+        ])
+    # UCI HAR: include official split tag + local window index when available.
+    return "|".join([
+        ds,
+        str(rec.get("official_split", "")),
+        subj,
+        dev,
+        act,
+        str(rec.get("window_id", "")),
+    ])
+
+
 def _provenance_keys(part: dict) -> set:
-    keys = set()
     prov = part.get("provenance")
     if not prov:
-        return keys
-    for rec in prov:
-        keys.add((
-            rec.get("dataset", ""),
-            str(rec.get("subject", "")),
-            str(rec.get("device", "")),
-            rec.get("start_time_ns"),
-            rec.get("end_time_ns"),
-            rec.get("window_id"),
-        ))
-    return keys
+        return set()
+    return {canonical_provenance_key(rec) for rec in prov}
+
+
+def provenance_key_list(part: dict) -> list[str]:
+    prov = part.get("provenance") or []
+    return [canonical_provenance_key(rec) for rec in prov]
+
+
+def compute_tensor_sha256(x: np.ndarray, y: np.ndarray) -> str:
+    h = hashlib.sha256()
+    h.update(np.asarray(x, dtype=np.float32).tobytes())
+    h.update(np.asarray(y, dtype=np.int64).tobytes())
+    return h.hexdigest()
+
+
+def compute_window_fingerprint(keys: list[str], y: np.ndarray | None = None) -> str:
+    h = hashlib.sha256()
+    if y is None:
+        items = sorted(keys)
+    else:
+        items = sorted(f"{k}|{int(lbl)}" for k, lbl in zip(keys, y))
+    for item in items:
+        h.update(item.encode("utf-8"))
+        h.update(b"\n")
+    return h.hexdigest()
+
+
+def compute_manifest_sha256(manifest: dict) -> str:
+    body = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def verify_split_no_leakage(
@@ -99,6 +147,27 @@ def verify_split_no_leakage(
     }
 
 
+def _dataset_slice_stats(part: dict) -> dict:
+    """Compute per-dataset counts and fingerprints inside a split partition."""
+    prov = part.get("provenance") or []
+    y = np.asarray(part["y"], dtype=np.int64)
+    x = np.asarray(part["x"], dtype=np.float32)
+    by_ds = {}
+    for idx, rec in enumerate(prov):
+        ds = str(rec.get("dataset", "unknown"))
+        by_ds.setdefault(ds, []).append(idx)
+    out = {}
+    for ds, idxs in sorted(by_ds.items()):
+        arr_i = np.asarray(idxs, dtype=int)
+        ds_keys = [canonical_provenance_key(prov[i]) for i in idxs]
+        out[ds] = {
+            "windows": int(len(idxs)),
+            "window_fingerprint_sha256": compute_window_fingerprint(ds_keys, y[arr_i]),
+            "tensor_sha256": compute_tensor_sha256(x[arr_i], y[arr_i]),
+        }
+    return out
+
+
 def _manifest_summary(name, protocol, seed, dataset_hashes, partitions, leakage_report, extra=None) -> dict:
     splits_meta = {}
     for split in SPLIT_NAMES:
@@ -108,11 +177,15 @@ def _manifest_summary(name, protocol, seed, dataset_hashes, partitions, leakage_
         if devs is not None and len(devs):
             vals, cnts = np.unique(np.asarray(devs, dtype=object), return_counts=True)
             dev_counts = {str(v): int(c) for v, c in zip(vals, cnts)}
+        keys = provenance_key_list(p)
         splits_meta[split] = {
             "windows": int(len(p["y"])),
             "subjects": sorted(set(map(str, np.unique(p["subjects"])))),
             "devices": dev_counts,
             "class_counts": _class_counts(p["y"]),
+            "window_fingerprint_sha256": compute_window_fingerprint(keys, p["y"]),
+            "tensor_sha256": compute_tensor_sha256(p["x"], p["y"]),
+            "by_dataset": _dataset_slice_stats(p),
         }
     manifest = {
         "schema_version": SCHEMA_VERSION,
@@ -125,8 +198,7 @@ def _manifest_summary(name, protocol, seed, dataset_hashes, partitions, leakage_
     }
     if extra:
         manifest.update(extra)
-    canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
-    manifest["manifest_sha256"] = hashlib.sha256(canonical).hexdigest()
+    manifest["manifest_sha256"] = compute_manifest_sha256(manifest)
     return manifest
 
 
@@ -137,18 +209,64 @@ def save_manifest(manifest: dict, path):
     return dest
 
 
+def save_split_assignments(bundle: SplitBundle, path):
+    """Persist exact canonical provenance keys per split (no pickle required)."""
+    dest = Path(path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    arrays = {}
+    for split in SPLIT_NAMES:
+        p = bundle.partitions[split]
+        keys = provenance_key_list(p)
+        # Store as fixed-width Unicode numpy array (pickle-free).
+        arrays[f"{split}_keys"] = np.asarray(keys, dtype="U")
+        arrays[f"{split}_y"] = np.asarray(p["y"], dtype=np.int64)
+        arrays[f"{split}_subjects"] = np.asarray(p["subjects"], dtype="U")
+        arrays[f"{split}_devices"] = np.asarray(p["devices"], dtype="U")
+        arrays[f"{split}_device_kinds"] = np.asarray(p["device_kinds"], dtype="U")
+    np.savez_compressed(dest, **arrays)
+    return dest
+
+
+def load_split_assignments(path) -> dict:
+    """Load canonical per-split provenance arrays saved by save_split_assignments."""
+    with np.load(path, allow_pickle=False) as z:
+        out = {}
+        for split in SPLIT_NAMES:
+            out[split] = {
+                "keys": z[f"{split}_keys"].astype(str).tolist(),
+                "y": z[f"{split}_y"].astype(np.int64),
+                "subjects": z[f"{split}_subjects"].astype(str),
+                "devices": z[f"{split}_devices"].astype(str),
+                "device_kinds": z[f"{split}_device_kinds"].astype(str),
+            }
+        return out
+
+
 def split_ucihar_bundle(train, test, digest: str, seed: int = 2026, n_val: int = 5) -> SplitBundle:
     """Create the exact v0.6 subject-disjoint UCI HAR split with provenance and manifest."""
     groups = ucihar_split_subjects(train, test, seed=seed, n_val=n_val)
+    # Track original official-split row indices so manifest-bound reload matches uniquely.
+    train_subjects_all = train[2]
+    val_subject_set = set(np.unique(groups[1][2]).tolist())
+    val_mask = np.isin(train_subjects_all, list(val_subject_set))
+    orig_indices = {
+        "train": np.flatnonzero(~val_mask),
+        "validation": np.flatnonzero(val_mask),
+        "test": np.arange(len(test[1])),
+    }
+    official_names = {"train": "official_train", "validation": "official_train", "test": "official_test"}
+
     partitions = {}
     for name, (x, y, subj) in zip(SPLIT_NAMES, groups):
         ns_subj = np.asarray([f"ucihar:{int(s)}" for s in subj], dtype=object)
         devs = np.full(len(y), "ucihar_s2", dtype=object)
         kinds = np.full(len(y), "Phones", dtype=object)
+        orig_idx = orig_indices[name]
         prov = [
             {
-                "window_id": i,
+                "window_id": int(orig_idx[i]),
                 "dataset": "UCI_HAR",
+                "official_split": official_names[name],
                 "dataset_sha256": digest,
                 "subject": f"ucihar:{int(s)}",
                 "device": "ucihar_s2",
@@ -176,7 +294,11 @@ def split_ucihar_bundle(train, test, digest: str, seed: int = 2026, n_val: int =
         dataset_hashes={"UCI_HAR": digest},
         partitions=partitions,
         leakage_report=leakage,
-        extra={"n_val_subjects": int(n_val), "classes": CLASSES},
+        extra={
+            "n_val_subjects": int(n_val),
+            "classes": CLASSES,
+            "trains_on_hhar": False,
+        },
     )
     return SplitBundle("uci_har_subject_disjoint", "subject_disjoint", partitions, manifest)
 
@@ -242,7 +364,12 @@ def split_hhar_subjects(
         dataset_hashes={"HHAR": ds.sha256},
         partitions=partitions,
         leakage_report=leakage,
-        extra={"n_val_subjects": int(n_val), "n_test_subjects": int(n_test), "labels": HHAR_LABELS},
+        extra={
+            "n_val_subjects": int(n_val),
+            "n_test_subjects": int(n_test),
+            "labels": HHAR_LABELS,
+            "trains_on_hhar": True,
+        },
     )
     return SplitBundle("hhar_subject_disjoint", "subject_disjoint", partitions, manifest)
 
@@ -276,14 +403,15 @@ def split_hhar_devices(
 
     all_subj = np.asarray(ds.subjects, dtype=str)
     if disjoint_subjects:
-        # Enforce double-disjointness: subjects used on train/val cannot appear in test either.
         subjects_all = np.sort(np.unique(all_subj))
         if n_val_subjects <= 0 or n_val_subjects >= len(subjects_all):
             raise ValueError(f"invalid n_val_subjects={n_val_subjects} for {len(subjects_all)} subjects")
         rng = np.random.default_rng(seed)
-        # Prefer assigning subjects that exist on holdout devices to test first.
         holdout_subj = np.sort(np.unique(all_subj[is_holdout]))
-        n_test_subj = max(1, min(len(holdout_subj), len(subjects_all) - n_val_subjects - 1))
+        n_test_subj = max(1, min(len(holdout_subj), max(1, len(subjects_all) - n_val_subjects - 4)))
+        # Ensure at least 2 test subjects when enough subjects exist so test coverage is broad.
+        if len(holdout_subj) >= 2 and len(subjects_all) - n_val_subjects - 2 >= 2:
+            n_test_subj = max(2, n_test_subj)
         test_subj = set(rng.choice(holdout_subj, size=n_test_subj, replace=False).tolist())
         remaining = [s for s in subjects_all.tolist() if s not in test_subj]
         if len(remaining) <= n_val_subjects:
@@ -332,6 +460,7 @@ def split_hhar_devices(
             "disjoint_subjects": bool(disjoint_subjects),
             "n_val_subjects": int(n_val_subjects),
             "labels": HHAR_LABELS,
+            "trains_on_hhar": True,
         },
     )
     return SplitBundle("hhar_device_holdout", "device_holdout", partitions, manifest)

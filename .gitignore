@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 uci_har.zip
+heterogeneity+activity+recognition.zip
+Activity recognition exp.zip
 *.part
 /firmware/weights.h
 /firmware/.pio/

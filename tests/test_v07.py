@@ -13,6 +13,8 @@ from aerion.augment import (
 from aerion.benchmark_v07 import (
     benchmark_models,
     check_promotion_targets,
+    load_verified_manifest,
+    select_manifest_test_windows,
 )
 from aerion.data import features as baseline_features
 from aerion.hhar import (
@@ -446,6 +448,169 @@ class EndToEndV07Tests(unittest.TestCase):
         uci_bundle = split_ucihar_bundle(uci_tr, uci_te, digest="uci_syn", seed=2026, n_val=2)
         with self.assertRaises(ValueError):
             train_experiment(uci_bundle, PreprocessConfig(), AugmentConfig(), "evidence", epochs=1)
+
+    def test_manifest_bound_evaluation_and_leakage_protections(self):
+        uci_tr, uci_te = _synthetic_ucihar_pair()
+        hhar_ds = _synthetic_hhar_dataset()
+        uci_bundle = split_ucihar_bundle(uci_tr, uci_te, digest="uci_sha", seed=2026, n_val=2)
+        hhar_bundle = split_hhar_subjects(hhar_ds, seed=2026, n_val=1, n_test=1, require_all_classes=True)
+        combined = combine_bundles(uci_bundle, hhar_bundle)
+
+        cfg_rob = PreprocessConfig(version="orient_robust_v1")
+        cfg_base = PreprocessConfig(version="baseline_v0.6")
+        no_aug = AugmentConfig(enabled=False)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = Path(tmp)
+            out_uci = tmp_p / "uci_only"
+            out_comb = tmp_p / "combined"
+            m_uci, mean_u, std_u, meta_u = train_experiment(
+                uci_bundle, cfg_base, no_aug, out_uci, epochs=2, seed=2026, hidden=16, batch=32, trains_on_hhar=False
+            )
+            m_comb, mean_c, std_c, meta_c = train_experiment(
+                combined, cfg_rob, no_aug, out_comb, epochs=2, seed=2026, hidden=16, batch=32, trains_on_hhar=True
+            )
+
+            man_path = out_comb / "split_manifest.json"
+            assign_path = out_comb / "split_assignments.npz"
+            manifest = load_verified_manifest(
+                man_path,
+                expected_dataset_hashes={"UCI_HAR": "uci_sha", "HHAR": "synthetic_hhar_sha256"},
+            )
+            selected = select_manifest_test_windows(
+                manifest, assign_path, uci_har_train=uci_tr, uci_har_test=uci_te, hhar_ds=hhar_ds
+            )
+            # Only held-out test HHAR windows selected (strictly fewer than total HHAR windows).
+            self.assertLess(len(selected["hhar_eval"]["y"]), len(hhar_ds))
+            self.assertEqual(len(selected["hhar_eval"]["y"]), len(hhar_bundle.partitions["test"]["y"]))
+            # Zero overlap with train/val keys.
+            self.assertFalse(set(selected["hhar_eval"]["keys"]) & selected["train_keys"])
+            self.assertFalse(set(selected["hhar_eval"]["keys"]) & selected["validation_keys"])
+
+            # 1. Reject tampered manifest SHA.
+            bad_man = tmp_p / "bad_manifest.json"
+            bad_obj = json.loads(man_path.read_text(encoding="utf-8"))
+            bad_obj["seed"] = 9999
+            bad_man.write_text(json.dumps(bad_obj), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_verified_manifest(bad_man)
+
+            # 2. Reject incompatible dataset hash.
+            with self.assertRaises(ValueError):
+                load_verified_manifest(man_path, expected_dataset_hashes={"HHAR": "wrong_hash"})
+
+            # 3. Reject overlapping train and evaluation windows.
+            leaked_key = next(iter(selected["train_keys"]))
+            with self.assertRaises(ValueError):
+                benchmark_models(
+                    [{
+                        "name": "comb",
+                        "model": m_comb,
+                        "mean": mean_c,
+                        "std": std_c,
+                        "preprocess_config": cfg_rob,
+                        "trains_on_hhar": True,
+                        "protocol": combined.protocol,
+                        "dataset_hashes": combined.manifest["dataset_hashes"],
+                        "split_manifest_sha256": combined.manifest["manifest_sha256"],
+                    }],
+                    hhar_eval={
+                        **selected["hhar_eval"],
+                        "keys": [leaked_key] + selected["hhar_eval"]["keys"][1:],
+                    },
+                    forbidden_eval_keys={"hhar": selected["train_keys"]},
+                    manifest_sha256=combined.manifest["manifest_sha256"],
+                )
+
+            # 4. Reject mismatched split_manifest_sha256 for HHAR-trained candidate.
+            with self.assertRaises(ValueError):
+                benchmark_models(
+                    [{
+                        "name": "comb",
+                        "model": m_comb,
+                        "mean": mean_c,
+                        "std": std_c,
+                        "preprocess_config": cfg_rob,
+                        "trains_on_hhar": True,
+                        "protocol": combined.protocol,
+                        "dataset_hashes": combined.manifest["dataset_hashes"],
+                        "split_manifest_sha256": "deadbeef",
+                    }],
+                    hhar_eval=selected["hhar_eval"],
+                    manifest_sha256=combined.manifest["manifest_sha256"],
+                )
+
+            # 5. Reject dataset hash mismatch on model spec.
+            with self.assertRaises(ValueError):
+                benchmark_models(
+                    [{
+                        "name": "comb",
+                        "model": m_comb,
+                        "mean": mean_c,
+                        "std": std_c,
+                        "preprocess_config": cfg_rob,
+                        "trains_on_hhar": True,
+                        "protocol": combined.protocol,
+                        "dataset_hashes": {"HHAR": "different_sha"},
+                        "split_manifest_sha256": combined.manifest["manifest_sha256"],
+                    }],
+                    hhar_eval=selected["hhar_eval"],
+                    eval_dataset_hashes={"HHAR": "synthetic_hhar_sha256"},
+                    manifest_sha256=combined.manifest["manifest_sha256"],
+                )
+
+            # 6. Prevent promotion comparison across incompatible protocols (frozen vs HHAR-trained).
+            rep_mixed = benchmark_models(
+                [
+                    {
+                        "name": "frozen_uci",
+                        "model": m_uci,
+                        "mean": mean_u,
+                        "std": std_u,
+                        "preprocess_config": cfg_base,
+                        "trains_on_hhar": False,
+                        "protocol": uci_bundle.protocol,
+                        "dataset_hashes": {"UCI_HAR": "uci_sha"},
+                        "split_manifest_sha256": meta_u["split_manifest_sha256"],
+                    },
+                    {
+                        "name": "combined_hhar",
+                        "model": m_comb,
+                        "mean": mean_c,
+                        "std": std_c,
+                        "preprocess_config": cfg_rob,
+                        "trains_on_hhar": True,
+                        "protocol": combined.protocol,
+                        "dataset_hashes": combined.manifest["dataset_hashes"],
+                        "split_manifest_sha256": meta_c["split_manifest_sha256"],
+                    },
+                ],
+                uci_har_test=selected["uci_har_test"],
+                hhar_eval=selected["hhar_eval"],
+                baseline_name="frozen_uci",
+                measure_latency=False,
+                forbidden_eval_keys={"all": selected["train_keys"] | selected["validation_keys"]},
+                manifest_sha256=combined.manifest["manifest_sha256"],
+            )
+            self.assertIn("frozen_uci", rep_mixed["frozen_transfer_results"])
+            self.assertIn("combined_hhar", rep_mixed["hhar_trained_results"])
+            promo = rep_mixed["promotion_checks"]["combined_hhar"]["8"]
+            self.assertEqual(promo["status"], "INCOMPATIBLE_PROTOCOL")
+            self.assertIsNone(promo["hhar_macro_f1_delta"])
+
+            # 7. Reject HHAR-trained model CLI invocation without --manifest.
+            import subprocess, sys
+            proc = subprocess.run(
+                [
+                    sys.executable, "-m", "aerion.benchmark_v07",
+                    "--model", f"comb={out_comb / 'encoder.npz'}",
+                    "--output", str(tmp_p / "out.json"),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("--manifest is REQUIRED", proc.stderr)
 
 
 if __name__ == "__main__":

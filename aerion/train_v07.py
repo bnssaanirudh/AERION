@@ -26,6 +26,7 @@ from .preprocess import (
 from .splits import (
     combine_bundles,
     save_manifest,
+    save_split_assignments,
     split_hhar_devices,
     split_hhar_subjects,
     split_ucihar_bundle,
@@ -143,6 +144,9 @@ def train_experiment(
         "latent_dims": list(DIMS),
         "dataset_hashes": bundle.manifest.get("dataset_hashes", {}),
         "split_manifest_sha256": bundle.manifest["manifest_sha256"],
+        "split_test_tensor_sha256": bundle.manifest["splits"]["test"]["tensor_sha256"],
+        "split_test_window_fingerprint_sha256": bundle.manifest["splits"]["test"]["window_fingerprint_sha256"],
+        "split_train_window_fingerprint_sha256": bundle.manifest["splits"]["train"]["window_fingerprint_sha256"],
     }
 
     model.save(out / "encoder.npz", mean, std, metadata=metadata)
@@ -156,6 +160,7 @@ def train_experiment(
         devices=np.asarray(test_p["devices"], dtype=str),
     )
     save_manifest(bundle.manifest, out / "split_manifest.json")
+    save_split_assignments(bundle, out / "split_assignments.npz")
 
     manifest = {
         **metadata,
