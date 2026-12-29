@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "aerion_version": "0.8",
+  "evidence_type": "hardware_pending_scaffold",
+  "generated_utc": "2026-12-29T07:13:55.000604+00:00",
+  "host": {
+    "system": "Windows",
+    "release": "11",
+    "python": "3.13.1",
+    "platformio_available": false
+  },
+  "config": {
+    "pio_env": "esp32dev_orient_robust",
+    "model_id": "orient_robust_uci_clean"
+  },
+  "firmware_sha256": {
+    "firmware/firmware.ino": "b61bd63d3177e2e4479b9c2228bc51841cd1666dbeebc7f351cc6508c1143502",
+    "firmware/inference.h": "2ece272666f482f0de06f76830f9f8f06a191e1883b677cf628c775cbc25bf9d",
+    "firmware/aerion_features.h": "e63a1166cd5241ef0da77732f9e1572bd7638e67c29bded3f13cea23aa20830f",
+    "firmware/mpu6050_driver.h": "1cf1549f75b9e6b865b4068e07eda7b2f76bf6deba03108c2848fa72fb5a9754",
+    "firmware/ring_buffer.h": "c2b77966a7198e19185d3c31b0f7771d7e4b74544f81bb1288bdb1b301f38686",
+    "firmware/protocol_v2.h": "45fdf2c2aa0483d74dc4afa83e702a086f899b9130587a959ea1dccec5952484",
+    "firmware/wifi_transport.h": "72f1f9760e28d6125491c4920c226505a8d7e547ffc10d0b0327241f44eca9a3",
+    "firmware/policy_v082.h": "60c7edfb53188ae7d06deff27945204fd8ea35e4f73a5c316448c5a74f20c4ba",
+    "firmware/platformio.ini": "45976ab7a8a8a1df911dac64e37b696bbd57a04475a17c023d59aeef38642322"
+  },
+  "board_id": null,
+  "disclaimer": "No physical ESP32/MPU6050 measurements were executed on this host. All physical stages are honestly marked PENDING_HARDWARE. Never substitute simulation or host CPU timings for ESP32 measurements.",
+  "summary": {
+    "passed": 0,
+    "failed": 0,
+    "pending_hardware": 15,
+    "total_stages": 15
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "esp32_serial_discovery",
+      "status": "PENDING_HARDWARE",
+      "candidates": [],
+      "all_ports_count": 0,
+      "pyserial_available": false,
+      "reason": "No ESP32 USB-UART serial port detected on this host."
+    },
+    {
+      "stage": 2,
+      "name": "firmware_flash_and_startup",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 3,
+      "name": "mpu6050_whoami_detection",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 4,
+      "name": "stationary_calibration",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 5,
+      "name": "sensor_unit_verification",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 6,
+      "name": "continuous_50hz_sampling",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 7,
+      "name": "ring_buffer_diagnostics",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 8,
+      "name": "window_replay_vs_python",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 9,
+      "name": "feature_extraction_latency",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 10,
+      "name": "encode_classify_latency",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 11,
+      "name": "runtime_memory_monitoring",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 12,
+      "name": "wifi_assoc_and_clock_sync",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 13,
+      "name": "real_udp_gateway_exchange",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 14,
+      "name": "disconnect_recovery_test",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    },
+    {
+      "stage": 15,
+      "name": "long_duration_soak",
+      "status": "PENDING_HARDWARE",
+      "reason": "No physical ESP32 + MPU6050 attached; measurement not fabricated."
+    }
+  ]
+}

@@ -47,6 +47,26 @@ public:
         return (AERION_WIFI_SSID[0] != '\0') && (AERION_GW_HOST[0] != '\0');
     }
 
+    bool connected() const {
+        return configured() && (WiFi.status() == WL_CONNECTED);
+    }
+
+    int32_t rssi() const {
+        return connected() ? static_cast<int32_t>(WiFi.RSSI()) : 0;
+    }
+
+    uint32_t stream_id() const { return stream_id_; }
+
+    void copy_local_ip(char* out, size_t cap) const {
+        if (!out || cap == 0) return;
+        if (!connected()) {
+            snprintf(out, cap, "0.0.0.0");
+            return;
+        }
+        IPAddress ip = WiFi.localIP();
+        snprintf(out, cap, "%u.%u.%u.%u", ip[0], ip[1], ip[2], ip[3]);
+    }
+
     bool begin() {
         if (!configured()) return false;
         WiFi.mode(WIFI_STA);

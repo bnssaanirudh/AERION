@@ -1,6 +1,6 @@
 # AERION — Deadline-aware edge inference
 
-**v0.8.2 • Adaptive quality–deadline–bandwidth policy, calibration & C++ parity** · [Policy report](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [Network report](V0.8_NETWORK_REPORT.md) · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Detailed v0.7 results](V0.7_REPORT.md) · [Firmware guide](firmware/README.md) (`orient_robust_uci_clean` hits +16.61 pp frozen HHAR macro-F1 at −1.37 pp UCI HAR on 8 B; v0.6 remains default pending review & hardware validation)
+**v0.8 • Network bench, adaptive policy & HIL hardware qualification suite** · [Hardware report](V0.8_HARDWARE_REPORT.md) · [Policy report](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [Network report](V0.8_NETWORK_REPORT.md) · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Firmware guide](firmware/README.md) (`v0.6_baseline` remains default; physical ESP32/Wi-Fi validation pending hardware)
 
 Run `scripts/demo.sh` (Linux/macOS) or `scripts/demo.ps1` (Windows) for the reproducible v0.7 installation, test, firmware-export, v2 loopback, impairment-bench, and dashboard walkthrough.
 
