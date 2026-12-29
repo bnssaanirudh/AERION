@@ -55,6 +55,8 @@ FIRMWARE_FILES = (
     "firmware/protocol_v2.h",
     "firmware/wifi_transport.h",
     "firmware/policy_v082.h",
+    "firmware/security_v09.h",
+    "firmware/wifi_secrets.example.h",
     "firmware/platformio.ini",
 )
 

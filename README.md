@@ -104,7 +104,7 @@ python scripts/check_links.py
 | Live 3–5 Min Demo Script | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 | Interview Prep (30 Q&A) | [`docs/INTERVIEW_PREP.md`](docs/INTERVIEW_PREP.md) |
 | Verified Resume Bullets | [`docs/RESUME_BULLETS.md`](docs/RESUME_BULLETS.md) |
-| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc2.json`](RELEASE_MANIFEST_v1.0.0-rc2.json) · [`V1.0.0_RC2_AUDIT_REPORT.md`](V1.0.0_RC2_AUDIT_REPORT.md) |
+| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc2.json`](RELEASE_MANIFEST_v1.0.0-rc2.json) · [`V1.0.0_RC2_AUDIT_REPORT.md`](V1.0.0_RC2_AUDIT_REPORT.md) · [`V1.0_FINAL_HARDWARE_AND_READINESS_REPORT.md`](V1.0_FINAL_HARDWARE_AND_READINESS_REPORT.md) |
 | Versioned Technical Reports | [`V0.6_REPORT.md`](V0.6_REPORT.md) · [`V0.7_REPORT.md`](V0.7_REPORT.md) · [`V0.7_QUALIFICATION_REPORT.md`](V0.7_QUALIFICATION_REPORT.md) · [`V0.8_NETWORK_REPORT.md`](V0.8_NETWORK_REPORT.md) · [`V0.8.2_ADAPTIVE_POLICY_REPORT.md`](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [`V0.8_HARDWARE_REPORT.md`](V0.8_HARDWARE_REPORT.md) · [`V0.9_RELIABILITY_REPORT.md`](V0.9_RELIABILITY_REPORT.md) |
 
 ---

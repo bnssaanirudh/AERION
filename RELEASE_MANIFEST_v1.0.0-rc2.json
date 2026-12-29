@@ -112,7 +112,7 @@
     "evidence/v0.8/net_bench_v08_summary.csv": "2ef31bbc30af9bfae3692bcf3d9704f65225d7f7b0649c6496eb41a8dafc4f93",
     "evidence/v0.8/pareto_frontier.json": "4e8ae9dfabd9466dd6867d6294ba2c92a2d23dae960fbd99bed6b00ea7721057",
     "evidence/v0.8/kernel_netem_v08.json": "ae27df9d3b461ac9d069c2387a5becb4c35ad4cb61146ea1184bcde90e64b7eb",
-    "evidence/v0.8/hardware_qualification_status.json": "39d751b2fb49a2ac27f3a4d05e2cfe538d603d7b08c964d71f6befb1edb51cea",
+    "evidence/v0.8/hardware_qualification_status.json": "4a96c90d23ae02f747a493052eca1f6b7edd9dc888f8b0a45882cc3705571e42",
     "evidence/v0.8.2/v082_results.json": "986f252e2afc3b0b0950945cd3f6e4a471e6492977743f084087538a621d082b",
     "evidence/v0.8.2/v082_summary.csv": "782a8ed5c116b8868c49c8d9e3b82fe4bfcb0b643ed8192aa3c1ce97eb9dc766",
     "evidence/v0.8.2/policy_calibration.json": "0708191a208f502312515c017479904a5b1f2ddefe17c49b399201a92642cf62",
