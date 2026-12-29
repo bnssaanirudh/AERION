@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340">
+<rect width="100%" height="100%" fill="#0b1320" rx="10"/>
+<text x="58" y="26" fill="#eaf1fa" font-family="system-ui,sans-serif" font-size="13.5" font-weight="700">orient_robust_uci_clean — Wire B vs Macro-F1 (15% loss @ 128 kbps, Untouched Test)</text>
+<line x1="58" x2="585" y1="288.0" y2="288.0" stroke="#1f2e45"/>
+<text x="50" y="292.0" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="end">0.77</text>
+<line x1="58" x2="585" y1="227.0" y2="227.0" stroke="#1f2e45"/>
+<text x="50" y="231.0" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="end">0.82</text>
+<line x1="58" x2="585" y1="166.0" y2="166.0" stroke="#1f2e45"/>
+<text x="50" y="170.0" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="end">0.87</text>
+<line x1="58" x2="585" y1="105.0" y2="105.0" stroke="#1f2e45"/>
+<text x="50" y="109.0" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="end">0.91</text>
+<line x1="58" x2="585" y1="44.0" y2="44.0" stroke="#1f2e45"/>
+<text x="50" y="48.0" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="end">0.96</text>
+<text x="58.0" y="308" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="middle">63B</text>
+<text x="189.8" y="308" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="middle">76B</text>
+<text x="321.5" y="308" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="middle">90B</text>
+<text x="453.2" y="308" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="middle">103B</text>
+<text x="585.0" y="308" fill="#9cb1c9" font-family="monospace" font-size="10" text-anchor="middle">116B</text>
+<circle cx="107.7" cy="206.5" r="4.5" fill="#94a3b8" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="50" width="10" height="10" rx="2" fill="#94a3b8"/>
+<text x="611" y="58" fill="#cbd5e1" font-family="monospace" font-size="9.2">fixed_8b</text>
+<circle cx="266.8" cy="211.3" r="4.5" fill="#60a5fa" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="72" width="10" height="10" rx="2" fill="#60a5fa"/>
+<text x="611" y="80" fill="#cbd5e1" font-family="monospace" font-size="9.2">fixed_24b</text>
+<circle cx="505.5" cy="209.6" r="4.5" fill="#3b82f6" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="94" width="10" height="10" rx="2" fill="#3b82f6"/>
+<text x="611" y="102" fill="#cbd5e1" font-family="monospace" font-size="9.2">fixed_48b</text>
+<circle cx="268.8" cy="133.6" r="4.5" fill="#f59e0b" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="116" width="10" height="10" rx="2" fill="#f59e0b"/>
+<text x="611" y="124" fill="#cbd5e1" font-family="monospace" font-size="9.2">heuristic_v073</text>
+<circle cx="246.8" cy="133.2" r="4.5" fill="#a78bfa" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="138" width="10" height="10" rx="2" fill="#a78bfa"/>
+<text x="611" y="146" fill="#cbd5e1" font-family="monospace" font-size="9.2">confidence_threshold</text>
+<circle cx="279.9" cy="132.7" r="4.5" fill="#fb7185" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="160" width="10" height="10" rx="2" fill="#fb7185"/>
+<text x="611" y="168" fill="#cbd5e1" font-family="monospace" font-size="9.2">expected_utility_no_hyst</text>
+<circle cx="312.5" cy="133.8" r="6.5" fill="#2dd4bf" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="182" width="10" height="10" rx="2" fill="#2dd4bf"/>
+<text x="611" y="190" fill="#cbd5e1" font-family="monospace" font-size="9.2">expected_utility</text>
+<circle cx="330.5" cy="118.9" r="6.5" fill="#34d399" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="204" width="10" height="10" rx="2" fill="#34d399"/>
+<text x="611" y="212" fill="#cbd5e1" font-family="monospace" font-size="9.2">expected_utility_fallback</text>
+<circle cx="261.9" cy="95.2" r="6.5" fill="#facc15" stroke="#0b1320" stroke-width="1.5"/>
+<rect x="597" y="226" width="10" height="10" rx="2" fill="#facc15"/>
+<text x="611" y="234" fill="#cbd5e1" font-family="monospace" font-size="9.2">oracle_upper_bound</text>
+</svg>

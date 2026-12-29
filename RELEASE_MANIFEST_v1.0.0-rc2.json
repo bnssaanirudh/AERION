@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "release_version": "1.0.0-rc2",
+  "release_status": "integrated_software_research_candidate",
+  "generated_utc": "2026-12-29T12:23:38.148168+00:00",
+  "default_model_id": "v0.6_baseline",
+  "default_model_replaced": false,
+  "final_release_published": false,
+  "physical_hardware_status": "PENDING_HARDWARE",
+  "embedded_security": {
+    "protocol": "ASV9 + ASH9/ASO9",
+    "crypto_backend_esp32": "mbedTLS (mbedtls_md_hmac SHA-256 + RFC 5869 HKDF-SHA256)",
+    "wire_encryption": true,
+    "mutual_tls": false,
+    "legacy_v2_downgrade": "explicit_opt_in_only (-DAERION_ALLOW_LEGACY_V2_DEV=1 / require_auth=False)",
+    "golden_vectors": "tests/golden_asv9_vectors.json",
+    "ci_verifier": "firmware/verify_security_v09.py",
+    "firmware_size_report": "CI artifact aerion-firmware-v1.0.0-rc2-dev/size_report_rc2.txt (static build estimates only)",
+    "wire_encryption_scope": "opt-in esp32dev_wifi_tls, TLS 1.2+ with server certificate and ASV9 requests; authenticated UDP does not encrypt payloads; no DTLS or mutual TLS",
+    "tls_tests": "tests/test_tls_gateway.py",
+    "fleet_psk_limit": "shared fleet membership, not per-device identity"
+  },
+  "models": {
+    "v0.6_baseline": {
+      "path": "evidence/encoder.npz",
+      "sha256": "27d5f48f556a0fe7689a9e00562d28e81312f5ee7d932016b2e0e41048017db8",
+      "is_default": true,
+      "preprocess_version": "baseline_v0.6",
+      "n_features": 258
+    },
+    "orient_robust_uci_clean": {
+      "path": "evidence/v0.7/orient_robust_uci_clean/encoder.npz",
+      "sha256": "af92e6a537f3a3898449a521fecc3d31a8594ed0a7d713517d58b3e91d538cb9",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_uci_clean": {
+      "path": "evidence/v0.7/hybrid_uci_clean/encoder.npz",
+      "sha256": "26075708c36486a0261a7b93946609958a24ddeb6ec0b59f7464ec7eb8011108",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_uci_aug": {
+      "path": "evidence/v0.7/orient_robust_uci_only/encoder.npz",
+      "sha256": "ba8252ffa44f2b23829911ec2f56f9a2bd6cf17ab357cd628ad902fa40b0a261",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_uci_aug": {
+      "path": "evidence/v0.7/hybrid_uci_only/encoder.npz",
+      "sha256": "41ebba9da42bcb40f71d1dcd7df3799eddece07d25be23bd05516acb2dc85fd8",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_combined": {
+      "path": "evidence/v0.7/orient_robust_combined/encoder.npz",
+      "sha256": "ff26009a0d4d7f6ed8ac85c2808a1b50ebf1d1d95fa615321bfbaa357ce26266",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    },
+    "hybrid_combined": {
+      "path": "evidence/v0.7/hybrid_combined/encoder.npz",
+      "sha256": "67ac636ea8fcb1616050e96a940032a49caf94bea796209d70001a2cf6bc5337",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589
+    },
+    "orient_robust_hhar_device_holdout": {
+      "path": "evidence/v0.7/orient_robust_hhar_device_holdout/encoder.npz",
+      "sha256": "c34c243cf4c97dce1ad03eee7d778a3c8b184f2e4e5145d8708252e4d8ba5096",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331
+    }
+  },
+  "firmware_sha256": {
+    "firmware/firmware.ino": "4a91724a8588928af21cf14c8c2746bd4334ede5281d90fdf49de7f1670b7b0c",
+    "firmware/inference.h": "2ece272666f482f0de06f76830f9f8f06a191e1883b677cf628c775cbc25bf9d",
+    "firmware/aerion_features.h": "e63a1166cd5241ef0da77732f9e1572bd7638e67c29bded3f13cea23aa20830f",
+    "firmware/mpu6050_driver.h": "1cf1549f75b9e6b865b4068e07eda7b2f76bf6deba03108c2848fa72fb5a9754",
+    "firmware/ring_buffer.h": "c2b77966a7198e19185d3c31b0f7771d7e4b74544f81bb1288bdb1b301f38686",
+    "firmware/protocol_v2.h": "45fdf2c2aa0483d74dc4afa83e702a086f899b9130587a959ea1dccec5952484",
+    "firmware/wifi_transport.h": "69a94f78cd97ed30d031e775812fcb26b7c0be87bfc7cd9071717421915666bf",
+    "firmware/policy_v082.h": "60c7edfb53188ae7d06deff27945204fd8ea35e4f73a5c316448c5a74f20c4ba",
+    "firmware/security_v09.h": "1db31f310a59dc5d036a6554c55f442c2b1d22268a0fc8ce1b87e973ad5b2cee",
+    "firmware/wifi_secrets.example.h": "5a38fbb04304ae638078814e7faa269845e990d9040286db5ad7f94f9e0c796b",
+    "firmware/platformio.ini": "04dede2e0e81ef59b50669aa6b9b64a849e51a931bd1362a1192dde41f00ffca",
+    "firmware/auth_v09.h": "a0177304c9910aa390adb31c22a1ced0d4420f97b93404959ff29e16a9de1da9",
+    "firmware/tls_transport.h": "73e199e0ff1d0d55e9081f73789d56d2562b3d3eff2c0a31b6d9482326e02585"
+  },
+  "golden_vectors_sha256": "395e2e750f236e562de8ef76c1679eb0b46cecd94b84d722963a14bc5b4b7fe7",
+  "dataset_hashes": {
+    "UCI_HAR": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+  },
+  "secret_scan_findings": [],
+  "firmware_ci_artifacts": [
+    "aerion-v1.0.0-rc2-dev-esp32dev.bin",
+    "aerion-v1.0.0-rc2-dev-orient-robust.bin",
+    "aerion-v1.0.0-rc2-dev-wifi-orient-robust.bin",
+    "aerion-v1.0.0-rc2-dev-tls.bin",
+    "aerion-v1.0.0-rc2-dev-legacy-udp.bin",
+    "size_report_rc2.txt",
+    "SHA256SUMS.txt"
+  ],
+  "evidence_sha256": {
+    "evidence/v0.7/benchmark_frozen_transfer.json": "b686f52657bdb590353a2c046936bf7d774845fb164d14889eaccee8399055e1",
+    "evidence/v0.7/benchmark_combined_subject_disjoint.json": "c5b494b82c33512340a237c7cb0878d7c435041741d1a4d1ff782a780d1e0e03",
+    "evidence/v0.7/benchmark_hhar_device_holdout.json": "e034963e6028427596aded35c5ef7c8133260ba515ae1bbab3f98fe22ba2ba82",
+    "evidence/v0.7/firmware_parity_orient_robust.json": "c2be98513daf1a46d07484cd9f63bc937d04ef1b4db8bd2a20b3ecf8d2e633dc",
+    "evidence/v0.7/net_impairment_v073.json": "5777c1a54562ffea056467f1e99986b925542aaa8ab7ff4628fbe0aabf932763",
+    "evidence/v0.7/virtual_esp32_loopback_v073.json": "b9aa6efad36c3fb3b85fae8ae0124499e7033df626d931b824fe6dcdce868999",
+    "evidence/v0.8/net_bench_v08_results.json": "f8193ddc6ecced44f7be7fbf79573f4998c392e343d8bed2b4107dcee4dc0f28",
+    "evidence/v0.8/net_bench_v08_summary.csv": "2ef31bbc30af9bfae3692bcf3d9704f65225d7f7b0649c6496eb41a8dafc4f93",
+    "evidence/v0.8/pareto_frontier.json": "4e8ae9dfabd9466dd6867d6294ba2c92a2d23dae960fbd99bed6b00ea7721057",
+    "evidence/v0.8/kernel_netem_v08.json": "ae27df9d3b461ac9d069c2387a5becb4c35ad4cb61146ea1184bcde90e64b7eb",
+    "evidence/v0.8/hardware_qualification_status.json": "4a96c90d23ae02f747a493052eca1f6b7edd9dc888f8b0a45882cc3705571e42",
+    "evidence/v0.8.2/v082_results.json": "986f252e2afc3b0b0950945cd3f6e4a471e6492977743f084087538a621d082b",
+    "evidence/v0.8.2/v082_summary.csv": "782a8ed5c116b8868c49c8d9e3b82fe4bfcb0b643ed8192aa3c1ce97eb9dc766",
+    "evidence/v0.8.2/policy_calibration.json": "0708191a208f502312515c017479904a5b1f2ddefe17c49b399201a92642cf62",
+    "evidence/v0.9/reliability_v09.json": "683f961c90f439af6ba9fa6c12347da32fa7f5992d8ee249e1a8581a46fbcd3a",
+    "evidence/rc2/hardware_preflight.json": "399483a8fca274e88719c75609f56363b32db4b70db30c2028733990bca90420",
+    "evidence/rc2/verification.json": "9aa53ee4e8c272aaa8c4c5369f0db9852320c90d2f9cfd8798d2dc24cf77ccf7"
+  },
+  "docker_ci_gate": "ci.yml job 'docker' (read-only rootfs, cap-drop ALL, /healthz, /readyz, /api/models)",
+  "release_integrity_gate": "scripts/verify_release.py",
+  "release_scope": {
+    "mode": "software_only",
+    "additional_hardware_required": false,
+    "physical_validation_in_scope": false,
+    "physical_stages_executed": 0,
+    "physical_stages_total": 15,
+    "production_deployment_claim": false,
+    "scope_document": "docs/SOFTWARE_RELEASE_SCOPE.md",
+    "qualification": "combined CI pass required"
+  },
+  "source_lineage": {
+    "historical_rc2_tag_commit": "ffd1f2f2f6ed4ffbb3a621ef5a7f327ba030fa95",
+    "tls_parent": "c0feaf33576479df377a175d4d758a4b523cfa2a",
+    "release_audit_parent": "92a94e25a606fdffe9d057212edc56d0b9fac4f1"
+  },
+  "integration_source_sha256": {
+    "aerion/tls_gateway.py": "70e5ec6db98c1302f6a2d51680dc1e3ef9cdd19e6e0045942947161cf33ceedc",
+    "aerion/gateway_v09.py": "530cbb01553964159e11e8b645802759b891df508c694fe134811671cdd9447e",
+    "aerion/hil_qualify.py": "d0fc0d51674d51806168f77f554d103743adb8dbcc6fcb91d3acec0eef2a6955",
+    "tests/test_tls_gateway.py": "42b338e925f9b1051329ecf8ef97f460d57a0ced536bc055fe4acec121ac5d81",
+    "docs/SOFTWARE_RELEASE_SCOPE.md": "0f9831e2f1d7f978199f19190013c0985c2a801795e6ddbbb1c2a5816f0e5ebf",
+    ".github/workflows/ci.yml": "6f4a77132cc7940171ddfa95acedf15e733d81ff0e59b915a2ccaa9ca519f7b6"
+  }
+}

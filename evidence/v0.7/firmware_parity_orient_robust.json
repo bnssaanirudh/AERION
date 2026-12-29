@@ -1,0 +1,38 @@
+{
+  "mode": "orient_robust_v1",
+  "model_id": "orient_robust_uci_clean",
+  "compiler": "g++ (Ubuntu 15.2.0) -std=c++11 -O2 via WSL",
+  "window_source": "real_uci_har_test:256",
+  "n_features": 331,
+  "feature_parity": {
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "tolerance": 0.0001
+  },
+  "max_code_delta": 0,
+  "saved_latent_labels_matched": {
+    "8": 2947,
+    "24": 2947,
+    "48": 2947
+  },
+  "window_class_agreement": {
+    "8": {
+      "matched": 256,
+      "total": 256,
+      "rate": 1.0
+    },
+    "24": {
+      "matched": 256,
+      "total": 256,
+      "rate": 1.0
+    },
+    "48": {
+      "matched": 256,
+      "total": 256,
+      "rate": 1.0
+    }
+  },
+  "ring_buffer_tests": "PASS",
+  "mpu6050_conversion_tests": "PASS",
+  "hardware_verification": "PENDING_PHYSICAL_ESP32_MPU6050"
+}

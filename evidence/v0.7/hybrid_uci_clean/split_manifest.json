@@ -1,0 +1,134 @@
+{
+  "classes": [
+    "walking",
+    "upstairs",
+    "downstairs",
+    "sitting",
+    "standing",
+    "laying"
+  ],
+  "dataset_hashes": {
+    "UCI_HAR": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031"
+  },
+  "leakage_check": {
+    "holdout_device_leaks": {},
+    "passed": true,
+    "provenance_overlaps": {},
+    "require_disjoint_subjects": true,
+    "subject_overlaps": {}
+  },
+  "manifest_sha256": "2f7bfab37789c9e3553ad5ee9a59d3f1c2aade43790c701962586a965a30046e",
+  "n_val_subjects": 5,
+  "name": "uci_har_subject_disjoint",
+  "protocol": "subject_disjoint",
+  "schema_version": 2,
+  "seed": 2026,
+  "splits": {
+    "test": {
+      "by_dataset": {
+        "UCI_HAR": {
+          "tensor_sha256": "4e27ef896a581214c05d3ff4053ceb937c24e95f4ece6086e7158129fd8afd54",
+          "window_fingerprint_sha256": "c00375655e8bf07716695aede9d5c0ef51c0ab26cffb789bf366522bff2c58f6",
+          "windows": 2947
+        }
+      },
+      "class_counts": {
+        "0": 496,
+        "1": 471,
+        "2": 420,
+        "3": 491,
+        "4": 532,
+        "5": 537
+      },
+      "devices": {
+        "ucihar_s2": 2947
+      },
+      "subjects": [
+        "ucihar:10",
+        "ucihar:12",
+        "ucihar:13",
+        "ucihar:18",
+        "ucihar:2",
+        "ucihar:20",
+        "ucihar:24",
+        "ucihar:4",
+        "ucihar:9"
+      ],
+      "tensor_sha256": "4e27ef896a581214c05d3ff4053ceb937c24e95f4ece6086e7158129fd8afd54",
+      "window_fingerprint_sha256": "c00375655e8bf07716695aede9d5c0ef51c0ab26cffb789bf366522bff2c58f6",
+      "windows": 2947
+    },
+    "train": {
+      "by_dataset": {
+        "UCI_HAR": {
+          "tensor_sha256": "3a2987a252f2e1fcfc8046d15410f06062c293424df27c1970945c6b0414ba32",
+          "window_fingerprint_sha256": "97811ad65395a32ce7588eb02539734a2c6dbae834008df23b997c66a8e8fe38",
+          "windows": 5577
+        }
+      },
+      "class_counts": {
+        "0": 904,
+        "1": 817,
+        "2": 745,
+        "3": 977,
+        "4": 1047,
+        "5": 1087
+      },
+      "devices": {
+        "ucihar_s2": 5577
+      },
+      "subjects": [
+        "ucihar:11",
+        "ucihar:15",
+        "ucihar:16",
+        "ucihar:17",
+        "ucihar:19",
+        "ucihar:22",
+        "ucihar:25",
+        "ucihar:26",
+        "ucihar:27",
+        "ucihar:28",
+        "ucihar:29",
+        "ucihar:3",
+        "ucihar:30",
+        "ucihar:5",
+        "ucihar:7",
+        "ucihar:8"
+      ],
+      "tensor_sha256": "3a2987a252f2e1fcfc8046d15410f06062c293424df27c1970945c6b0414ba32",
+      "window_fingerprint_sha256": "97811ad65395a32ce7588eb02539734a2c6dbae834008df23b997c66a8e8fe38",
+      "windows": 5577
+    },
+    "validation": {
+      "by_dataset": {
+        "UCI_HAR": {
+          "tensor_sha256": "956819df0b3366dd0a0d273e6c198426f15a7b954f6b46fe6a5e2caff9aa8adb",
+          "window_fingerprint_sha256": "c3363e542b9cd3feb8f6bac6f0fa07201940afc3ae65218f6097e5fd6c34bf30",
+          "windows": 1775
+        }
+      },
+      "class_counts": {
+        "0": 322,
+        "1": 256,
+        "2": 241,
+        "3": 309,
+        "4": 327,
+        "5": 320
+      },
+      "devices": {
+        "ucihar_s2": 1775
+      },
+      "subjects": [
+        "ucihar:1",
+        "ucihar:14",
+        "ucihar:21",
+        "ucihar:23",
+        "ucihar:6"
+      ],
+      "tensor_sha256": "956819df0b3366dd0a0d273e6c198426f15a7b954f6b46fe6a5e2caff9aa8adb",
+      "window_fingerprint_sha256": "c3363e542b9cd3feb8f6bac6f0fa07201940afc3ae65218f6097e5fd6c34bf30",
+      "windows": 1775
+    }
+  },
+  "trains_on_hhar": false
+}

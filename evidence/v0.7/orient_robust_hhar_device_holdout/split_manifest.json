@@ -1,0 +1,129 @@
+{
+  "dataset_hashes": {
+    "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+  },
+  "disjoint_subjects": true,
+  "holdout_devices": [
+    "lgwatch_1",
+    "nexus4_1"
+  ],
+  "labels": {
+    "sit": 3,
+    "stairsdown": 2,
+    "stairsup": 1,
+    "stand": 4,
+    "walk": 0
+  },
+  "leakage_check": {
+    "holdout_device_leaks": {},
+    "passed": true,
+    "provenance_overlaps": {},
+    "require_disjoint_subjects": true,
+    "subject_overlaps": {}
+  },
+  "manifest_sha256": "227ca94cdf836d023a3afa25138e170fb3b54326d3936a06417e07df1523e3a7",
+  "n_val_subjects": 2,
+  "name": "hhar_device_holdout",
+  "protocol": "device_holdout",
+  "schema_version": 2,
+  "seed": 2026,
+  "splits": {
+    "test": {
+      "by_dataset": {
+        "HHAR": {
+          "tensor_sha256": "a3dc3450eb3ef63ce2c660aec764926eb7efa0b051d0abec2df91cba5fc1660d",
+          "window_fingerprint_sha256": "e800366e8236ef108b82bb805e9531c4b3ed3f1a73afe0474973fe0b4196ba98",
+          "windows": 3110
+        }
+      },
+      "class_counts": {
+        "0": 693,
+        "1": 574,
+        "2": 542,
+        "3": 667,
+        "4": 634
+      },
+      "devices": {
+        "lgwatch_1": 1692,
+        "nexus4_1": 1418
+      },
+      "subjects": [
+        "hhar:a",
+        "hhar:b",
+        "hhar:f"
+      ],
+      "tensor_sha256": "a3dc3450eb3ef63ce2c660aec764926eb7efa0b051d0abec2df91cba5fc1660d",
+      "window_fingerprint_sha256": "e800366e8236ef108b82bb805e9531c4b3ed3f1a73afe0474973fe0b4196ba98",
+      "windows": 3110
+    },
+    "train": {
+      "by_dataset": {
+        "HHAR": {
+          "tensor_sha256": "8357651425a4e70eb53e71452a991abaceb26c6d39099ff4ad29a44c94a5acc9",
+          "window_fingerprint_sha256": "99e4c7eb7919719f123f5b569969332bd7ed43db4746bb44b19e8617fa596d28",
+          "windows": 8114
+        }
+      },
+      "class_counts": {
+        "0": 2031,
+        "1": 1462,
+        "2": 1285,
+        "3": 1837,
+        "4": 1499
+      },
+      "devices": {
+        "gear_1": 457,
+        "gear_2": 3,
+        "lgwatch_2": 29,
+        "nexus4_2": 1852,
+        "s3_1": 1928,
+        "s3_2": 1863,
+        "s3mini_1": 1897,
+        "s3mini_2": 85
+      },
+      "subjects": [
+        "hhar:d",
+        "hhar:g",
+        "hhar:h",
+        "hhar:i"
+      ],
+      "tensor_sha256": "8357651425a4e70eb53e71452a991abaceb26c6d39099ff4ad29a44c94a5acc9",
+      "window_fingerprint_sha256": "99e4c7eb7919719f123f5b569969332bd7ed43db4746bb44b19e8617fa596d28",
+      "windows": 8114
+    },
+    "validation": {
+      "by_dataset": {
+        "HHAR": {
+          "tensor_sha256": "c0d7f1c819b586c8c378500bad67dfa57e6d491244c58b9178e0a2b42762c3b6",
+          "window_fingerprint_sha256": "b47f29206b795065503fcd28a25b9da6ca2f3d11eb4d686e9aced4a763b2d1ce",
+          "windows": 3937
+        }
+      },
+      "class_counts": {
+        "0": 977,
+        "1": 727,
+        "2": 585,
+        "3": 878,
+        "4": 770
+      },
+      "devices": {
+        "gear_1": 162,
+        "gear_2": 25,
+        "lgwatch_2": 19,
+        "nexus4_2": 946,
+        "s3_1": 946,
+        "s3_2": 924,
+        "s3mini_1": 902,
+        "s3mini_2": 13
+      },
+      "subjects": [
+        "hhar:c",
+        "hhar:e"
+      ],
+      "tensor_sha256": "c0d7f1c819b586c8c378500bad67dfa57e6d491244c58b9178e0a2b42762c3b6",
+      "window_fingerprint_sha256": "b47f29206b795065503fcd28a25b9da6ca2f3d11eb4d686e9aced4a763b2d1ce",
+      "windows": 3937
+    }
+  },
+  "trains_on_hhar": true
+}

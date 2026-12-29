@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "rc2_development_slice_not_released",
+  "baseline_commit": "ffd1f2f2f6ed4ffbb3a621ef5a7f327ba030fa95",
+  "default_model_id": "v0.6_baseline",
+  "default_model_replaced": false,
+  "verification": {
+    "local_python_suite": {
+      "passed": 123,
+      "failed": 0
+    },
+    "new_tls_and_cpp_tests": 9,
+    "host_crypto_backend": "OpenSSL",
+    "hardware_crypto_backend": "mbedTLS_pending_device_validation",
+    "secret_scan_findings": 0,
+    "documentation_links": "PASS",
+    "esp32_compilation": "PENDING_CI",
+    "hardware_stages_passed": 0,
+    "hardware_stages_pending": 15,
+    "mbedtls_host_verifier": "PENDING_CI (upstream replay verifier fixed; local mbedTLS development headers unavailable)"
+  },
+  "sha256": {
+    "aerion/tls_gateway.py": "70e5ec6db98c1302f6a2d51680dc1e3ef9cdd19e6e0045942947161cf33ceedc",
+    "aerion/gateway_v09.py": "530cbb01553964159e11e8b645802759b891df508c694fe134811671cdd9447e",
+    "firmware/auth_v09.h": "a0177304c9910aa390adb31c22a1ced0d4420f97b93404959ff29e16a9de1da9",
+    "firmware/tls_transport.h": "73e199e0ff1d0d55e9081f73789d56d2562b3d3eff2c0a31b6d9482326e02585",
+    "firmware/firmware.ino": "4a91724a8588928af21cf14c8c2746bd4334ede5281d90fdf49de7f1670b7b0c",
+    "firmware/platformio.ini": "04dede2e0e81ef59b50669aa6b9b64a849e51a931bd1362a1192dde41f00ffca",
+    "tests/test_tls_gateway.py": "42b338e925f9b1051329ecf8ef97f460d57a0ced536bc055fe4acec121ac5d81",
+    "evidence/rc2/hardware_preflight.json": "399483a8fca274e88719c75609f56363b32db4b70db30c2028733990bca90420",
+    "firmware/security_v09.h": "1db31f310a59dc5d036a6554c55f442c2b1d22268a0fc8ce1b87e973ad5b2cee",
+    "firmware/verify_security_v09.py": "ed97889e309534825c9fe6875e8e82fd6128e9950872ce2173ddafd9f1184967"
+  }
+}

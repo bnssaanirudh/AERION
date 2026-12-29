@@ -1,4 +1,5 @@
 """Small end-to-end learned nested latent encoder; NumPy, CPU, straight-through int8."""
+import json
 import numpy as np
 
 DIMS=(8,24,48)
@@ -62,17 +63,26 @@ class Encoder:
         grad["b1"]=dh.sum(0)
         return loss,grad
 
-    def save(self,path,mean,std):
-        np.savez_compressed(path,mean=mean,std=std,**self.p)
+    def save(self,path,mean,std,metadata=None):
+        extra={}
+        if metadata is not None:
+            extra["metadata"]=np.array(json.dumps(metadata,sort_keys=True))
+        np.savez_compressed(path,mean=mean,std=std,**self.p,**extra)
 
     @classmethod
     def load(cls,path):
+        obj,mean,std,_=cls.load_with_metadata(path)
+        return obj,mean,std
+
+    @classmethod
+    def load_with_metadata(cls,path):
         with np.load(path,allow_pickle=False) as z:
             mean,std=z["mean"],z["std"]
             obj=cls(len(mean),hidden=z["b1"].shape[0])
             for k in obj.p:
                 obj.p[k]=z[k].copy()
-        return obj,mean,std
+            metadata=json.loads(str(z["metadata"].item())) if "metadata" in z.files else {}
+        return obj,mean,std,metadata
 
 def macro_f1(y,p):
     vals=[]
@@ -83,20 +93,22 @@ def macro_f1(y,p):
         vals.append(float(2*tp/max(1,2*tp+fp+fn)))
     return float(np.mean(vals))
 
-def fit(model,x,y,xv,yv,epochs=60,seed=2026,lr=.002,batch=128):
+def fit(model,x,y,xv,yv,epochs=60,seed=2026,lr=.002,batch=128,epoch_x_fn=None):
     rng=np.random.default_rng(seed)
     m={k:np.zeros_like(v) for k,v in model.p.items()}
     v={k:np.zeros_like(a) for k,a in model.p.items()}
     step=0
     best_score=-1
     best=None
+    best_epoch=1
     history=[]
     for epoch in range(1,epochs+1):
+        x_epoch=epoch_x_fn(epoch) if epoch_x_fn is not None else x
         order=rng.permutation(len(y))
         loss=0.
         for start in range(0,len(order),batch):
             idx=order[start:start+batch]
-            l,g=model.gradients(x[idx],y[idx])
+            l,g=model.gradients(x_epoch[idx],y[idx])
             step+=1
             loss+=l*len(idx)
             for k,p in model.p.items():

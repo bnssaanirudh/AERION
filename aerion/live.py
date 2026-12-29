@@ -167,11 +167,21 @@ def main():
     parser.add_argument("--windows", type=int, default=12)
     parser.add_argument("--output", type=Path, default=Path("live.json"))
     parser.add_argument("--evidence", type=Path, default=Path("evidence"))
+    parser.add_argument("--model", default=None, help="Optional registry model ID or checkpoint path (default: v0.6_baseline).")
+    parser.add_argument("--preprocess", default=None, help="Optional expected preprocess version (validated against model).")
+    parser.add_argument("--latents", type=Path, default=None, help="Optional path to test_latents.npz matching the selected model.")
     args = parser.parse_args()
     if not 1 <= args.windows <= 2947:
         parser.error("choose 1 to 2947 windows")
-    model, _, _ = Encoder.load(args.evidence / "encoder.npz")
-    with np.load(args.evidence / "test_latents.npz", allow_pickle=False) as z:
+    if args.model is not None or args.preprocess is not None:
+        from .registry import load_model
+        loaded = load_model(args.model, preprocess=args.preprocess)
+        model = loaded.model
+        latents_path = args.latents or loaded.resolved_path.with_name("test_latents.npz")
+    else:
+        model, _, _ = Encoder.load(args.evidence / "encoder.npz")
+        latents_path = args.latents or (args.evidence / "test_latents.npz")
+    with np.load(latents_path, allow_pickle=False) as z:
         idx = np.linspace(0, len(z["q"])-1, args.windows, dtype=int)
         q, y = z["q"][idx], z["y"][idx]
     rows = []

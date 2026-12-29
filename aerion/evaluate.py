@@ -56,13 +56,26 @@ def run(model,q,y,seed=2026,deadline=150):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--evidence",default="evidence")
+    p.add_argument("--model",default=None,help="Optional registry model ID or checkpoint path (default: v0.6_baseline in --evidence).")
+    p.add_argument("--preprocess",default=None,help="Optional expected preprocess version (validated against model).")
+    p.add_argument("--latents",default=None,help="Optional path to test_latents.npz matching the selected model.")
+    p.add_argument("--output",default=None,help="Optional destination CSV path (defaults to <evidence>/network_replay.csv).")
     p.add_argument("--seed",type=int,default=2026)
     a=p.parse_args()
     path=Path(a.evidence)
-    model,_,_=Encoder.load(path/"encoder.npz")
-    with np.load(path/"test_latents.npz",allow_pickle=False) as z:
+    if a.model is not None or a.preprocess is not None:
+        from .registry import load_model
+        loaded=load_model(a.model,preprocess=a.preprocess)
+        model=loaded.model
+        latents_path=Path(a.latents) if a.latents else loaded.resolved_path.with_name("test_latents.npz")
+    else:
+        model,_,_=Encoder.load(path/"encoder.npz")
+        latents_path=Path(a.latents) if a.latents else path/"test_latents.npz"
+    with np.load(latents_path,allow_pickle=False) as z:
         rows=run(model,z["q"],z["y"],a.seed)
-    with open(path/"network_replay.csv","w",newline="") as f:
+    dest=Path(a.output) if a.output else path/"network_replay.csv"
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with open(dest,"w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=rows[0]); w.writeheader(); w.writerows(rows)
     for r in rows: print(r)
 if __name__=="__main__": main()

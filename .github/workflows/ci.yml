@@ -9,6 +9,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y libmbedtls-dev libssl-dev openssl
       - run: python -m unittest discover -s tests -v
       - run: python -m aerion.demo --csv simulation.csv
       - run: python -m aerion.recovery --output recovery.csv
@@ -27,7 +28,21 @@ jobs:
                   if a[k] != b[k]:
                       assert math.isclose(float(a[k]), float(b[k]), abs_tol=1e-8), (k,a,b)
           PY
-      - run: python firmware/export.py && python -m firmware.verify
+      - run: python firmware/export.py
+      - run: python -m firmware.verify
+      - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
+      - run: python -m firmware.verify --model orient_robust_uci_clean --windows 128 --output parity_orient_robust.json
+      - run: python -m aerion.net_bench_v08 --manifest configs/net_bench_v08_full.json --out-dir /tmp/v08_ci --no-charts
+      - run: python -m firmware.verify_policy_v082
+      - run: python -m firmware.verify_security_v09
+      - run: python -m aerion.reliability_bench_v09 --packets 2000 --devices 4 --output /tmp/reliability_v09_ci.json
+      - run: python -c "from aerion.security_v09 import scan_for_secrets; hits = scan_for_secrets('.'); assert not hits, hits; print('secret_scan_ok')"
+      - run: python scripts/check_links.py
+      - run: python scripts/verify_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-parity-v072
+          path: parity_orient_robust.json
   monitor:
     runs-on: ubuntu-latest
     steps:
@@ -37,7 +52,13 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium --only-shell
-      - run: python tests/browser_check.py
+      - run: AERION_SCREENSHOTS=1 python tests/browser_check.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-screenshots-v074
+          path: |
+            dashboard_desktop.png
+            dashboard_mobile.png
   esp32:
     runs-on: ubuntu-latest
     steps:
@@ -47,4 +68,48 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt platformio
       - run: python firmware/export.py
-      - run: python -m platformio run -d firmware
+      - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
+      - run: python -m platformio run -d firmware -e esp32dev
+      - run: python -m platformio run -d firmware -e esp32dev_orient_robust
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_tls
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_legacy_udp
+      - run: python -m platformio run -d firmware -e esp32dev -t size | tee size_esp32dev.txt
+      - run: python -m platformio run -d firmware -e esp32dev_orient_robust -t size | tee size_orient_robust.txt
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_orient_robust -t size | tee size_wifi_orient_robust.txt
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_tls -t size | tee size_tls.txt
+      - run: python -m platformio run -d firmware -e esp32dev_wifi_legacy_udp -t size | tee size_legacy.txt
+      - run: |
+          mkdir -p dist_firmware
+          cp firmware/.pio/build/esp32dev/firmware.bin dist_firmware/aerion-v1.0.0-rc2-dev-esp32dev.bin
+          cp firmware/.pio/build/esp32dev_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc2-dev-orient-robust.bin
+          cp firmware/.pio/build/esp32dev_wifi_orient_robust/firmware.bin dist_firmware/aerion-v1.0.0-rc2-dev-wifi-orient-robust.bin
+          cp firmware/.pio/build/esp32dev_wifi_tls/firmware.bin dist_firmware/aerion-v1.0.0-rc2-dev-tls.bin
+          cp firmware/.pio/build/esp32dev_wifi_legacy_udp/firmware.bin dist_firmware/aerion-v1.0.0-rc2-dev-legacy-udp.bin
+          cat size_esp32dev.txt size_orient_robust.txt size_wifi_orient_robust.txt size_tls.txt size_legacy.txt > dist_firmware/size_report_rc2.txt
+          (cd dist_firmware && sha256sum *.bin > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aerion-firmware-v1.0.0-rc2-dev
+          path: dist_firmware/
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t aerion:v1.0.0-rc2 .
+      - run: |
+          docker run -d --name aerion-smoke \
+            -p 127.0.0.1:9126:9126 \
+            --read-only \
+            --tmpfs /tmp:size=32m,noexec,nosuid \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            aerion:v1.0.0-rc2
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:9126/healthz; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:9126/healthz | grep '"status": "ok"'
+          curl -sf http://127.0.0.1:9126/readyz | grep '"ready": true'
+          curl -sf http://127.0.0.1:9126/api/models | grep 'v0.6_baseline'
+          docker stop aerion-smoke && docker rm aerion-smoke

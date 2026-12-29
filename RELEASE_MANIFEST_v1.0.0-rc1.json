@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "release_version": "1.0.0-rc1",
+  "release_status": "release_candidate_awaiting_approval",
+  "generated_utc": "2026-12-29T07:24:59.209386+00:00",
+  "default_model_id": "v0.6_baseline",
+  "default_model_replaced": false,
+  "final_release_published": false,
+  "physical_hardware_status": "PENDING_HARDWARE",
+  "models": {
+    "v0.6_baseline": {
+      "path": "evidence/encoder.npz",
+      "sha256": "27d5f48f556a0fe7689a9e00562d28e81312f5ee7d932016b2e0e41048017db8",
+      "is_default": true,
+      "preprocess_version": "baseline_v0.6",
+      "n_features": 258,
+      "status": "default"
+    },
+    "orient_robust_uci_clean": {
+      "path": "evidence/v0.7/orient_robust_uci_clean/encoder.npz",
+      "sha256": "af92e6a537f3a3898449a521fecc3d31a8594ed0a7d713517d58b3e91d538cb9",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331,
+      "status": "candidate_passes_targets"
+    },
+    "hybrid_uci_clean": {
+      "path": "evidence/v0.7/hybrid_uci_clean/encoder.npz",
+      "sha256": "26075708c36486a0261a7b93946609958a24ddeb6ec0b59f7464ec7eb8011108",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589,
+      "status": "experimental"
+    },
+    "orient_robust_uci_aug": {
+      "path": "evidence/v0.7/orient_robust_uci_only/encoder.npz",
+      "sha256": "ba8252ffa44f2b23829911ec2f56f9a2bd6cf17ab357cd628ad902fa40b0a261",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331,
+      "status": "experimental"
+    },
+    "hybrid_uci_aug": {
+      "path": "evidence/v0.7/hybrid_uci_only/encoder.npz",
+      "sha256": "41ebba9da42bcb40f71d1dcd7df3799eddece07d25be23bd05516acb2dc85fd8",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589,
+      "status": "experimental"
+    },
+    "orient_robust_combined": {
+      "path": "evidence/v0.7/orient_robust_combined/encoder.npz",
+      "sha256": "ff26009a0d4d7f6ed8ac85c2808a1b50ebf1d1d95fa615321bfbaa357ce26266",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331,
+      "status": "experimental"
+    },
+    "hybrid_combined": {
+      "path": "evidence/v0.7/hybrid_combined/encoder.npz",
+      "sha256": "67ac636ea8fcb1616050e96a940032a49caf94bea796209d70001a2cf6bc5337",
+      "is_default": false,
+      "preprocess_version": "hybrid_v1",
+      "n_features": 589,
+      "status": "experimental"
+    },
+    "orient_robust_hhar_device_holdout": {
+      "path": "evidence/v0.7/orient_robust_hhar_device_holdout/encoder.npz",
+      "sha256": "c34c243cf4c97dce1ad03eee7d778a3c8b184f2e4e5145d8708252e4d8ba5096",
+      "is_default": false,
+      "preprocess_version": "orient_robust_v1",
+      "n_features": 331,
+      "status": "experimental"
+    }
+  },
+  "firmware_sha256": {
+    "firmware/firmware.ino": "b61bd63d3177e2e4479b9c2228bc51841cd1666dbeebc7f351cc6508c1143502",
+    "firmware/inference.h": "2ece272666f482f0de06f76830f9f8f06a191e1883b677cf628c775cbc25bf9d",
+    "firmware/aerion_features.h": "e63a1166cd5241ef0da77732f9e1572bd7638e67c29bded3f13cea23aa20830f",
+    "firmware/mpu6050_driver.h": "1cf1549f75b9e6b865b4068e07eda7b2f76bf6deba03108c2848fa72fb5a9754",
+    "firmware/ring_buffer.h": "c2b77966a7198e19185d3c31b0f7771d7e4b74544f81bb1288bdb1b301f38686",
+    "firmware/protocol_v2.h": "45fdf2c2aa0483d74dc4afa83e702a086f899b9130587a959ea1dccec5952484",
+    "firmware/wifi_transport.h": "72f1f9760e28d6125491c4920c226505a8d7e547ffc10d0b0327241f44eca9a3",
+    "firmware/policy_v082.h": "60c7edfb53188ae7d06deff27945204fd8ea35e4f73a5c316448c5a74f20c4ba",
+    "firmware/platformio.ini": "45976ab7a8a8a1df911dac64e37b696bbd57a04475a17c023d59aeef38642322"
+  },
+  "evidence_sha256": {
+    "evidence/v0.7/benchmark_frozen_transfer.json": "b686f52657bdb590353a2c046936bf7d774845fb164d14889eaccee8399055e1",
+    "evidence/v0.7/benchmark_combined_subject_disjoint.json": "c5b494b82c33512340a237c7cb0878d7c435041741d1a4d1ff782a780d1e0e03",
+    "evidence/v0.7/benchmark_hhar_device_holdout.json": "e034963e6028427596aded35c5ef7c8133260ba515ae1bbab3f98fe22ba2ba82",
+    "evidence/v0.7/firmware_parity_orient_robust.json": "c2be98513daf1a46d07484cd9f63bc937d04ef1b4db8bd2a20b3ecf8d2e633dc",
+    "evidence/v0.7/net_impairment_v073.json": "5777c1a54562ffea056467f1e99986b925542aaa8ab7ff4628fbe0aabf932763",
+    "evidence/v0.7/virtual_esp32_loopback_v073.json": "b9aa6efad36c3fb3b85fae8ae0124499e7033df626d931b824fe6dcdce868999",
+    "evidence/v0.8/net_bench_v08_results.json": "f8193ddc6ecced44f7be7fbf79573f4998c392e343d8bed2b4107dcee4dc0f28",
+    "evidence/v0.8/net_bench_v08_summary.csv": "2ef31bbc30af9bfae3692bcf3d9704f65225d7f7b0649c6496eb41a8dafc4f93",
+    "evidence/v0.8/pareto_frontier.json": "4e8ae9dfabd9466dd6867d6294ba2c92a2d23dae960fbd99bed6b00ea7721057",
+    "evidence/v0.8/kernel_netem_v08.json": "ae27df9d3b461ac9d069c2387a5becb4c35ad4cb61146ea1184bcde90e64b7eb",
+    "evidence/v0.8/hardware_qualification_status.json": "39d751b2fb49a2ac27f3a4d05e2cfe538d603d7b08c964d71f6befb1edb51cea",
+    "evidence/v0.8.2/v082_results.json": "986f252e2afc3b0b0950945cd3f6e4a471e6492977743f084087538a621d082b",
+    "evidence/v0.8.2/v082_summary.csv": "782a8ed5c116b8868c49c8d9e3b82fe4bfcb0b643ed8192aa3c1ce97eb9dc766",
+    "evidence/v0.8.2/policy_calibration.json": "0708191a208f502312515c017479904a5b1f2ddefe17c49b399201a92642cf62",
+    "evidence/v0.9/reliability_v09.json": "683f961c90f439af6ba9fa6c12347da32fa7f5992d8ee249e1a8581a46fbcd3a"
+  },
+  "dataset_hashes": {
+    "UCI_HAR": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+    "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+  },
+  "secret_scan_findings": [],
+  "firmware_ci_artifacts": [
+    "aerion-v1.0.0-rc1-esp32dev.bin",
+    "aerion-v1.0.0-rc1-orient-robust.bin",
+    "aerion-v1.0.0-rc1-wifi-orient-robust.bin",
+    "SHA256SUMS.txt"
+  ]
+}

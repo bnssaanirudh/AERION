@@ -1,0 +1,580 @@
+{
+  "schema_version": 2,
+  "aerion_version": "0.7.1",
+  "baseline_name": null,
+  "manifest_sha256": "227ca94cdf836d023a3afa25138e170fb3b54326d3936a06417e07df1523e3a7",
+  "dataset_hashes": {
+    "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+  },
+  "separation_note": "frozen_transfer_results contains ONLY models trained without HHAR data. hhar_trained_results contains models trained on HHAR splits evaluated strictly on their manifest-bound held-out test windows; never compare directly as zero-shot transfer.",
+  "frozen_transfer_results": {},
+  "hhar_trained_results": {
+    "orient_robust_hhar_device_holdout": {
+      "name": "orient_robust_hhar_device_holdout",
+      "protocol": "device_holdout",
+      "trains_on_hhar": true,
+      "experiment_type": "hhar_trained",
+      "checkpoint_path": "evidence\\v0.7\\orient_robust_hhar_device_holdout\\encoder.npz",
+      "checkpoint_bytes": 143861,
+      "preprocess_version": "orient_robust_v1",
+      "dataset_hashes": {
+        "HHAR": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582"
+      },
+      "split_manifest_sha256": "227ca94cdf836d023a3afa25138e170fb3b54326d3936a06417e07df1523e3a7",
+      "hhar": {
+        "preprocess_config": {
+          "version": "orient_robust_v1",
+          "sample_rate_hz": 50.0,
+          "window_samples": 128,
+          "acc_units": "g",
+          "gyro_units": "rad/s",
+          "gravity_eps": 1e-06,
+          "schema_version": 1,
+          "n_features": 331,
+          "invariant_slice": [
+            0,
+            331
+          ]
+        },
+        "windows": 3110,
+        "eval_windows_sha256": "a3dc3450eb3ef63ce2c660aec764926eb7efa0b051d0abec2df91cba5fc1660d",
+        "parameter_count": 37026,
+        "prefixes": {
+          "8": {
+            "representation_bytes": 8,
+            "windows": 3110,
+            "accuracy": 0.6720257234726688,
+            "macro_f1": 0.6519736823126493,
+            "per_class_recall": {
+              "walk": 0.9437229437229437,
+              "stairsup": 0.4547038327526132,
+              "stairsdown": 0.4981549815498155,
+              "sit": 0.5382308845577212,
+              "stand": 0.861198738170347
+            },
+            "confusion_matrix": [
+              [
+                654,
+                19,
+                20,
+                0,
+                0,
+                0
+              ],
+              [
+                212,
+                261,
+                101,
+                0,
+                0,
+                0
+              ],
+              [
+                71,
+                201,
+                270,
+                0,
+                0,
+                0
+              ],
+              [
+                13,
+                2,
+                0,
+                359,
+                293,
+                0
+              ],
+              [
+                38,
+                3,
+                4,
+                43,
+                546,
+                0
+              ]
+            ],
+            "batched_per_window_ms": 0.13791430868167204,
+            "single_window_latency_ms": {
+              "mean_ms": 2.293767,
+              "median_ms": 1.7274500000000002,
+              "p95_ms": 4.669174999999997,
+              "p99_ms": 6.038015999999996,
+              "samples": 200
+            },
+            "per_device": [
+              {
+                "kind": "Watch",
+                "device": "lgwatch_1",
+                "n": 1692,
+                "accuracy": 0.5460992907801419,
+                "macro_f1": 0.5072303375959546,
+                "per_class_recall": {
+                  "walk": 0.9206798866855525,
+                  "stairsup": 0.2980769230769231,
+                  "stairsdown": 0.24104234527687296,
+                  "sit": 0.3770949720670391,
+                  "stand": 0.8204419889502762
+                },
+                "confusion_matrix": [
+                  [
+                    325,
+                    17,
+                    11,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    154,
+                    93,
+                    65,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    42,
+                    191,
+                    74,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    13,
+                    2,
+                    0,
+                    135,
+                    208,
+                    0
+                  ],
+                  [
+                    38,
+                    3,
+                    4,
+                    20,
+                    297,
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "Phones",
+                "device": "nexus4_1",
+                "n": 1418,
+                "accuracy": 0.8222849083215797,
+                "macro_f1": 0.8163236703022928,
+                "per_class_recall": {
+                  "walk": 0.9676470588235294,
+                  "stairsup": 0.6412213740458015,
+                  "stairsdown": 0.8340425531914893,
+                  "sit": 0.7249190938511327,
+                  "stand": 0.9154411764705882
+                },
+                "confusion_matrix": [
+                  [
+                    329,
+                    2,
+                    9,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    58,
+                    168,
+                    36,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    29,
+                    10,
+                    196,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    224,
+                    85,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    23,
+                    249,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "24": {
+            "representation_bytes": 24,
+            "windows": 3110,
+            "accuracy": 0.6871382636655948,
+            "macro_f1": 0.6674381812954531,
+            "per_class_recall": {
+              "walk": 0.9437229437229437,
+              "stairsup": 0.4355400696864111,
+              "stairsdown": 0.5239852398523985,
+              "sit": 0.5862068965517241,
+              "stand": 0.8801261829652997
+            },
+            "confusion_matrix": [
+              [
+                654,
+                17,
+                22,
+                0,
+                0,
+                0
+              ],
+              [
+                214,
+                250,
+                110,
+                0,
+                0,
+                0
+              ],
+              [
+                69,
+                188,
+                284,
+                0,
+                1,
+                0
+              ],
+              [
+                12,
+                2,
+                1,
+                391,
+                261,
+                0
+              ],
+              [
+                35,
+                4,
+                4,
+                33,
+                558,
+                0
+              ]
+            ],
+            "batched_per_window_ms": 0.13798434083601285,
+            "single_window_latency_ms": {
+              "mean_ms": 1.9774905,
+              "median_ms": 1.7176,
+              "p95_ms": 3.7712399999999993,
+              "p99_ms": 5.02192,
+              "samples": 200
+            },
+            "per_device": [
+              {
+                "kind": "Watch",
+                "device": "lgwatch_1",
+                "n": 1692,
+                "accuracy": 0.556146572104019,
+                "macro_f1": 0.5176778895085039,
+                "per_class_recall": {
+                  "walk": 0.9291784702549575,
+                  "stairsup": 0.23397435897435898,
+                  "stairsdown": 0.2736156351791531,
+                  "sit": 0.4245810055865922,
+                  "stand": 0.8397790055248618
+                },
+                "confusion_matrix": [
+                  [
+                    328,
+                    16,
+                    9,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    171,
+                    73,
+                    68,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    43,
+                    179,
+                    84,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    12,
+                    2,
+                    1,
+                    152,
+                    191,
+                    0
+                  ],
+                  [
+                    35,
+                    4,
+                    4,
+                    15,
+                    304,
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "Phones",
+                "device": "nexus4_1",
+                "n": 1418,
+                "accuracy": 0.843441466854725,
+                "macro_f1": 0.8377384060542447,
+                "per_class_recall": {
+                  "walk": 0.9588235294117647,
+                  "stairsup": 0.6755725190839694,
+                  "stairsdown": 0.851063829787234,
+                  "sit": 0.7734627831715211,
+                  "stand": 0.9338235294117647
+                },
+                "confusion_matrix": [
+                  [
+                    326,
+                    1,
+                    13,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    43,
+                    177,
+                    42,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    26,
+                    9,
+                    200,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    239,
+                    70,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    18,
+                    254,
+                    0
+                  ]
+                ]
+              }
+            ]
+          },
+          "48": {
+            "representation_bytes": 48,
+            "windows": 3110,
+            "accuracy": 0.6742765273311897,
+            "macro_f1": 0.6519878142252756,
+            "per_class_recall": {
+              "walk": 0.950937950937951,
+              "stairsup": 0.4337979094076655,
+              "stairsdown": 0.5295202952029521,
+              "sit": 0.49025487256371814,
+              "stand": 0.9069400630914827
+            },
+            "confusion_matrix": [
+              [
+                659,
+                15,
+                19,
+                0,
+                0,
+                0
+              ],
+              [
+                211,
+                249,
+                114,
+                0,
+                0,
+                0
+              ],
+              [
+                72,
+                182,
+                287,
+                0,
+                1,
+                0
+              ],
+              [
+                10,
+                2,
+                1,
+                327,
+                327,
+                0
+              ],
+              [
+                39,
+                4,
+                4,
+                12,
+                575,
+                0
+              ]
+            ],
+            "batched_per_window_ms": 0.1379685852090032,
+            "single_window_latency_ms": {
+              "mean_ms": 2.209486,
+              "median_ms": 1.7927,
+              "p95_ms": 4.421139999999998,
+              "p99_ms": 5.110942999999997,
+              "samples": 200
+            },
+            "per_device": [
+              {
+                "kind": "Watch",
+                "device": "lgwatch_1",
+                "n": 1692,
+                "accuracy": 0.5425531914893617,
+                "macro_f1": 0.49792328212317705,
+                "per_class_recall": {
+                  "walk": 0.9320113314447592,
+                  "stairsup": 0.23076923076923078,
+                  "stairsdown": 0.2736156351791531,
+                  "sit": 0.33519553072625696,
+                  "stand": 0.8646408839779005
+                },
+                "confusion_matrix": [
+                  [
+                    329,
+                    14,
+                    10,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    169,
+                    72,
+                    71,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    50,
+                    172,
+                    84,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    10,
+                    2,
+                    1,
+                    120,
+                    225,
+                    0
+                  ],
+                  [
+                    39,
+                    4,
+                    4,
+                    2,
+                    313,
+                    0
+                  ]
+                ]
+              },
+              {
+                "kind": "Phones",
+                "device": "nexus4_1",
+                "n": 1418,
+                "accuracy": 0.8314527503526093,
+                "macro_f1": 0.8250784541922375,
+                "per_class_recall": {
+                  "walk": 0.9705882352941176,
+                  "stairsup": 0.6755725190839694,
+                  "stairsdown": 0.8638297872340426,
+                  "sit": 0.6699029126213593,
+                  "stand": 0.9632352941176471
+                },
+                "confusion_matrix": [
+                  [
+                    330,
+                    1,
+                    9,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    42,
+                    177,
+                    43,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    22,
+                    10,
+                    203,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    207,
+                    102,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    10,
+                    262,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        "window_fingerprint_sha256": "e800366e8236ef108b82bb805e9531c4b3ed3f1a73afe0474973fe0b4196ba98"
+      }
+    }
+  },
+  "promotion_checks": {}
+}

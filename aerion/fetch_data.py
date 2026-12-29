@@ -17,7 +17,10 @@ def main():
     temp=dest.with_suffix(dest.suffix+".part")
     if temp.exists(): raise FileExistsError(temp)
     try:
-        with urllib.request.urlopen(URL,timeout=90) as src,temp.open("xb") as f:
+        if not URL.startswith("https://"):
+            raise ValueError(f"refusing non-HTTPS dataset URL: {URL!r}")
+        # HTTPS scheme checked above and pinned SHA-256 verified below.
+        with urllib.request.urlopen(URL,timeout=90) as src,temp.open("xb") as f:  # nosec B310
             h=hashlib.sha256()
             while chunk:=src.read(1024*1024):
                 h.update(chunk); f.write(chunk)

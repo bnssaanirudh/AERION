@@ -1,0 +1,283 @@
+{
+  "aerion_version": "0.7.4",
+  "scope": "v071_to_v074_consolidated_qualification",
+  "baseline_commit": "e3626afea109403cba3f1ea0089b73b37775ad45",
+  "previous_reviewed_commit": "1b4bc54089606ac1f7c061d3d0c1f4306bb5f7d4",
+  "branch": "feature/v0.7-cross-device-generalization",
+  "default_deployed_model_id": "v0.6_baseline",
+  "default_deployed_model_changed": false,
+  "historical_evidence_modified": false,
+  "v06_evidence_integrity": {
+    "encoder.npz": "EXACT",
+    "test_latents.npz": "EXACT",
+    "training.json": "MATCH_LF_NORMALIZED",
+    "network_replay.csv": "EXACT",
+    "loopback.json": "MATCH_LF_NORMALIZED"
+  },
+  "github_ci_verified_runs": {
+    "160ad18": {
+      "run_id": 52453488562,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52453488562",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "0ad9ba2": {
+      "run_id": 52457185505,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52457185505",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "6a3515a": {
+      "run_id": 52459414456,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52459414456",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "f1726d2": {
+      "run_id": 52463689698,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52463689698",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "9cbd5da": {
+      "run_id": 52464672651,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52464672651",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      }
+    },
+    "1b4bc54": {
+      "run_id": 52465729336,
+      "url": "https://github.com/bnssaanirudh/AERION/actions/runs/52465729336",
+      "workflow": "transport-tests",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": {
+        "test": "success",
+        "monitor": "success",
+        "esp32": "success"
+      },
+      "artifacts": [
+        "dashboard-screenshots-v074"
+      ]
+    }
+  },
+  "datasets_verified": {
+    "UCI_HAR": {
+      "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+      "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+      "bytes": 61005872,
+      "committed": false
+    },
+    "HHAR_inner_activity_recognition_exp": {
+      "outer_url": "https://archive.ics.uci.edu/static/public/344/heterogeneity+activity+recognition.zip",
+      "sha256": "d4c0c53b195b523859bf71f5a349d164c7a604a321ff6b0972fbed6e03b46582",
+      "bytes": 777127275,
+      "committed": false
+    }
+  },
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.0",
+    "os": "Windows",
+    "logical_cpus": 12,
+    "gpp_available": false,
+    "platformio_available": false,
+    "playwright_available": false
+  },
+  "local_checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s tests -v",
+      "total": 81,
+      "passed": 81,
+      "failed": 0,
+      "includes_leakage_regression_tests": true,
+      "includes_registry_integration_tests": true,
+      "includes_v072_firmware_export_tests": true,
+      "includes_v073_transport_tests": true,
+      "includes_v074_dashboard_tests": true,
+      "includes_config_and_audit_tests": true
+    },
+    "recovery_csv_parity": {
+      "command": "python -m aerion.recovery --output <tmp>/recovery.csv",
+      "rows": 45,
+      "passed": true,
+      "abs_tol": 1e-8
+    },
+    "firmware_cpp_parity_v06": {
+      "status": "PASS_WSL_GPP_AND_CI_CHECKING",
+      "real_latent_labels_matched": 2947,
+      "synthetic_feature_labels_matched": 256,
+      "max_code_delta": 0
+    },
+    "firmware_cpp_parity_orient_robust_v1": {
+      "status": "PASS_REAL_UCI_HAR_WINDOWS",
+      "report": "evidence/v0.7/firmware_parity_orient_robust.json",
+      "compiler": "g++ (Ubuntu 15.2.0) -std=c++11 -O2 via WSL",
+      "window_source": "real_uci_har_test:256",
+      "feature_max_abs_err": 0.0,
+      "feature_mean_abs_err": 0.0,
+      "max_code_delta": 0,
+      "saved_latent_labels_matched": {
+        "8": 2947,
+        "24": 2947,
+        "48": 2947
+      },
+      "window_class_agreement_rate": {
+        "8": 1.0,
+        "24": 1.0,
+        "48": 1.0
+      },
+      "ring_buffer_tests": "PASS",
+      "mpu6050_conversion_tests": "PASS"
+    },
+    "esp32_platformio_build": {
+      "status": "CI_GREEN_BOTH_ENVS_ON_2c9e255_AND_47d2fb1",
+      "environments": [
+        "esp32dev",
+        "esp32dev_orient_robust"
+      ]
+    },
+    "dashboard_playwright_check": {
+      "status": "LOCAL_BLOCKED_CI_GREEN_ON_0ad9ba2_6a3515a_2c9e255_47d2fb1",
+      "reason": "playwright not installed locally"
+    },
+    "v073_protocol_v2_cpp_parity": {
+      "status": "PASS_WSL_GPP_15",
+      "verified": ["header_encode_decode", "crc32_ieee", "ack2_17b", "clock_sync"]
+    },
+    "v073_virtual_esp32_loopback": {
+      "status": "PASS",
+      "evidence_type": "virtual_esp32_udp_loopback",
+      "report": "evidence/v0.7/virtual_esp32_loopback_v073.json",
+      "confirmed": "24/24",
+      "recovered_offset_ms": 12344.5,
+      "true_offset_ms": 12345
+    },
+    "v073_simulated_network_impairment": {
+      "status": "PASS",
+      "evidence_type": "simulated_network_impairment",
+      "report": "evidence/v0.7/net_impairment_v073.json",
+      "scenarios": 7
+    }
+  },
+  "model_registry": {
+    "module": "aerion/registry.py",
+    "unified_config": "aerion/config.py",
+    "configs": [
+      "configs/default_v06.json",
+      "configs/orient_robust_v071.json"
+    ],
+    "demo_scripts": [
+      "scripts/demo.sh",
+      "scripts/demo.ps1"
+    ],
+    "qualification_report": "V0.7_QUALIFICATION_REPORT.md",
+    "default_model_id": "v0.6_baseline",
+    "registered_models": 8,
+    "registry_protocol_v2_aligned": true,
+    "all_sha256_verified": true,
+    "pipeline_modules_integrated": [
+      "aerion/registry.py",
+      "aerion/config.py",
+      "aerion/udp.py",
+      "aerion/packed_gateway.py",
+      "aerion/evaluate.py",
+      "aerion/live.py",
+      "aerion/v2_transport.py",
+      "aerion/dashboard.py"
+    ]
+  },
+  "promotion_targets": {
+    "min_hhar_macro_f1_gain_pp": 5.0,
+    "max_uci_har_macro_f1_regression_pp": 2.0
+  },
+  "promotion_decision": {
+    "default_model_replaced": false,
+    "best_frozen_candidate_all_prefixes": "orient_robust_uci_clean",
+    "status": "CANDIDATE_PASSES_TARGETS_RETAIN_V06_PENDING_REVIEW_AND_FIRMWARE_PORT",
+    "frozen_transfer_summary_8b": {
+      "v06_baseline": {
+        "uci_har_macro_f1": 0.917662737229591,
+        "hhar_macro_f1": 0.228853
+      },
+      "orient_robust_uci_clean": {
+        "uci_har_macro_f1": 0.9039340816465985,
+        "hhar_macro_f1": 0.394962,
+        "uci_delta_pp": -1.37,
+        "hhar_delta_pp": 16.61,
+        "target_status": "PASS"
+      },
+      "hybrid_uci_clean": {
+        "uci_har_macro_f1": 0.9490274761328799,
+        "hhar_macro_f1": 0.249751,
+        "uci_delta_pp": 3.14,
+        "hhar_delta_pp": 2.09,
+        "target_status": "FAIL_8B_PASS_24B_48B"
+      },
+      "orient_robust_uci_aug": {
+        "uci_har_macro_f1": 0.6552785544812051,
+        "hhar_macro_f1": 0.492917,
+        "uci_delta_pp": -26.24,
+        "hhar_delta_pp": 26.41,
+        "target_status": "FAIL"
+      },
+      "hybrid_uci_aug": {
+        "uci_har_macro_f1": 0.7359403843119372,
+        "hhar_macro_f1": 0.530488,
+        "uci_delta_pp": -18.17,
+        "hhar_delta_pp": 30.16,
+        "target_status": "FAIL"
+      }
+    }
+  },
+  "artifacts": {
+    "frozen_transfer_benchmark": "evidence/v0.7/benchmark_frozen_transfer.json",
+    "combined_subject_disjoint_benchmark": "evidence/v0.7/benchmark_combined_subject_disjoint.json",
+    "hhar_device_holdout_benchmark": "evidence/v0.7/benchmark_hhar_device_holdout.json",
+    "experiments": [
+      "evidence/v0.7/orient_robust_uci_only",
+      "evidence/v0.7/hybrid_uci_only",
+      "evidence/v0.7/orient_robust_uci_clean",
+      "evidence/v0.7/hybrid_uci_clean",
+      "evidence/v0.7/orient_robust_combined",
+      "evidence/v0.7/hybrid_combined",
+      "evidence/v0.7/orient_robust_hhar_device_holdout"
+    ]
+  },
+  "blockers": [
+    "No physical ESP32/MPU6050 hardware acquisition or physical Wi-Fi measurements performed (planned for v0.7.2/v0.7.3).",
+    "ESP32 C++ inference (firmware/inference.h) currently implements baseline_v0.6 (258 features); orient_robust_v1/hybrid_v1 C++ feature extraction is not yet ported.",
+    "Local host lacks g++, platformio, and playwright (all three passed in GitHub Actions run 52453488562 on commit 160ad18)."
+  ]
+}
