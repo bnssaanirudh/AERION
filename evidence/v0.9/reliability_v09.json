@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "aerion_version": "0.9",
+  "evidence_type": "host_reliability_soak",
+  "disclaimer": "Host Python reliability soak & fuzz benchmark. Not physical ESP32 Wi-Fi or production load certification.",
+  "config": {
+    "total_packets": 10000,
+    "n_devices": 8,
+    "seed": 2026,
+    "max_cache_entries": 512,
+    "max_devices": 16
+  },
+  "performance": {
+    "wall_s": 5.4264,
+    "cpu_s": 4.9844,
+    "cpu_utilization_ratio": 0.9185,
+    "packets_per_sec": 1842.8
+  },
+  "memory": {
+    "tracemalloc_start_bytes": 48,
+    "tracemalloc_mid_bytes": 425476,
+    "tracemalloc_end_bytes": 523717,
+    "tracemalloc_peak_bytes": 741244,
+    "growth_mid_to_end_bytes": 98241,
+    "max_dedup_cache_entries": 512,
+    "max_active_sessions": 8,
+    "cache_bounded": true,
+    "sessions_bounded": true
+  },
+  "recovery": {
+    "gateway_restart_dedup_preserved": true,
+    "all_devices_reconnected": true,
+    "readiness_after_shutdown": false
+  },
+  "counters": {
+    "accepted": 8248,
+    "duplicates": 489,
+    "expired": 0,
+    "malformed": 0,
+    "auth_rejected": 740,
+    "replays_rejected": 524,
+    "model_mismatch": 0,
+    "rate_limited": 0,
+    "backpressure_shed": 0,
+    "clock_errors": 0,
+    "checkpoint_reloads": 1,
+    "corrupt_checkpoints": 0
+  },
+  "secret_scan_findings": []
+}

@@ -12,6 +12,7 @@ import io
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
+import signal
 import threading
 import time
 from urllib.parse import parse_qs, urlparse
@@ -47,6 +48,8 @@ class DashboardState:
         self._uci_test_cache = None
         self._uci_checked = False
         # Preload default v0.6 model and its 24 evenly spaced test latents (exact v0.6 behavior).
+        self.started_s = time.monotonic()
+        self.shutting_down = False
         m, _, _ = Encoder.load(self.root / "evidence/encoder.npz")
         with np.load(self.root / "evidence/test_latents.npz", allow_pickle=False) as z:
             idx = np.linspace(0, len(z["q"]) - 1, 24, dtype=int)
@@ -177,6 +180,8 @@ class Monitor(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
@@ -202,6 +207,22 @@ class Monitor(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(Path(__file__).with_name("monitor.html").read_bytes())
             return
+
+        if path == "/healthz":
+            return self._send_json({
+                "status": "ok",
+                "version": "0.9",
+                "uptime_s": round(max(0.0, time.monotonic() - state.started_s), 3),
+                "history_count": len(state.get_history()),
+            })
+
+        if path == "/readyz":
+            ready = (DEFAULT_MODEL_ID in state._models_cache) and (not state.shutting_down)
+            return self._send_json({
+                "ready": ready,
+                "model_loaded": DEFAULT_MODEL_ID in state._models_cache,
+                "shutting_down": state.shutting_down,
+            }, status=200 if ready else 503)
 
         if path == "/api/overview":
             return self._send_json(state.overview())
@@ -310,6 +331,14 @@ def main():
     p.add_argument("--port", type=int, default=9126)
     a = p.parse_args()
     with create_server(a.host, a.port) as server:
+        def _handle_stop(_sig, _frame):
+            server.state.shutting_down = True
+            threading.Thread(target=server.shutdown, daemon=True).start()
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                signal.signal(sig, _handle_stop)
+            except (ValueError, OSError):
+                pass
         print(f"http://{a.host}:{server.server_port}", flush=True)
         server.serve_forever()
 

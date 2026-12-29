@@ -1,6 +1,6 @@
 # AERION — Deadline-aware edge inference
 
-**v0.8 • Network bench, adaptive policy & HIL hardware qualification suite** · [Hardware report](V0.8_HARDWARE_REPORT.md) · [Policy report](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [Network report](V0.8_NETWORK_REPORT.md) · [Qualification report](V0.7_QUALIFICATION_REPORT.md) · [Firmware guide](firmware/README.md) (`v0.6_baseline` remains default; physical ESP32/Wi-Fi validation pending hardware)
+**v0.9 • Reliability & security hardening, fuzzing & soak evidence** · [Reliability report](V0.9_RELIABILITY_REPORT.md) · [Hardware report](V0.8_HARDWARE_REPORT.md) · [Policy report](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [Network report](V0.8_NETWORK_REPORT.md) · [Qualification report](V0.7_QUALIFICATION_REPORT.md) (`v0.6_baseline` remains default; physical ESP32/Wi-Fi validation pending hardware)
 
 Run `scripts/demo.sh` (Linux/macOS) or `scripts/demo.ps1` (Windows) for the reproducible v0.7 installation, test, firmware-export, v2 loopback, impairment-bench, and dashboard walkthrough.
 
