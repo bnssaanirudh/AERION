@@ -1,21 +1,20 @@
-# AERION — Deadline-Aware Edge Inference (`v1.0.0-rc2`)
+# AERION — Deadline-Aware Edge Inference (integrated RC2)
 
-> **Release Candidate (`v1.0.0-rc2`) — Awaiting Approval.**  
-> `v0.6_baseline` (`evidence/encoder.npz`) remains the **default deployed model**. Final publication and any default-model promotion require explicit review and physical ESP32 + MPU6050 hardware validation.
+> **Software-only research and portfolio scope.** AERION runs on a standard computer using recorded public sensor data, virtual devices, simulation and localhost network experiments. **No ESP32, MPU6050, additional equipment, or hardware purchase is required or planned.** Physical qualification is outside the software release scope; its historical status remains `PENDING_HARDWARE` (0/15 executed), not a passing result. The integrated RC2 source is not the older immutable `v1.0.0-rc2` tag. The default model remains `v0.6_baseline`. See [software release scope](docs/SOFTWARE_RELEASE_SCOPE.md).
 
-**AERION** compresses 50 Hz 6-axis IMU windows (`3,072 B` raw) into a **single nested `48`-byte `int8` latent vector** whose **`8 / 24 / 48`-byte prefixes** classify independently — reducing wire payload by **96–98%** under hard deadlines, with SO(3) orientation robustness, zero-heap ESP32 C++17 firmware, authenticated sessions, replay protection, and reproducible evidence.
+**AERION** compresses 50 Hz 6-axis IMU windows (`3,072 B` raw) into a **single nested `48`-byte `int8` latent vector** whose **`8 / 24 / 48`-byte prefixes** classify independently — reducing latent payload by up to **98%** before protocol and transport overhead, with SO(3) orientation robustness, host-verified C++17 embedded inference, authenticated sessions, replay protection, and reproducible software evidence.
 
 ---
 
-## TLS development update
+## Authenticated and encrypted transport
 
-A separate TLS + ASV9 Wi-Fi build and listener have been added. See [secure transport setup](docs/SECURE_TRANSPORT.md). The authenticated UDP RC2 path and historical evidence remain intact; TLS compilation and on-device timing are separate release gates.
+A separate TLS + ASV9 Wi-Fi build and listener have been added. See [secure transport setup](docs/SECURE_TRANSPORT.md). The authenticated UDP RC2 path and historical evidence remain intact; TLS is verified on localhost and compiled in CI, not measured on physical silicon.
 
 ## System Overview
 
 ```mermaid
 flowchart LR
-  IMU["MPU6050 50 Hz\n(3-axis g, rad/s)"] --> RB["Static Ring Buffer\n128 samples (2.56 s)"]
+  IMU["Recorded IMU windows / virtual sensor\n(50 Hz dataset)"] --> RB["Static Ring Buffer\n128 samples (2.56 s)"]
   RB --> FE["SO(3)-Invariant Features\n258 / 331 / 589 dims"]
   FE --> ENC["QAT/STE Tanh MLP\n48-D int8 latent"]
   ENC --> POL["policy_v082\n8 / 24 / 48 B + ARQ + fallback"]
@@ -33,9 +32,10 @@ flowchart LR
 | Linux kernel `tc netem` shaping (`lo`, 6 scenarios) | `linux_kernel_netem` | **Verified** | [`evidence/v0.8/kernel_netem_v08.json`](evidence/v0.8/kernel_netem_v08.json) |
 | Adaptive quality–deadline–bandwidth policy & calibration | `discrete_event_simulation` + `host_cpp_parity` | **Verified (`0` budget violations, `14/14` C++ parity)** | [`V0.8.2_ADAPTIVE_POLICY_REPORT.md`](V0.8.2_ADAPTIVE_POLICY_REPORT.md) |
 | Security hardening, fuzzing (2k inputs), 10k-pkt soak | `host_reliability_soak` | **Verified (`1,842.8 pkt/s`, Bandit `0` Med/High)** | [`V0.9_RELIABILITY_REPORT.md`](V0.9_RELIABILITY_REPORT.md) |
-| ESP32 firmware compilation (3 PlatformIO envs) & artifacts | CI PlatformIO build | **Verified in CI** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| ESP32 firmware compilation (5 PlatformIO envs) & artifacts | CI cross-compilation only | **Software build gate** | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 | Edge-ops dashboard & responsive layout | Playwright headless Chromium | **Verified in CI** | [`tests/browser_check.py`](tests/browser_check.py) |
-| Physical ESP32 + MPU6050 + Wi-Fi AP measurements | `physical_hardware` | **`PENDING_HARDWARE` (15/15 stages)** | [`V0.8_HARDWARE_REPORT.md`](V0.8_HARDWARE_REPORT.md) |
+| TLS confidentiality/authentication | Host localhost TLS + C++ vectors | **Software verification** | [`docs/SECURE_TRANSPORT.md`](docs/SECURE_TRANSPORT.md) |
+| Physical ESP32 + MPU6050 + Wi-Fi AP measurements | `physical_hardware` | **Not in scope; 0/15 executed** | [`V0.8_HARDWARE_REPORT.md`](V0.8_HARDWARE_REPORT.md) |
 
 ---
 
@@ -61,14 +61,18 @@ flowchart LR
 
 ## Quickstart
 
-### Local Python Install & Verify
-```sh
-# Linux / macOS
-bash scripts/install.sh
+### Hardware-free Python quickstart
 
-# Windows PowerShell
-pwsh scripts/install.ps1
+Install Python 3.11+ and run in a virtual environment (using the appropriate activation command for your OS):
+
+```sh
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
+
+The committed model checkpoints and latent traces are sufficient for the demo. No sensor, serial port, PlatformIO, GPU, or Docker installation is required to launch the Python dashboard. Full development tests additionally require a C++ compiler and OpenSSL development tools; CI supplies these.
 
 ### Launch Live Ops Dashboard
 ```sh
@@ -88,8 +92,8 @@ python -m unittest discover -s tests -v
 python -m aerion.net_bench_v08 --manifest configs/net_bench_v08_initial.json --out-dir evidence/v0.8
 python -m aerion.eval_v082
 python -m aerion.reliability_bench_v09 --packets 10000 --devices 8 --output evidence/v0.9/reliability_v09.json
-python -m aerion.hil_qualify --check-only --output evidence/v0.8/hardware_qualification_status.json
 python scripts/check_links.py
+python scripts/verify_release.py
 ```
 
 ---
@@ -108,14 +112,14 @@ python scripts/check_links.py
 | Live 3–5 Min Demo Script | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 | Interview Prep (30 Q&A) | [`docs/INTERVIEW_PREP.md`](docs/INTERVIEW_PREP.md) |
 | Verified Resume Bullets | [`docs/RESUME_BULLETS.md`](docs/RESUME_BULLETS.md) |
-| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc2.json`](RELEASE_MANIFEST_v1.0.0-rc2.json) |
+| Release History & Manifest | [`CHANGELOG.md`](CHANGELOG.md) · [`RELEASE_MANIFEST_v1.0.0-rc2.json`](RELEASE_MANIFEST_v1.0.0-rc2.json) · [`V1.0.0_RC2_AUDIT_REPORT.md`](V1.0.0_RC2_AUDIT_REPORT.md) · [`V1.0_FINAL_HARDWARE_AND_READINESS_REPORT.md`](V1.0_FINAL_HARDWARE_AND_READINESS_REPORT.md) |
 | Versioned Technical Reports | [`V0.6_REPORT.md`](V0.6_REPORT.md) · [`V0.7_REPORT.md`](V0.7_REPORT.md) · [`V0.7_QUALIFICATION_REPORT.md`](V0.7_QUALIFICATION_REPORT.md) · [`V0.8_NETWORK_REPORT.md`](V0.8_NETWORK_REPORT.md) · [`V0.8.2_ADAPTIVE_POLICY_REPORT.md`](V0.8.2_ADAPTIVE_POLICY_REPORT.md) · [`V0.8_HARDWARE_REPORT.md`](V0.8_HARDWARE_REPORT.md) · [`V0.9_RELIABILITY_REPORT.md`](V0.9_RELIABILITY_REPORT.md) |
 
 ---
 
-## Release Candidate Approval Checklist
-- [x] Previous RC2: all `114` tests, Playwright UI check, C++17 `policy_v082.h` parity, `mbedTLS` `ASV9` golden-vector parity, secret scan, and 3 PlatformIO ESP32 builds green in CI.
-- [x] Docker, install scripts, `.env.example`, link validation, and `RELEASE_MANIFEST_v1.0.0-rc2.json` committed.
-- [ ] TLS firmware build and authenticated physical exchange qualification.
-- [ ] Physical ESP32 + MPU6050 + Wi-Fi AP HIL validation (`PENDING_HARDWARE`).
-- [ ] Explicit human approval to tag final `v1.0.0`, merge PR into `main`, and decide whether to promote `orient_robust_uci_clean` over `v0.6_baseline`.
+## Software release acceptance
+
+- Run the unified CI test, monitor, ESP32 cross-compilation and Docker jobs.
+- Verify manifest hashes, model preservation, security regression and documentation.
+- Keep physical qualification **outside scope**, with no claim of measured device timing, radio performance, power, or production readiness.
+- Do not move the prior RC tags or promote the model implicitly. Integration into main is a software research milestone, not a certified hardware product.

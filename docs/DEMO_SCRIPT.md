@@ -1,5 +1,7 @@
 # AERION `v1.0.0-rc1` — 3–5 Minute Demonstration Script
 
+**Hardware-free demo:** all steps run on a normal computer with public recorded data and software endpoints. No ESP32 or sensor is required.
+
 **Total runtime:** ~4 minutes  
 **Audience:** Engineering reviewers, recruiters, or systems/ML interviewers  
 **Honesty note:** Always label live UDP loopback as *same-host loopback*, discrete-event benchmarks as *simulation*, Linux `tc netem` as *kernel loopback*, and physical ESP32 measurements as *pending hardware*.
@@ -38,4 +40,4 @@
   python -m aerion.reliability_bench_v09 --packets 2000 --devices 4 --output /tmp/demo_rel.json
   python -m unittest discover -s tests
   ```
-- **Say:** "v0.9 adds RFC 5869 HKDF-SHA256 + 128-bit HMAC-SHA256 authenticated sessions, a 64-packet sliding replay window, bounded LRU state, rate limiting, atomic restart checkpoints, and `111/111` passing tests with 0 High/Medium Bandit issues and 0 secrets. The 15-stage physical ESP32 HIL suite is ready and honestly marked `PENDING_HARDWARE`."
+- **Say:** "v0.9 adds RFC 5869 HKDF-SHA256 + 128-bit HMAC-SHA256 authenticated sessions, a 64-packet sliding replay window, bounded LRU state, rate limiting, atomic restart checkpoints, and `111/111` passing tests with 0 High/Medium Bandit issues and 0 secrets. The 15-stage physical checklist remains unexecuted and is outside our software-only project scope."

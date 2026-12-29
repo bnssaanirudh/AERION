@@ -2,6 +2,10 @@
 
 All notable changes to **AERION** are documented in this file.
 
+## Unreleased — integrated RC2 software research scope
+- Consolidated TLS transport with release-integrity audit and Docker CI, retaining all historical evidence.
+- Physical testing is explicitly outside the software portfolio scope; no equipment purchase or hardware use is planned. Historical RC tags and default model remain unchanged.
+
 ## Unreleased — secure TLS transport slice
 - Added certificate-verified TLS gateway and ESP32 TLS environment using ASV9 requests, with host TLS integration and C++/Python golden-vector tests. Existing authenticated UDP and explicit legacy paths remain selectable.
 - No final release or physical validation. See [secure transport setup](docs/SECURE_TRANSPORT.md).

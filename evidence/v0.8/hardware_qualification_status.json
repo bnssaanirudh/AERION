@@ -2,7 +2,7 @@
   "schema_version": 1,
   "aerion_version": "0.8",
   "evidence_type": "hardware_pending_scaffold",
-  "generated_utc": "2026-12-29T07:13:55.000604+00:00",
+  "generated_utc": "2026-12-29T12:11:47.667796+00:00",
   "host": {
     "system": "Windows",
     "release": "11",
@@ -20,8 +20,10 @@
     "firmware/mpu6050_driver.h": "1cf1549f75b9e6b865b4068e07eda7b2f76bf6deba03108c2848fa72fb5a9754",
     "firmware/ring_buffer.h": "c2b77966a7198e19185d3c31b0f7771d7e4b74544f81bb1288bdb1b301f38686",
     "firmware/protocol_v2.h": "45fdf2c2aa0483d74dc4afa83e702a086f899b9130587a959ea1dccec5952484",
-    "firmware/wifi_transport.h": "72f1f9760e28d6125491c4920c226505a8d7e547ffc10d0b0327241f44eca9a3",
+    "firmware/wifi_transport.h": "69a94f78cd97ed30d031e775812fcb26b7c0be87bfc7cd9071717421915666bf",
     "firmware/policy_v082.h": "60c7edfb53188ae7d06deff27945204fd8ea35e4f73a5c316448c5a74f20c4ba",
+    "firmware/security_v09.h": "1db31f310a59dc5d036a6554c55f442c2b1d22268a0fc8ce1b87e973ad5b2cee",
+    "firmware/wifi_secrets.example.h": "1341fbc5a3a2d7dce363e83f436823419c2e8232af981866be040838c21c6698",
     "firmware/platformio.ini": "45976ab7a8a8a1df911dac64e37b696bbd57a04475a17c023d59aeef38642322"
   },
   "board_id": null,

@@ -8,7 +8,11 @@ The TLS listener requires TLS 1.2 or newer. Application frames use an unsigned b
 
 The existing authenticated UDP environment (`esp32dev_wifi_orient_robust`) is preserved. The original unauthenticated UDP path is only selectable through `esp32dev_wifi_legacy_udp` for isolated legacy tests; there is no automatic TLS-to-UDP fallback.
 
-## Provisioning and run
+## Hardware-free verification
+
+Run `python -m unittest discover -s tests -p test_tls_gateway.py -v` with the host developer dependencies. These are real localhost TLS tests with temporary credentials. No board or purchased certificate is required.
+
+## Optional reference: physical provisioning (out of scope)
 
 1. Obtain a server certificate and matching key from a trusted local or organizational CA. The DNS hostname must be in the certificate SAN; ensure the ESP32 resolves it and can synchronize its wall clock (NTP is configurable). Do not disable certificate validation.
 2. Generate a random 32-byte fleet PSK using a secure random generator; provision the same 64 hex characters in the host environment variable `AERION_PSK_HEX` and in local, gitignored `firmware/wifi_secrets.h`. Protect both the PSK and private key. Do not commit either.

@@ -1,5 +1,7 @@
 # AERION Physical Hardware Troubleshooting Guide
 
+> **Scope update:** This is historical/optional reference material. The current integrated RC2 is a hardware-free software research project; physical qualification is outside scope (0/15 executed), no hardware purchase or use is planned. For current acceptance and TLS status see [software release scope](SOFTWARE_RELEASE_SCOPE.md).
+
 | Symptom | Likely Cause | Fix / Diagnostic Command |
 | :--- | :--- | :--- |
 | No ESP32 port found by `hil_qualify.py` | Missing USB-UART driver (CP210x / CH340) or charge-only USB cable | Swap to a data-capable USB cable; install Silicon Labs CP210x or WCH CH340 driver; verify Device Manager / `ls /dev/ttyUSB* /dev/ttyACM*`. Bluetooth `COM` ports are ignored automatically. |

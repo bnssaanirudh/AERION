@@ -1,5 +1,7 @@
 # AERION Physical Wiring Guide (ESP32 DevKit ↔ MPU6050)
 
+> **Scope update:** This is historical/optional reference material. The current integrated RC2 is a hardware-free software research project; physical qualification is outside scope (0/15 executed), no hardware purchase or use is planned. For current acceptance and TLS status see [software release scope](SOFTWARE_RELEASE_SCOPE.md).
+
 ## Default Pin Assignment
 
 | MPU6050 / GY-521 Pin | ESP32 DevKit Pin | Signal | Notes |

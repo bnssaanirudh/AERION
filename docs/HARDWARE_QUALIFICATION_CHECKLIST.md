@@ -1,5 +1,7 @@
 # AERION Physical Hardware Qualification Checklist
 
+> **Scope update:** This is historical/optional reference material. The current integrated RC2 is a hardware-free software research project; physical qualification is outside scope (0/15 executed), no hardware purchase or use is planned. For current acceptance and TLS status see [software release scope](SOFTWARE_RELEASE_SCOPE.md).
+
 Mark each stage `PASS` only after running against a **physically attached ESP32 + MPU6050** and saving the resulting JSON bundle under `evidence/v0.8/`.
 
 | # | Stage | Command / Probe | Pass Criterion | Status (This Host) |
