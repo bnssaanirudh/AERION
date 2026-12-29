@@ -1,0 +1,97 @@
+{
+  "aerion_version": "0.7.1",
+  "scope": "local_implementation_and_host_unit_tests_only",
+  "baseline_commit": "e3626afea109403cba3f1ea0089b73b37775ad45",
+  "local_branch": "feature/v0.7-cross-device-generalization",
+  "default_deployed_model_changed": false,
+  "historical_evidence_modified": false,
+  "v06_evidence_integrity": {
+    "encoder.npz": "EXACT",
+    "test_latents.npz": "EXACT",
+    "training.json": "MATCH_LF_NORMALIZED",
+    "network_replay.csv": "EXACT",
+    "loopback.json": "MATCH_LF_NORMALIZED"
+  },
+  "environment": {
+    "python": "3.13.1",
+    "numpy": "2.4.6",
+    "pandas": "2.3.0",
+    "os": "Windows",
+    "gpp_available": false,
+    "platformio_available": false,
+    "playwright_available": false
+  },
+  "local_checks": {
+    "unit_tests": {
+      "command": "python -m unittest discover -s tests -v",
+      "total": 59,
+      "passed": 59,
+      "failed": 0,
+      "duration_seconds": 1.95
+    },
+    "recovery_csv_parity": {
+      "command": "python -m aerion.recovery --output <tmp>/recovery.csv",
+      "rows": 45,
+      "passed": true,
+      "abs_tol": 1e-8
+    },
+    "demo_simulation": {
+      "command": "python -m aerion.demo --csv <tmp>/sim.csv",
+      "passed": true,
+      "evidence_type": "synthetic_virtual_clock_simulation"
+    },
+    "firmware_cpp_parity": {
+      "status": "BLOCKED",
+      "reason": "g++ not installed in local environment"
+    },
+    "esp32_platformio_build": {
+      "status": "BLOCKED",
+      "reason": "platformio not installed in local environment"
+    },
+    "dashboard_playwright_check": {
+      "status": "BLOCKED",
+      "reason": "playwright not installed in local environment"
+    }
+  },
+  "datasets_present_locally": {
+    "uci_har_zip": false,
+    "hhar_activity_zip": false
+  },
+  "promotion_status": "PENDING_REAL_DATA",
+  "promotion_targets": {
+    "min_hhar_macro_f1_gain_pp": 5.0,
+    "max_uci_har_macro_f1_regression_pp": 2.0
+  },
+  "historical_v06_reference": {
+    "source": "evidence/training.json and evidence/hhar.json (historical v0.6; not re-run in v0.7.1)",
+    "uci_har_test_8b": {
+      "windows": 2947,
+      "accuracy": 0.9202578893790295,
+      "macro_f1": 0.917662737229591
+    },
+    "hhar_frozen_transfer_8b_phones": {
+      "windows": 20699,
+      "accuracy": 0.199188,
+      "macro_f1_5class": 0.194574
+    },
+    "hhar_frozen_transfer_8b_watch": {
+      "windows": 4347,
+      "accuracy": 0.291465,
+      "macro_f1_5class": 0.284967
+    },
+    "hhar_frozen_transfer_8b_all": {
+      "windows": 25046,
+      "devices": 10,
+      "accuracy": 0.215204,
+      "macro_f1_5class": 0.228853
+    }
+  },
+  "experimental_real_data_results": null,
+  "blockers": [
+    "Official raw archives (uci_har.zip, Activity recognition exp.zip) are not present locally; no outbound download performed.",
+    "g++ is not installed locally; firmware/verify.py C++ parity check could not be run.",
+    "platformio is not installed locally; ESP32 build could not be run.",
+    "playwright is not installed locally; tests/browser_check.py could not be run.",
+    "No physical ESP32/MPU6050 hardware or physical Wi-Fi measurements were performed."
+  ]
+}

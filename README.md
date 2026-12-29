@@ -1,5 +1,7 @@
 # AERION — Deadline-aware edge inference
 
+**v0.7.1 (local in progress) • Orientation-robust preprocessing & cross-device evaluation pipeline** · [Implementation status and reproduction commands](V0.7_REPORT.md) (real-dataset training/benchmark pending local archives; v0.6 remains default)
+
 **v0.6 • Cross-device evaluation, embedded inference and live dashboard** · [Results and reproduction guide](V0.6_REPORT.md)
 
 Install dependencies with `python -m pip install -r requirements.txt`, run `python -m aerion.dashboard`, then open http://127.0.0.1:9126.
