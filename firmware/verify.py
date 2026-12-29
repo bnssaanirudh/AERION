@@ -36,12 +36,13 @@ def verify_baseline():
             ["g++", "-std=c++11", "-O2", "-I", str(ROOT), "-x", "c++", "-", "-o", str(exe)],
             input=b"""
 #include <cstdio>
+#include <cstring>
 #include "inference.h"
 int main(int argc, char**) {
   int8_t q[8]; float f[258];
-  while (argc==1 ? fread(q,8,1,stdin) : fread(f,sizeof(f),1,stdin)) {
-    if (argc>1) { aerion::encode(f,q); fwrite(q,8,1,stdout); }
-    putchar(aerion::classify(q));
+  while (argc==1 ? std::fread(q,8,1,stdin)==1 : std::fread(f,sizeof(f),1,stdin)==1) {
+    if (argc>1) { aerion::encode(f,q); std::fwrite(q,8,1,stdout); }
+    std::putchar(aerion::classify(q));
   }
 }
 """,

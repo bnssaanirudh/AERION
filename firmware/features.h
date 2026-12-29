@@ -1,9 +1,17 @@
 #pragma once
-#include <math.h>
+#include <cmath>
 #include <stdint.h>
 
 namespace aerion {
 namespace features {
+
+using std::ceil;
+using std::cos;
+using std::floor;
+using std::isfinite;
+using std::log1p;
+using std::sin;
+using std::sqrt;
 
 static const int kWindowSamples = 128;
 static const int kNumBins = 16;

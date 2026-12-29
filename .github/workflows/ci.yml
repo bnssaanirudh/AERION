@@ -27,7 +27,8 @@ jobs:
                   if a[k] != b[k]:
                       assert math.isclose(float(a[k]), float(b[k]), abs_tol=1e-8), (k,a,b)
           PY
-      - run: python firmware/export.py && python -m firmware.verify
+      - run: python firmware/export.py
+      - run: python -m firmware.verify
       - run: python firmware/export.py --model orient_robust_uci_clean --full-prefixes --output firmware/weights_orient_robust.h
       - run: python -m firmware.verify --model orient_robust_uci_clean --windows 128 --output parity_orient_robust.json
       - uses: actions/upload-artifact@v4

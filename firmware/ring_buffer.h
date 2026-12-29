@@ -1,8 +1,10 @@
 #pragma once
-#include <math.h>
+#include <cmath>
 #include <stdint.h>
 
 namespace aerion {
+
+using std::isfinite;
 
 static const uint32_t kSamplePeriodUs = 20000;      // 50 Hz
 static const uint32_t kMaxGapUs = 100000;           // 100 ms gap resets window (matches HHAR rule)
