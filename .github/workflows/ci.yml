@@ -38,6 +38,7 @@ jobs:
       - run: python -m aerion.reliability_bench_v09 --packets 2000 --devices 4 --output /tmp/reliability_v09_ci.json
       - run: python -c "from aerion.security_v09 import scan_for_secrets; hits = scan_for_secrets('.'); assert not hits, hits; print('secret_scan_ok')"
       - run: python scripts/check_links.py
+      - run: python scripts/verify_release.py
       - uses: actions/upload-artifact@v4
         with:
           name: firmware-parity-v072
@@ -85,3 +86,24 @@ jobs:
         with:
           name: aerion-firmware-v1.0.0-rc2
           path: dist_firmware/
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t aerion:v1.0.0-rc2 .
+      - run: |
+          docker run -d --name aerion-smoke \
+            -p 127.0.0.1:9126:9126 \
+            --read-only \
+            --tmpfs /tmp:size=32m,noexec,nosuid \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            aerion:v1.0.0-rc2
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:9126/healthz; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:9126/healthz | grep '"status": "ok"'
+          curl -sf http://127.0.0.1:9126/readyz | grep '"ready": true'
+          curl -sf http://127.0.0.1:9126/api/models | grep 'v0.6_baseline'
+          docker stop aerion-smoke && docker rm aerion-smoke
