@@ -9,3 +9,4 @@ Activity recognition exp.zip
 /firmware/weights_orient_robust.h
 /firmware/wifi_secrets.h
 /firmware/.pio/
+.env
