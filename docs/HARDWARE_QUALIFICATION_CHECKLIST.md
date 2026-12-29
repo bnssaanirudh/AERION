@@ -23,3 +23,7 @@ Mark each stage `PASS` only after running against a **physically attached ESP32 
 ## Sign-off Rules
 - Never copy host Python, discrete-event simulation, or Linux `netem` numbers into this table.
 - Commit only redacted evidence JSONs (no `wifi_secrets.h`, no raw datasets).
+
+## RC2 secure transport addendum
+
+The above 15 historical qualification gates remain unchanged, including the legacy UDP exchange. In addition, test TLS with the secure Wi-Fi build using [secure transport setup](SECURE_TRANSPORT.md): validate certificate and challenge/PSK rejection, accepted authenticated latent frames, measured ACK latency, disconnect and reconnect, 50 Hz stability and heap/flash overhead. Collect real device evidence before secure deployment.

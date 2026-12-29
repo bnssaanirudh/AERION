@@ -76,3 +76,7 @@ python -m platformio device monitor -d firmware -b 115200
 - [ ] Replay 100+ recorded UCI HAR windows via `'R'` and confirm `Q` and `c8/c24/c48` match `firmware/verify.py`.
 - [ ] Measure `feat_us` and `enc_us` on actual ESP32 silicon (never extrapolate from host CPU timings).
 - [ ] Measure active/idle current draw with external power instrumentation before claiming energy numbers.
+
+## Secure Wi-Fi (RC2 development)
+
+The separate `esp32dev_wifi_tls` environment uses TLS and ASV9; the default Wi-Fi environment remains authenticated UDP; see [provisioning and validation](../docs/SECURE_TRANSPORT.md). For historical UDP testing explicitly use `esp32dev_wifi_legacy_udp`. The secure transport requires a trusted CA and locally provisioned PSK; missing configuration leaves local inference active.

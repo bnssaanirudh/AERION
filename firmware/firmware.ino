@@ -2,6 +2,9 @@
 #include "mpu6050_driver.h"
 #include "ring_buffer.h"
 #include "wifi_transport.h"
+#if defined(AERION_ENABLE_TLS)
+#include "tls_transport.h"
+#endif
 
 #ifndef AERION_MODEL_CODE
 #define AERION_MODEL_CODE 0
@@ -23,7 +26,11 @@
 static aerion::ImuRingBuffer<128> g_ring;
 static aerion::Mpu6050Driver g_mpu;
 #if defined(ARDUINO) && defined(AERION_ENABLE_WIFI)
+#if defined(AERION_ENABLE_TLS)
+static aerion::WifiTlsTransport g_wifi;
+#else
 static aerion::WifiUdpTransport g_wifi;
+#endif
 #endif
 static float g_window[6 * 128];
 static float g_features[AERION_N_FEATURES];
@@ -294,7 +301,7 @@ void setup() {
 #endif
 #if defined(ARDUINO) && defined(AERION_ENABLE_WIFI)
     if (g_wifi.begin()) {
-        Serial.println("Wi-Fi UDP v2 transport initialized (no hardcoded credentials)");
+        Serial.println("Wi-Fi transport initialized (locally provisioned credentials)");
         g_wifi.sync_clock(150);
     } else {
         Serial.println("Wi-Fi credentials not configured; local serial/fallback mode active");

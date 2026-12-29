@@ -134,9 +134,9 @@ class HardenedGatewayV09:
             self._rates.move_to_end(device_id)
         return b.allow(now_s)
 
-    def create_device_session(self, device_id: str, client_nonce: bytes):
+    def create_device_session(self, device_id: str, client_nonce: bytes, *, server_nonce: bytes | None = None):
         with self._lock:
-            sess, srv_nonce = self.sessions.create_session(device_id, client_nonce)
+            sess, srv_nonce = self.sessions.create_session(device_id, client_nonce, server_nonce=server_nonce)
             self.logger.log("INFO", "session_created", device_id=device_id, session_id=sess.session_id.hex())
             return sess, srv_nonce
 

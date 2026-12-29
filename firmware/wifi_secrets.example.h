@@ -8,3 +8,7 @@
 // 64 hex chars = 32-byte CSPRNG PSK for ASV9 authenticated sessions.
 // Generate with: python -c "import secrets; print(secrets.token_hex(32))"
 #define AERION_PSK_HEX   ""
+
+// TLS environment: provision a PEM CA trust anchor; never disable certificate verification.
+#define AERION_TLS_PORT 9140
+#define AERION_TLS_CA ""

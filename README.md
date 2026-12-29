@@ -7,6 +7,10 @@
 
 ---
 
+## TLS development update
+
+A separate TLS + ASV9 Wi-Fi build and listener have been added. See [secure transport setup](docs/SECURE_TRANSPORT.md). The authenticated UDP RC2 path and historical evidence remain intact; TLS compilation and on-device timing are separate release gates.
+
 ## System Overview
 
 ```mermaid
@@ -110,7 +114,8 @@ python scripts/check_links.py
 ---
 
 ## Release Candidate Approval Checklist
-- [x] All `114` tests, Playwright UI check, C++17 `policy_v082.h` parity, `mbedTLS` `ASV9` golden-vector parity, secret scan, and 3 PlatformIO ESP32 builds green in CI.
+- [x] Previous RC2: all `114` tests, Playwright UI check, C++17 `policy_v082.h` parity, `mbedTLS` `ASV9` golden-vector parity, secret scan, and 3 PlatformIO ESP32 builds green in CI.
 - [x] Docker, install scripts, `.env.example`, link validation, and `RELEASE_MANIFEST_v1.0.0-rc2.json` committed.
+- [ ] TLS firmware build and authenticated physical exchange qualification.
 - [ ] Physical ESP32 + MPU6050 + Wi-Fi AP HIL validation (`PENDING_HARDWARE`).
 - [ ] Explicit human approval to tag final `v1.0.0`, merge PR into `main`, and decide whether to promote `orient_robust_uci_clean` over `v0.6_baseline`.

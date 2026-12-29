@@ -54,6 +54,9 @@ FIRMWARE_FILES = (
     "firmware/ring_buffer.h",
     "firmware/protocol_v2.h",
     "firmware/wifi_transport.h",
+    "firmware/security_v09.h",
+    "firmware/auth_v09.h",
+    "firmware/tls_transport.h",
     "firmware/policy_v082.h",
     "firmware/platformio.ini",
 )

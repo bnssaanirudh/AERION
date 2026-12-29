@@ -2,6 +2,10 @@
 
 All notable changes to **AERION** are documented in this file.
 
+## Unreleased — secure TLS transport slice
+- Added certificate-verified TLS gateway and ESP32 TLS environment using ASV9 requests, with host TLS integration and C++/Python golden-vector tests. Existing authenticated UDP and explicit legacy paths remain selectable.
+- No final release or physical validation. See [secure transport setup](docs/SECURE_TRANSPORT.md).
+
 ## [`v1.0.0-rc2`] — 2026-12-29 *(Embedded Security RC — Awaiting Final Approval)*
 - Ported `ASV9` authenticated envelope, RFC 5869 **HKDF-SHA256**, **HMAC-SHA256** (constant-time), `ASH9`/`ASO9` PSK-authenticated session handshake, RFC 6479 64-pkt replay window, and `uint32_t` rollover handling to ESP32 firmware using **mbedTLS** ([`firmware/security_v09.h`](firmware/security_v09.h), zero heap allocations).
 - Wired bidirectional `ASV9` authentication into `firmware/wifi_transport.h` (default `AERION_AUTH_REQUIRED`, **no silent downgrade**; legacy unauthenticated v2 requires explicit `-DAERION_ALLOW_LEGACY_V2_DEV=1`) and `aerion/gateway_v09.py` (`wrap_responses=True` default).
